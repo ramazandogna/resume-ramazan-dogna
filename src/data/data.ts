@@ -1,4 +1,5 @@
 import { appShotPlaceholders } from '../assets/apps/placeholders';
+import aroundTheTableShot from '../assets/apps/cv-around-the-table-ss.webp';
 import hibiShot from '../assets/apps/cv-hibi.webp';
 import kakehashiShot from '../assets/apps/cv-kakehashi.webp';
 import kakeiShot from '../assets/apps/cv-kakei-ss.webp';
@@ -160,7 +161,7 @@ export const projectsData: Project[] = [
     image: reiKitShot,
     imageBlur: appShotPlaceholders['cv-rei-kit-ss'],
     description:
-      "零 — the shared layer extracted out of Hibi once it proved portable: thirteen components, six composables, eight utilities, design tokens and a generic i18n runtime, with Supabase behind its own entry point so apps that skip it never download it. Published to npm with provenance and guarded by a release job that runs a real consumer app's checks before anything ships.",
+      '零 — "one kit, every look": 106 accessible Vue 3 and Tailwind 4 components that started as the shared layer extracted out of Hibi. The look is switched with one attribute for the material (quiet, glass, brutal, soft) and another for the palette (ten of them, each checked against WCAG AA), so every component follows and none of them knows your brand. Ships composables, a motion entry point, RTL and SSR support and a generic i18n runtime, with Supabase behind its own entry point so apps that skip it never download it. Published to npm with provenance and guarded by a release job that runs a real consumer app\'s checks before anything ships.',
     linkText: 'View on GitHub',
     linkUrl: 'https://github.com/ramazandogna/rei-kit',
     demoText: 'View on npm',
@@ -168,8 +169,9 @@ export const projectsData: Project[] = [
     technologies: [
       { name: 'Vue 3', variant: 'lite-green' },
       { name: 'TypeScript', variant: 'blue' },
-      { name: 'TailwindCSS', variant: 'blue' },
+      { name: 'Tailwind 4', variant: 'blue' },
       { name: 'Vite', variant: 'yellow' },
+      { name: 'WCAG AA', variant: 'gray' },
       { name: 'npm', variant: 'gray' },
       { name: 'GitHub Actions', variant: 'gray' },
       { name: 'Design Systems', variant: 'gray' }
@@ -193,6 +195,29 @@ export const projectsData: Project[] = [
       { name: 'TailwindCSS', variant: 'blue' },
       { name: 'vite-ssg', variant: 'yellow' },
       { name: 'Vite', variant: 'yellow' }
+    ]
+  },
+  {
+    id: 'around-the-table',
+    title: 'Around the Table — Multiplayer Study World',
+    image: aroundTheTableShot,
+    imageBlur: appShotPlaceholders['cv-around-the-table-ss'],
+    description:
+      "\"Don't study alone. Take a seat.\" — a cozy isometric building in the browser where people study side by side in a quiet library (body doubling: no camera, no voice, just presence), take their breaks in a chatty smoking room and slowly become friends. Every room has its own rules: the library hides caps and effects and rate-limits a 50-character chat, while private rooms for 3, 5 or 9 open from the elevator. Pomodoro and focus sessions others can see, darts and quick games, pets, day and night on your own clock, and a swear filter in English and Turkish. A three.js world with React menus over Cloudflare Workers and Durable Objects — chosen because the game needs persistent WebSockets that serverless functions can't hold — with Google sign-in (OAuth 2.0 + PKCE), all on free tiers. Built with AI-assisted development; currently in closed beta.",
+    linkText: 'Play the game',
+    linkUrl: 'https://around-the-table.ramazandogna.workers.dev/',
+    demoText: 'Website',
+    demoUrl: 'https://ramazandogna.github.io/around-to-table_study/',
+    technologies: [
+      { name: 'TypeScript', variant: 'blue' },
+      { name: 'three.js', variant: 'black' },
+      { name: 'React', variant: 'blue' },
+      { name: 'Cloudflare Workers', variant: 'yellow' },
+      { name: 'Durable Objects', variant: 'yellow' },
+      { name: 'WebSockets', variant: 'gray' },
+      { name: 'OAuth 2.0', variant: 'gray' },
+      { name: 'Vue 3', variant: 'lite-green' },
+      { name: 'AI', variant: 'dark-green' }
     ]
   },
   {
