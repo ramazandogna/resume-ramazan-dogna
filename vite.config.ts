@@ -3,16 +3,16 @@ import react from '@vitejs/plugin-react';
 import UnoCSS from 'unocss/vite';
 import { signatureComment } from './src/signature';
 
-// Writes the source signature right under <!DOCTYPE html> in every built page.
+// Writes the source signature right under <!DOCTYPE html> in every page, in
+// dev and in the build, so "View Page Source" opens on it.
 // Vite does not minify HTML, so the monogram keeps its line breaks.
 function sourceSignature(): Plugin {
   return {
     name: 'source-signature',
-    apply: 'build',
     transformIndexHtml: {
       order: 'post',
       handler: (html: string) =>
-        html.replace(/^<!doctype html>/i, (doctype: string) => `${doctype}\n${signatureComment()}`)
+        html.replace(/^<!doctype html>/i, (doctype: string) => `${doctype}\n${signatureComment()}\n`)
     }
   };
 }
