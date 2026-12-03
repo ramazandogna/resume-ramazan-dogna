@@ -530,7 +530,7 @@ export const aiProjectsData: Project[] = [
     description:
       'The website of Rakun Medya, an advertising and events agency in İzmir — signage, print, video, design, web, DJ and social media under one team. Prerendered with vite-ssg for speed and search, with critical CSS inlined and structured data for a local business that only states what is verified: no invented address, opening hours or ratings.',
     linkText: 'Visit the site',
-    linkUrl: 'https://rakun-medya.vercel.app/',
+    linkUrl: 'https://rakunmedya.com/',
     technologies: [
       { name: 'Vue 3', variant: 'lite-green' },
       { name: 'TypeScript', variant: 'blue' },
