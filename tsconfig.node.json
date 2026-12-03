@@ -6,10 +6,12 @@
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo",
     "target": "ES2022",
     "lib": [
-      "ES2023"
+      "ES2023",
+      "DOM"
     ]
   },
   "include": [
-    "vite.config.ts"
+    "vite.config.ts",
+    "src/signature.ts"
   ]
 }
