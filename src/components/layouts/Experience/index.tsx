@@ -7,7 +7,7 @@ interface ExperienceProps {
 
 export default function Experience({ experience }: ExperienceProps) {
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-3" data-reveal>
       <div className="flex flex-col">
         <h3>{experience.title}</h3>
         <p className="text-[var(--ink-soft)]">{experience.company}</p>
