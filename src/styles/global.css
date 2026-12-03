@@ -1974,3 +1974,21 @@ html.lights-off {
   opacity: 1;
   translate: 0 0;
 }
+
+/* The card button is width:100% with its own padding; without border-box it
+   was wider than the card on phones and the text got clipped. */
+.ai-lab__toggle,
+.ai-modal__inner {
+  box-sizing: border-box;
+}
+
+.ai-lab__eyebrow {
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+
+.ai-lab__teaser,
+.ai-lab__intro,
+.ai-modal__inner {
+  overflow-wrap: anywhere;
+}
