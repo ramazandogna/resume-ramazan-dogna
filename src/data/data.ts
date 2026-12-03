@@ -7,6 +7,15 @@ import localSalesShot from '../assets/apps/cv-local-sale-system.webp';
 import marketplaceShot from '../assets/apps/cv-online-sales.webp';
 import reiKitShot from '../assets/apps/cv-rei-kit-ss.webp';
 import scrapeShot from '../assets/apps/cv-scrape-and-compare.webp';
+import luguShot from '../assets/apps/cv-lugu-learn.webp';
+import nihongoShot from '../assets/apps/cv-nihongo-grammar.webp';
+import pixelShot from '../assets/apps/cv-pixel-powerpoint.webp';
+import handbookShot from '../assets/apps/cv-tech-handbook.webp';
+import ethicallShot from '../assets/apps/cv-ethicall.webp';
+import gameShot from '../assets/apps/cv-around-the-table-game.webp';
+import rakunShot from '../assets/apps/cv-rakun-medya.webp';
+import rirekishoShot from '../assets/apps/cv-rirekisho-maker.webp';
+import sonicShot from '../assets/apps/cv-sonic-sculpt.webp';
 
 export default interface ExperienceType {
   company: string;
@@ -102,20 +111,46 @@ export const experienceData: ExperienceType[] = [
   {
     company: 'Efilli',
     companyLink: 'https://efilli.com',
-    date: 'Aug 2023 - Feb 2024',
-    title: 'Frontend Developer (Part-Time & Intern)',
+    date: 'Oct 2023 - Feb 2024',
+    title: 'Frontend Developer (Part-Time)',
     responsibilities: [
-      'Developed a specialized Chrome extension using Vue.js, TypeScript, and the Chrome Extension APIs to automate repetitive browser actions.',
-      'Built browser automation scripts for navigation and event tracking, integrating them into functional user dashboards.',
       'Created and deployed cookie consent banners for major corporate clients, ensuring strict compliance and a seamless user experience across multiple platforms.',
-      'Authored and maintained comprehensive documentation for frontend projects.'
+      'Built shared UI components and documentation with Vue, React, TypeScript, and UnoCSS, and authored and maintained comprehensive documentation for frontend projects.'
     ],
     technologies: [
       { name: 'Vue.js', variant: 'lite-green' },
       { name: 'React.js', variant: 'blue' },
       { name: 'TypeScript', variant: 'blue' },
-      { name: 'UnoCSS', variant: 'black' },
+      { name: 'UnoCSS', variant: 'black' }
+    ]
+  },
+  {
+    company: 'Efilli',
+    companyLink: 'https://efilli.com',
+    date: 'Aug 2023 - Sep 2023',
+    title: 'Frontend Developer (Intern)',
+    responsibilities: [
+      'Developed a specialized Chrome extension using Vue.js, TypeScript, and the Chrome Extension APIs to automate repetitive internal browser workflows.',
+      'Built browser automation scripts for navigation and event tracking, integrating them into functional user dashboards.'
+    ],
+    technologies: [
+      { name: 'Vue.js', variant: 'lite-green' },
+      { name: 'TypeScript', variant: 'blue' },
       { name: 'Chrome Extension API', variant: 'gray' }
+    ]
+  },
+  {
+    company: "SmartMole's",
+    companyLink: 'No Public Link Available',
+    date: 'Jul 2023 - Aug 2023',
+    title: 'Frontend Developer (Intern)',
+    responsibilities: [
+      "Developed the frontend of the company's projects with React, Material UI, and REST APIs."
+    ],
+    technologies: [
+      { name: 'React.js', variant: 'blue' },
+      { name: 'Material UI', variant: 'blue' },
+      { name: 'REST API', variant: 'gray' }
     ]
   },
   {
@@ -162,10 +197,10 @@ export const projectsData: Project[] = [
     imageBlur: appShotPlaceholders['cv-rei-kit-ss'],
     description:
       '零 — "one kit, every look": 106 accessible Vue 3 and Tailwind 4 components that started as the shared layer extracted out of Hibi. The look is switched with one attribute for the material (quiet, glass, brutal, soft) and another for the palette (ten of them, each checked against WCAG AA), so every component follows and none of them knows your brand. Ships composables, a motion entry point, RTL and SSR support and a generic i18n runtime, with Supabase behind its own entry point so apps that skip it never download it. Published to npm with provenance and guarded by a release job that runs a real consumer app\'s checks before anything ships.',
-    linkText: 'View on GitHub',
-    linkUrl: 'https://github.com/ramazandogna/rei-kit',
-    demoText: 'View on npm',
-    demoUrl: 'https://www.npmjs.com/package/rei-kit',
+    linkText: 'Open the site',
+    linkUrl: 'https://ramazandogna.github.io/rei-kit/',
+    demoText: 'Try the beta',
+    demoUrl: 'https://ramazandogna.github.io/rei-kit/beta/',
     technologies: [
       { name: 'Vue 3', variant: 'lite-green' },
       { name: 'TypeScript', variant: 'blue' },
@@ -343,17 +378,217 @@ export const projectsData: Project[] = [
   },
   {
     id: 'nihongo-grammar',
-    title: 'Nihongo Grammar — JLPT N5 & N4 Study Guide',
+    title: 'Nihongo — Japanese Study Site (JLPT N5–N3)',
+    image: nihongoShot,
+    imageBlur: appShotPlaceholders['cv-nihongo-grammar'],
     description:
-      'A single-file, offline-friendly Japanese study guide for JLPT N5 & N4, bringing grammar, kanji, vocabulary, and interactive quizzes together in one place with furigana readings and example sentences. Built with vanilla HTML, CSS, and JavaScript — no framework, no build step — including a custom quiz engine with a timer, progress bar, and scored results.',
-    linkText: 'View on GitHub',
-    linkUrl: 'https://github.com/ramazandogna/nihongo-grammar-n5',
+      'The site I study Japanese with every day — for class, for workplace Japanese and for JLPT N5 to N3. Every page is prerendered, furigana can be toggled on every kanji, translations stay hidden until tapped so you read before you check, and quizzes keep bringing an item back until it is answered correctly twice, resume where you left off and keep a score history.',
+    linkText: 'Open the site',
+    linkUrl: 'https://ramazandogna.github.io/nihongo-grammar-n5/',
+    demoText: 'View on GitHub',
+    demoUrl: 'https://github.com/ramazandogna/nihongo-grammar-n5',
     technologies: [
-      { name: 'HTML5', variant: 'yellow' },
-      { name: 'CSS3', variant: 'blue' },
-      { name: 'JavaScript', variant: 'yellow' }
+      { name: 'Vue 3', variant: 'lite-green' },
+      { name: 'TypeScript', variant: 'blue' },
+      { name: 'vite-ssg', variant: 'yellow' },
+      { name: 'rei-kit', variant: 'lite-green' },
+      { name: 'Tailwind 4', variant: 'blue' },
+      { name: 'GitHub Pages', variant: 'gray' }
     ]
   }
+];
+
+// Products I lead as an AI product manager: I own the problem, architecture and
+// guardrails, direct AI coding agents and review what ships. Ordered by weight:
+// real users first.
+export const aiProjectsData: Project[] = [
+  {
+    id: 'ethicall',
+    title: 'EthicAll — AI-Assisted Ethics & Whistleblowing Platform',
+    image: ethicallShot,
+    imageBlur: appShotPlaceholders['cv-ethicall'],
+    description:
+      "I am the technical lead and developer behind EthicAll, the product of a friend's ethics and compliance company. Organisations use it to receive anonymous misconduct reports and run every case from one panel under KVKK and the EU Whistleblower Directive (2019/1937). A report can come in through a web form, an AI chat assistant, e-mail, a phone line answered by an AI voice agent or WhatsApp, and gets a 9-digit tracking code the reporter uses to follow it without revealing who they are. Six roles from super admin to external reviewer, permissions re-checked on the server for every API call, and an end-to-end suite that walks every page and API as all six roles on top of 45 unit tests.",
+    linkText: 'Visit ethicall.app',
+    linkUrl: 'https://www.ethicall.app/',
+    technologies: [
+      { name: 'Next.js', variant: 'black' },
+      { name: 'TypeScript', variant: 'blue' },
+      { name: 'Prisma', variant: 'black' },
+      { name: 'PostgreSQL', variant: 'blue' },
+      { name: 'NextAuth', variant: 'gray' },
+      { name: 'next-intl', variant: 'gray' },
+      { name: 'AI Chat (LLM)', variant: 'dark-green' },
+      { name: 'Voice AI', variant: 'dark-green' },
+      { name: 'Docker', variant: 'blue' },
+      { name: 'Vitest', variant: 'gray' }
+    ]
+  },
+  {
+    id: 'lugu',
+    title: 'Lugu — Private English Coaching Platform',
+    image: luguShot,
+    imageBlur: appShotPlaceholders['cv-lugu-learn'],
+    description:
+      'An English platform for learners aged 10–16, run by one coach with real students. Each student works through short lessons on a curriculum assigned just to them; the coach manages students, content, analytics and exam tracking, and Claude drafts the materials, which the coach approves before any student sees them. Built for minors from the first table: no public sign-up, row-level security on every table, no student names in AI prompts and a deletion workflow. Lessons are graded on the server, an item counts as mastered only after two correct answers following a miss, and XP never goes down and there are no leaderboards — motivation without shame.',
+    linkText: 'Open the app',
+    linkUrl: 'https://lugu-learn.vercel.app/',
+    demoText: 'View on GitHub',
+    demoUrl: 'https://github.com/ramazandogna/lugu-learn',
+    technologies: [
+      { name: 'Vue 3', variant: 'lite-green' },
+      { name: 'TypeScript', variant: 'blue' },
+      { name: 'Supabase', variant: 'dark-green' },
+      { name: 'Postgres RLS', variant: 'gray' },
+      { name: 'Edge Functions', variant: 'gray' },
+      { name: 'Claude API', variant: 'black' },
+      { name: 'rei-kit', variant: 'lite-green' },
+      { name: 'Vitest', variant: 'gray' }
+    ]
+  },
+  {
+    id: 'rirekisho-maker',
+    title: 'Rirekisho Maker — Japanese CV Builder for Foreigners',
+    image: rirekishoShot,
+    imageBlur: appShotPlaceholders['cv-rirekisho-maker'],
+    description:
+      'A free tool for foreigners job-hunting in Japan: fill in a short form in one of ten languages and get a 履歴書 (three styles), a 職務経歴書 and a cover letter (送付状) in correct Japanese as A4 vector PDFs. There is no backend — data stays in the browser, in a JSON file or in the user\'s own Google Drive app folder. The PDF is drawn from the same pure layout functions the form uses to check whether text fits, so what fits on screen fits on paper; the preview is the real PDF rendered with pdf.js, and the Japanese serif font is subset to JIS X 0208 and lazy-loaded. The Japanese version of this site follows the same format.',
+    linkText: 'Open the app',
+    linkUrl: 'https://rirekisho-maker.vercel.app/',
+    demoText: 'View on GitHub',
+    demoUrl: 'https://github.com/ramazandogna/rireksho-maker',
+    technologies: [
+      { name: 'Nuxt 3', variant: 'lite-green' },
+      { name: 'Vue 3', variant: 'lite-green' },
+      { name: 'TypeScript', variant: 'blue' },
+      { name: 'pdf-lib', variant: 'gray' },
+      { name: 'pdf.js', variant: 'gray' },
+      { name: 'i18n · 10 languages', variant: 'gray' },
+      { name: 'Google Drive API', variant: 'yellow' },
+      { name: 'rei-kit', variant: 'lite-green' }
+    ]
+  },
+  {
+    id: 'around-the-table',
+    title: 'Around the Table — Multiplayer Study Game',
+    image: gameShot,
+    imageBlur: appShotPlaceholders['cv-around-the-table-game'],
+    description:
+      "\"Don't study alone. Take a seat.\" — a cozy isometric building in the browser where people study side by side in a quiet library (body doubling: no camera, no voice, just presence), take their breaks in a chatty smoking room and slowly become friends. Every room has its own rules: the library hides caps and effects and rate-limits a 50-character chat, while private rooms for 3, 5 or 9 open from the elevator. Pomodoro and focus sessions others can see, darts and quick games, pets, day and night on your own clock and a swear filter in English and Turkish. A three.js world with React menus over Cloudflare Workers and Durable Objects — chosen because the game needs persistent WebSockets that serverless functions can't hold — with Google sign-in (OAuth 2.0 + PKCE), all on free tiers. In closed beta.",
+    linkText: 'Play the game',
+    linkUrl: 'https://around-the-table.ramazandogna.workers.dev/',
+    demoText: 'View on GitHub',
+    demoUrl: 'https://github.com/ramazandogna/around-to-table_study',
+    technologies: [
+      { name: 'TypeScript', variant: 'blue' },
+      { name: 'three.js', variant: 'black' },
+      { name: 'React', variant: 'blue' },
+      { name: 'Cloudflare Workers', variant: 'yellow' },
+      { name: 'Durable Objects', variant: 'yellow' },
+      { name: 'WebSockets', variant: 'gray' },
+      { name: 'OAuth 2.0', variant: 'gray' },
+      { name: 'AI', variant: 'dark-green' }
+    ]
+  },
+  {
+    id: 'around-the-table-site',
+    title: 'Around the Table — Launch Website',
+    image: aroundTheTableShot,
+    imageBlur: appShotPlaceholders['cv-around-the-table-ss'],
+    description:
+      'The public face of the game, built as its own product: a warm, pixel-flavoured Vue site on rei-kit that tells the idea in one line ("Don\'t study alone."), walks visitors through the rooms, pets and features with real in-game scenes, collects suggestions and routes people to the invite-only beta — in English and Turkish, with an optional ambient sound toggle.',
+    linkText: 'Visit the website',
+    linkUrl: 'https://ramazandogna.github.io/around-to-table_study/',
+    technologies: [
+      { name: 'Vue 3', variant: 'lite-green' },
+      { name: 'TypeScript', variant: 'blue' },
+      { name: 'rei-kit', variant: 'lite-green' },
+      { name: 'i18n', variant: 'gray' },
+      { name: 'GitHub Pages', variant: 'gray' }
+    ]
+  },
+  {
+    id: 'interview-os',
+    title: 'Interview OS — Engineering Interview Trainer',
+    image: handbookShot,
+    imageBlur: appShotPlaceholders['cv-tech-handbook'],
+    description:
+      'An offline-first app I use to prepare for full-stack interviews in Tokyo and abroad: 292 questions in 20 tracks across four phases. You attempt first, then open hints one at a time, then see the model answer, and spaced review (Again / Hard / Good / Easy) decides when a question comes back. Progress lives in IndexedDB; an optional sync code derives an AES-GCM key with PBKDF2, so the only backup that leaves the device is encrypted.',
+    linkText: 'Open the app',
+    linkUrl: 'https://ramazandogna.github.io/technical-prepararion-pro-handbook/',
+    demoText: 'View on GitHub',
+    demoUrl: 'https://github.com/ramazandogna/technical-prepararion-pro-handbook',
+    technologies: [
+      { name: 'Vue 3', variant: 'lite-green' },
+      { name: 'TypeScript', variant: 'blue' },
+      { name: 'Pinia', variant: 'yellow' },
+      { name: 'IndexedDB', variant: 'gray' },
+      { name: 'Web Crypto', variant: 'gray' },
+      { name: 'vue-i18n', variant: 'gray' },
+      { name: 'rei-kit', variant: 'lite-green' }
+    ]
+  },
+  {
+    id: 'sonic-sculpt',
+    title: 'SonicSculpt — Sound-to-Sculpture Desktop Studio',
+    image: sonicShot,
+    imageBlur: appShotPlaceholders['cv-sonic-sculpt'],
+    description:
+      'A desktop studio for macOS and Windows that turns audio into a measured 3D "sound map" and then into printable objects, for makers and researchers. One sound map drives the 3D view and every export, sized in millimetres; edits are non-destructive and undoable, solids are checked to be watertight before export, and calibration maps levels to dB SPL. Exports STL, colour 3MF, PLY, GLB, PNG and a 360° MP4, with optional breathing and voice analysis for research that stays off by default. Proof that the same product discipline works outside the browser.',
+    technologies: [
+      { name: 'Python 3.12', variant: 'blue' },
+      { name: 'Qt', variant: 'lite-green' },
+      { name: '3D (STL · 3MF · GLB)', variant: 'gray' },
+      { name: 'Audio DSP', variant: 'gray' },
+      { name: 'mypy strict', variant: 'gray' },
+      { name: 'pytest', variant: 'gray' },
+      { name: 'GitHub Actions', variant: 'gray' }
+    ]
+  },
+  {
+    id: 'rakun-medya',
+    title: 'Rakun Medya — Agency Website',
+    image: rakunShot,
+    imageBlur: appShotPlaceholders['cv-rakun-medya'],
+    description:
+      'The website of Rakun Medya, an advertising and events agency in İzmir — signage, print, video, design, web, DJ and social media under one team. Prerendered with vite-ssg for speed and search, with critical CSS inlined and structured data for a local business that only states what is verified: no invented address, opening hours or ratings.',
+    linkText: 'Visit the site',
+    linkUrl: 'https://rakun-medya.vercel.app/',
+    technologies: [
+      { name: 'Vue 3', variant: 'lite-green' },
+      { name: 'TypeScript', variant: 'blue' },
+      { name: 'vite-ssg', variant: 'yellow' },
+      { name: 'vue-i18n', variant: 'gray' },
+      { name: 'Tailwind', variant: 'blue' },
+      { name: 'rei-kit', variant: 'lite-green' },
+      { name: 'Local SEO', variant: 'gray' }
+    ]
+  },
+  {
+    id: 'pixel-powerpoint',
+    title: 'HENNGE in Pixels — Japanese Class Presentation',
+    image: pixelShot,
+    imageBlur: appShotPlaceholders['cv-pixel-powerpoint'],
+    description:
+      'A seven-minute company presentation about HENNGE K.K., given in Japanese to a JLPT N4 class. Three linked views: a 16-slide pixel-art deck on the projector with step-by-step reveals, a vocabulary page classmates open from a QR code (meanings in English, Chinese, Nepali and Turkish, numbered to match the slides) and the speaker script. Furigana on every kanji and pixel art drawn from bitmaps as SVG, plus a PowerPoint version with notes.',
+    linkText: 'Open the deck',
+    linkUrl: 'https://ramazandogna.github.io/pixel-powerpoint/#s1',
+    demoText: 'View on GitHub',
+    demoUrl: 'https://github.com/ramazandogna/pixel-powerpoint',
+    technologies: [
+      { name: 'Vue 3', variant: 'lite-green' },
+      { name: 'Vite (multi-page)', variant: 'yellow' },
+      { name: 'SVG', variant: 'gray' },
+      { name: 'GitHub Actions', variant: 'gray' },
+      { name: 'Japanese', variant: 'black' }
+    ]
+  }
+];
+
+export const aboutData: string[] = [
+  'Product-driven Full-Stack Developer with over 2 years of professional experience across the TypeScript, React, and Node.js ecosystems. I have a proven track record of architecting scalable microservices and offline-first applications, and I am a strong advocate for Clean Code and YAGNI principles.',
+  'I specialize in the frontend with React, Vue, and Next.js, and I am equally comfortable on the backend with NestJS, Node.js, and Redis — enabling me to design and ship full-stack, production-ready products end to end.',
+  'Based in Tokyo on a Student Visa (fully eligible to transition to an Engineering/Humanities working visa), I am currently expanding my technical boundaries with AI-integrated pipelines while actively mastering Japanese.'
 ];
 
 interface EducationSection {
@@ -364,7 +599,7 @@ interface EducationSection {
 export const educationData: EducationSection = {
   title: 'Education & Languages',
   items: [
-    'ISI Japanese Language School – Language Certification, Japanese Language & Culture (Apr 2026 - Apr 2028): intensive program focused on daily conversational and professional business Japanese.',
+    'ISI Japanese Language School – Language Certification, Japanese Language & Culture (Mar 2026 - Mar 2028): intensive program focused on daily conversational and professional business Japanese.',
     'Bilecik Şeyh Edebali Üniversitesi – BSc in Computer Science (2019 - 2024) - GPA: 3.22/4.00',
     'Languages: Turkish (Native), English (Professional Working Proficiency), Japanese (N4-level proficiency, no JLPT certificate yet — sitting the JLPT N3 exam in December 2026)',
     'Available for full-time on-site, hybrid, or remote engineering roles — based in Tokyo, Japan.'
