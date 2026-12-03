@@ -1,5 +1,5 @@
 import { icons } from '../../assets/Icons/icons';
-import profileImage from '../../assets/images/ramazan-vesika-son.webp';
+import profileImage from '../../assets/images/vesika-suit.webp';
 import { portraitPlaceholder } from '../../assets/images/placeholder';
 import BlurImage from '../../components/ui/BlurImage';
 import { useUi } from '../../i18n/ui';

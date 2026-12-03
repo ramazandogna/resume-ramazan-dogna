@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import profileImage from '../../assets/images/ramazan-vesika-son.webp';
+import profileImage from '../../assets/images/vesika-suit.webp';
 import { asOf, rirekisho as r, shokumu as s } from '../../data/ja';
 
 type Doc = 'rirekisho' | 'shokumu';

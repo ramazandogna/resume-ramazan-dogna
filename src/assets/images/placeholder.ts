@@ -1,4 +1,4 @@
 // Generated: a 20px WebP preview of the portrait, inlined so the header is
-// never a blank box. Regenerate alongside ramazan-vesika-son.webp.
+// never a blank box. Regenerate alongside vesika-suit.webp.
 export const portraitPlaceholder =
-  'data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAAAwBQCdASoUABwAPu1iq1AppSOisBgIATAdiWUAA+ZjL4cZSzdrM8LW4ucudNsuS+o7QAD+9wgorBF+/fI181bXNQxFlJRwkt4zRr8kRlH3yiV9AcPLe1fQsF1SHivxAs3y2mJnfQ930+u66YqfmI5ioSNRonM7YP7Cfya3Dkx46l/bk3ZDLc9GyCaDJ/tnYhyF134RWb8n9K52r02ceF5hazVNkicY0fZo4mN56lXabkpDDX1gAAAA';
+  'data:image/webp;base64,UklGRsIAAABXRUJQVlA4ILYAAADQBACdASoUABwAPsVOokunpCMhsAwA8BiJZQAD5XIOAQGWXIltnluAU4fECtP0AAD+9wh5Xt/KIGj5hKV5Ix4PlL3F6vClDdXfQRtbITb/Mh55tHkyNz4j+vtZnWAbBZHlPvAy/oe76b7sbPfmoGKeSM5FCPjKrznNwXrCNmv4nkVPu2cfP/7nUygVD8rtMQkndknkx7j/fsLuDQiv387+5K9P87HZtH+tQZNenyVz4U+FHAAAAA==';
