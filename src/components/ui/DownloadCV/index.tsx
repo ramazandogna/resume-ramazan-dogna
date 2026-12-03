@@ -1,6 +1,9 @@
 import cvPdf from '../../../assets/001_Ramazan_Dogan_Software_Engineer.pdf?url';
 
+import { useUi } from '../../../i18n/ui';
+
 export default function DownloadCV() {
+  const ui = useUi();
   return (
     <a
       className="cv-fab"
@@ -23,7 +26,7 @@ export default function DownloadCV() {
         <path className="cv-fab__arrow" d="m7 10 5 5 5-5" />
         <path d="M5 21h14" />
       </svg>
-      <span className="cv-fab__label">Download CV</span>
+      <span className="cv-fab__label">{ui.downloadCv}</span>
     </a>
   );
 }

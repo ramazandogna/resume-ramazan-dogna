@@ -3,16 +3,18 @@ import Badge from '../../ui/Badge';
 import Lightbox from '../../ui/Lightbox';
 import Screenshot from '../../ui/Screenshot';
 import type { Project as ProjectType } from '../../../data/data';
+import { useUi } from '../../../i18n/ui';
 
 interface ProjectProps {
   project: ProjectType;
 }
 
 export default function Project({ project }: ProjectProps) {
+  const ui = useUi();
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-2" data-reveal>
       {project.image && (
         <Screenshot
           src={project.image}
@@ -38,7 +40,7 @@ export default function Project({ project }: ProjectProps) {
               {project.linkText}
             </a>
           ) : (
-            <span className="text-[var(--muted)]">No Public Link</span>
+            <span className="text-[var(--muted)]">{ui.noPublicLink}</span>
           )}
           {project.demoUrl && (
             <a

@@ -2,10 +2,12 @@ import { icons } from '../../assets/Icons/icons';
 import profileImage from '../../assets/images/ramazan-vesika-son.webp';
 import { portraitPlaceholder } from '../../assets/images/placeholder';
 import BlurImage from '../../components/ui/BlurImage';
+import { useUi } from '../../i18n/ui';
 
 export default function Header() {
+  const ui = useUi();
   return (
-    <section className="flex flex-col gap-10px">
+    <section className="flex flex-col gap-10px" data-reveal>
       {/* Header Layout: Name/Contact on Left, Image on Right */}
       <div className="flex flex-col md:flex-row gap-6">
         {/* Left Column: Name + Contact Info */}
@@ -15,14 +17,14 @@ export default function Header() {
             <h2 className="text-32px md:text-42px font-300 uppercase tracking-[0.02em]">
               Ramazan <span className="font-600">Doğan</span>
             </h2>
-            <h3 className="text-lg mt-2 text-[var(--ink-soft)]">Software Engineer</h3>
+            <h3 className="text-lg mt-2 text-[var(--ink-soft)]">{ui.role}</h3>
           </div>
 
           {/* Contact Information - Bottom Left */}
           <div className="grid text-13px grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2 text-[var(--ink-soft)]">
             <div className="flex items-center">
               <img src={icons.location} alt="location Icon" className=" mr-2" />
-              Tokyo, Japan
+              {ui.location}
             </div>
             <div className="flex ">
               <a
@@ -49,8 +51,7 @@ export default function Header() {
                 <img src={icons.site} alt="site Icon" className="mr-2" />
                 ramazandogna.com
                 <span className="tooltip transition-all absolute left-full ml-2 hidden group-hover:block bg-gray-700 text-white text-sm p-2 rounded">
-                  Years ago, I accidentally wrote my last name as "Dogna" instead of "Dogan," and
-                  since then, I've been using it that way on all my social media accounts.
+                  {ui.siteTooltip}
                 </span>
               </a>
             </div>
