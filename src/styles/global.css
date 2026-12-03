@@ -585,3 +585,1349 @@ h3 {
     transform: none;
   }
 }
+
+/* ==========================================================================
+   AI Lab — the "other side". A dark card that stays quiet on the paper until
+   it is opened; inside, the same hover system runs on inverted tokens.
+   ========================================================================== */
+.ai-lab {
+  --lab-bg: #0b0d10;
+  position: relative;
+  border-radius: var(--radius-card);
+  background: var(--lab-bg);
+  color: #e7e9ee;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* slow aurora behind the content */
+.ai-lab::before {
+  content: '';
+  position: absolute;
+  inset: -40%;
+  z-index: -1;
+  background:
+    radial-gradient(40% 35% at 20% 30%, rgba(124, 92, 255, 0.28), transparent 70%),
+    radial-gradient(35% 30% at 80% 20%, rgba(0, 220, 130, 0.18), transparent 70%),
+    radial-gradient(45% 40% at 60% 90%, rgba(97, 218, 251, 0.14), transparent 70%);
+  filter: blur(20px);
+  opacity: 0.55;
+  transition: opacity 0.6s var(--ease);
+  animation: labDrift 18s var(--ease) infinite alternate;
+}
+
+.ai-lab:hover::before,
+.ai-lab.is-open::before {
+  opacity: 1;
+}
+
+/* fine grain + hairline frame */
+.ai-lab::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 3px 3px;
+  pointer-events: none;
+}
+
+@keyframes labDrift {
+  to {
+    transform: translate3d(6%, -4%, 0) rotate(8deg);
+  }
+}
+
+.ai-lab__toggle {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  padding: 26px 28px;
+  text-align: left;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+}
+
+.ai-lab__toggle:focus-visible {
+  outline: 2px solid #7c5cff;
+  outline-offset: -4px;
+  border-radius: var(--radius-card);
+}
+
+.ai-lab__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #9aa1ad;
+}
+
+.ai-lab__moon {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, #e7e9ee 50%, transparent 50%);
+  box-shadow: 0 0 0 1px #e7e9ee;
+  transition: transform 0.6s var(--ease);
+}
+
+.ai-lab:hover .ai-lab__moon,
+.ai-lab.is-open .ai-lab__moon {
+  transform: rotate(180deg);
+}
+
+.ai-lab__count {
+  margin-left: auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  letter-spacing: 0.05em;
+  color: #e7e9ee;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+.ai-lab__title {
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  background: linear-gradient(90deg, #ffffff, #b9a8ff 45%, #7cf0c5);
+  background-size: 200% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transition: background-position 0.8s var(--ease);
+}
+
+.ai-lab:hover .ai-lab__title {
+  background-position: 0 0;
+}
+
+.ai-lab__teaser {
+  max-width: 68ch;
+  color: #aeb4bf;
+  line-height: 1.6;
+}
+
+.ai-lab__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #e7e9ee;
+}
+
+.ai-lab__arrow {
+  display: inline-block;
+  transition: transform 0.35s var(--ease);
+}
+
+.ai-lab:hover .ai-lab__arrow {
+  transform: translateY(2px);
+}
+
+.ai-lab.is-open .ai-lab__arrow {
+  transform: rotate(180deg);
+}
+
+/* Inside the panel the paper tokens are inverted so .hover-wrapper, links,
+   screenshots and bullets all work unchanged. */
+.ai-lab__panel {
+  --ink: #f2f3f5;
+  --ink-soft: #c3c8d1;
+  --muted: #8b919c;
+  --line: rgba(255, 255, 255, 0.12);
+  --surface-sunken: rgba(255, 255, 255, 0.06);
+  --surface-raised: rgba(255, 255, 255, 0.05);
+  padding: 4px 28px 30px;
+  color: var(--ink-soft);
+  animation: labReveal 0.6s var(--ease);
+}
+
+.ai-lab__panel[hidden] {
+  display: none;
+}
+
+.ai-lab__panel h3 {
+  color: var(--ink);
+}
+
+.ai-lab__panel .hover-wrapper:hover {
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 18px 40px -18px rgba(124, 92, 255, 0.45);
+  backdrop-filter: blur(6px);
+}
+
+.ai-lab__intro {
+  margin-bottom: 22px;
+  padding-left: 14px;
+  border-left: 2px solid #7c5cff;
+  line-height: 1.7;
+  color: #d4d8df;
+}
+
+@keyframes labReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+    filter: blur(6px);
+  }
+}
+
+@media (max-width: 640px) {
+  .ai-lab__toggle {
+    padding: 22px 18px;
+  }
+  .ai-lab__panel {
+    padding: 4px 18px 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-lab::before,
+  .ai-lab__panel {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   Language switch — a small pill pinned to the page corner.
+   ========================================================================== */
+.lang-switch {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 40;
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 6px 18px -10px rgba(22, 24, 29, 0.3);
+}
+
+.lang-switch button {
+  padding: 5px 11px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    background-color 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+
+.lang-switch button:hover {
+  color: var(--ink);
+}
+
+.lang-switch button[aria-pressed='true'] {
+  background: var(--ink);
+  color: #fff;
+}
+
+.lang-switch button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+
+@media print {
+  .lang-switch,
+  .cv-fab,
+  .jp-toolbar {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   Japanese mode — 履歴書 / 職務経歴書 drawn as A4 paper forms.
+   ========================================================================== */
+.jp-page {
+  --jp-ink: #1a1a1a;
+  --jp-rule: #3a3a3a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 72px 12px 60px;
+  font-family: 'Hiragino Mincho ProN', 'Yu Mincho', 'YuMincho', 'Noto Serif JP', serif;
+  color: var(--jp-ink);
+}
+
+.jp-toolbar {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--line);
+  font-family: 'Hiragino Sans', 'Yu Gothic', sans-serif;
+}
+
+.jp-toolbar button {
+  padding: 7px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    background-color 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+
+.jp-toolbar button[aria-selected='true'] {
+  background: var(--ink);
+  color: #fff;
+}
+
+.jp-toolbar button:hover:not([aria-selected='true']) {
+  color: var(--ink);
+}
+
+.jp-toolbar .jp-toolbar__print {
+  margin-left: 6px;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.jp-flip {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  perspective: 1600px;
+  animation: jpFlip 0.55s var(--ease);
+  transform-origin: top center;
+}
+
+@keyframes jpFlip {
+  from {
+    opacity: 0;
+    transform: rotateX(-8deg) translateY(-10px);
+  }
+}
+
+.jp-sheet {
+  width: 100%;
+  max-width: 794px; /* A4 at 96dpi */
+  min-height: 1123px;
+  padding: 48px 52px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 24px 60px -30px rgba(22, 24, 29, 0.35);
+  font-size: 13px;
+  line-height: 1.65;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.jp-sheet a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.jp-sheet__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.jp-sheet__title {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+}
+
+.jp-sheet__date {
+  font-size: 12px;
+}
+
+.jp-identity {
+  display: grid;
+  grid-template-columns: 1fr 120px;
+  gap: 14px;
+  align-items: start;
+}
+
+/* 証明写真 30 × 40 mm */
+.jp-photo {
+  width: 120px;
+  aspect-ratio: 3 / 4;
+  margin: 0;
+  border: 1px solid var(--jp-rule);
+  overflow: hidden;
+}
+
+.jp-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.jp-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1.5px solid var(--jp-rule);
+}
+
+.jp-table th,
+.jp-table td {
+  border: 1px solid var(--jp-rule);
+  padding: 6px 10px;
+  vertical-align: middle;
+  text-align: left;
+}
+
+.jp-table th {
+  width: 88px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.jp-table thead th {
+  text-align: center;
+}
+
+.jp-table .jp-th--narrow {
+  width: 76px;
+  text-align: center;
+}
+
+.jp-row--furi th,
+.jp-row--furi td {
+  font-size: 10.5px;
+  padding-top: 3px;
+  padding-bottom: 3px;
+  border-bottom-style: dashed;
+}
+
+.jp-row--name td {
+  font-size: 22px;
+  letter-spacing: 0.12em;
+  padding: 12px 14px;
+}
+
+.jp-history td {
+  height: 30px;
+}
+
+.jp-col--y {
+  width: 64px;
+}
+
+.jp-col--m {
+  width: 44px;
+}
+
+.jp-center {
+  text-align: center !important;
+}
+
+.jp-right {
+  text-align: right !important;
+}
+
+.jp-box {
+  border: 1.5px solid var(--jp-rule);
+  padding: 8px 12px 12px;
+  min-height: 96px;
+}
+
+.jp-box h2 {
+  font-size: 12px;
+  font-weight: 500;
+  margin-bottom: 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px dashed var(--jp-rule);
+}
+
+/* 職務経歴書 */
+.jp-sheet--doc {
+  gap: 6px;
+}
+
+.jp-doc__head {
+  text-align: right;
+  margin-bottom: 6px;
+}
+
+.jp-doc__head .jp-sheet__title {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.jp-doc__h {
+  margin-top: 14px;
+  padding-bottom: 3px;
+  font-size: 14px;
+  font-weight: 600;
+  border-bottom: 1.5px solid var(--jp-rule);
+}
+
+.jp-doc__company {
+  margin-top: 6px;
+}
+
+.jp-doc__company-name {
+  font-weight: 600;
+}
+
+.jp-doc__role {
+  margin: 6px 0 0 8px;
+}
+
+.jp-doc__role-title span {
+  margin-right: 8px;
+}
+
+.jp-sheet--doc ul {
+  margin: 2px 0 0;
+  padding-left: 1.2em;
+  list-style: '・';
+}
+
+.jp-doc__links {
+  margin-top: 4px;
+}
+
+.jp-doc__skills div {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+}
+
+.jp-doc__skills dt::after {
+  content: '：';
+}
+
+@media (max-width: 640px) {
+  .jp-page {
+    padding-top: 64px;
+  }
+  .jp-sheet {
+    padding: 24px 16px;
+    min-height: 0;
+    font-size: 12px;
+  }
+  .jp-identity {
+    grid-template-columns: 1fr 84px;
+  }
+  .jp-photo {
+    width: 84px;
+  }
+  .jp-table th {
+    width: 64px;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 10mm;
+  }
+  body {
+    background: #fff;
+  }
+  .jp-page {
+    padding: 0;
+  }
+  .jp-flip {
+    animation: none;
+  }
+  .jp-sheet {
+    box-shadow: none;
+    padding: 0;
+    min-height: 0;
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jp-flip {
+    animation: none;
+  }
+}
+
+/* closer to the paper form */
+.jp-table small {
+  font-size: 10px;
+  margin-right: 6px;
+}
+.jp-address td {
+  vertical-align: top;
+}
+.jp-address__line {
+  font-size: 15px;
+  margin-top: 2px;
+}
+.jp-address__phone {
+  width: 196px;
+}
+.jp-identity .jp-table th,
+.jp-table thead th {
+  font-size: 11px;
+}
+.jp-box h2,
+.jp-station thead th {
+  font-weight: 700;
+  text-align: left;
+  width: auto;
+}
+.jp-box h2 {
+  border-bottom: 0;
+  padding-bottom: 0;
+  margin-bottom: 2px;
+}
+.jp-sheet--doc {
+  font-family: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Noto Sans JP', sans-serif;
+}
+.jp-sheet--doc .jp-sheet__title {
+  letter-spacing: 0.05em;
+  font-weight: 700;
+}
+.jp-doc__h {
+  border-bottom-width: 1px;
+  font-weight: 700;
+}
+.jp-history {
+  table-layout: fixed;
+}
+.jp-history th {
+  width: auto;
+}
+
+/* ==========================================================================
+   Reveal — content rises in softly on first load and the first time it
+   scrolls into view. `translate` (not `transform`) keeps hover lifts intact.
+   ========================================================================== */
+.reveal-ready [data-reveal]:not(.is-visible) {
+  opacity: 0;
+  translate: 0 18px;
+}
+
+.reveal-ready [data-reveal] {
+  transition:
+    opacity 0.8s var(--ease),
+    translate 0.8s var(--ease);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+/* modal content has its own entrance */
+.reveal-ready .ai-modal [data-reveal] {
+  opacity: 1;
+  translate: none;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-ready [data-reveal]:not(.is-visible) {
+    opacity: 1;
+    translate: none;
+  }
+}
+
+@media print {
+  .reveal-ready [data-reveal] {
+    opacity: 1 !important;
+    translate: none !important;
+  }
+}
+
+/* ==========================================================================
+   AI modal — "lights off": the page fades to black (with a faint flicker),
+   then the room opens on top.
+   ========================================================================== */
+html.lights-off {
+  overflow: hidden;
+}
+
+.ai-modal {
+  --ink: #f2f3f5;
+  --ink-soft: #c3c8d1;
+  --muted: #8b919c;
+  --line: rgba(255, 255, 255, 0.12);
+  --surface-sunken: rgba(255, 255, 255, 0.06);
+  --surface-raised: rgba(255, 255, 255, 0.05);
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0 12px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.ai-modal[open] {
+  animation: lightboxFade 0.3s var(--ease);
+}
+
+.ai-modal::backdrop {
+  background: rgba(4, 5, 7, 0.94);
+  backdrop-filter: blur(8px);
+  animation: lightsOff 0.9s var(--ease) both;
+}
+
+@keyframes lightsOff {
+  0% {
+    background: rgba(4, 5, 7, 0);
+    backdrop-filter: blur(0);
+  }
+  35% {
+    background: rgba(4, 5, 7, 0.88);
+  }
+  45% {
+    background: rgba(4, 5, 7, 0.6);
+  }
+  100% {
+    background: rgba(4, 5, 7, 0.94);
+    backdrop-filter: blur(8px);
+  }
+}
+
+.ai-modal__inner {
+  position: relative;
+  isolation: isolate;
+  max-width: 1000px;
+  margin: 6vh auto;
+  padding: 40px 48px 48px;
+  border-radius: var(--radius-page);
+  background: #0b0d10;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 40px 120px -40px rgba(124, 92, 255, 0.35);
+  overflow: hidden;
+  animation: modalRise 0.7s 0.25s var(--ease) backwards;
+}
+
+.ai-modal__inner::before {
+  content: '';
+  position: absolute;
+  inset: -20% -20% auto;
+  height: 900px;
+  z-index: -1;
+  background:
+    radial-gradient(40% 35% at 20% 30%, rgba(124, 92, 255, 0.26), transparent 70%),
+    radial-gradient(35% 30% at 85% 15%, rgba(0, 220, 130, 0.16), transparent 70%);
+  filter: blur(24px);
+  animation: labDrift 18s var(--ease) infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes modalRise {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+    filter: blur(6px);
+  }
+}
+
+.ai-modal__head {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.ai-modal__head .ai-lab__title {
+  font-size: 26px;
+  background-position: 0 0;
+}
+
+.ai-modal__close {
+  position: absolute;
+  top: -8px;
+  right: -12px;
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  color: #e7e9ee;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease);
+}
+
+.ai-modal__close:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.ai-modal__close:focus-visible {
+  outline: 2px solid #7c5cff;
+  outline-offset: 2px;
+}
+
+.ai-modal .ai-lab__panel {
+  padding: 0;
+  animation: none;
+}
+
+.ai-modal__item {
+  animation: itemRise 0.6s var(--ease) backwards;
+  animation-delay: calc(450ms + var(--i, 0) * 90ms);
+}
+
+@keyframes itemRise {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .ai-modal {
+    padding: 0;
+  }
+  .ai-modal__inner {
+    margin: 0;
+    min-height: 100%;
+    border-radius: 0;
+    padding: 64px 18px 32px;
+  }
+  .ai-modal__close {
+    top: -44px;
+    right: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-modal::backdrop,
+  .ai-modal[open],
+  .ai-modal__inner,
+  .ai-modal__inner::before,
+  .ai-modal__item {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   Image loading — the inline blur preview is there from the first frame; a
+   slow sheen moves across it until the real screenshot has faded in.
+   ========================================================================== */
+.project-shot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 70%
+  );
+  background-size: 220% 100%;
+  animation: sheen 1.6s ease-in-out infinite;
+  pointer-events: none;
+  transition: opacity 0.45s var(--ease);
+}
+
+.project-shot:has(.blur-up__full.is-shown)::after {
+  opacity: 0;
+  animation: none;
+}
+
+@keyframes sheen {
+  from {
+    background-position: 120% 0;
+  }
+  to {
+    background-position: -120% 0;
+  }
+}
+
+/* the real image settles in from a soft focus rather than popping */
+.project-shot .blur-up__full {
+  scale: 1.02;
+  transition:
+    opacity 0.6s var(--ease),
+    scale 0.9s var(--ease),
+    filter 0.35s var(--ease),
+    transform 0.5s var(--ease);
+}
+
+.project-shot .blur-up__full.is-shown {
+  scale: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-shot::after {
+    animation: none;
+  }
+}
+
+/* Closing plays the opening backwards: the room recedes, then the lights
+   come back on. Total length = CLOSE_MS in sections/aiLab. */
+.ai-modal.is-closing .ai-modal__inner {
+  animation: modalSink 0.38s var(--ease) forwards;
+}
+
+.ai-modal.is-closing::backdrop {
+  animation: lightsOn 0.6s 0.22s var(--ease) both;
+}
+
+@keyframes modalSink {
+  to {
+    opacity: 0;
+    translate: 0 24px;
+    filter: blur(6px);
+  }
+}
+
+@keyframes lightsOn {
+  0% {
+    background: rgba(4, 5, 7, 0.94);
+    backdrop-filter: blur(8px);
+  }
+  30% {
+    background: rgba(4, 5, 7, 0.7);
+  }
+  40% {
+    background: rgba(4, 5, 7, 0.85);
+  }
+  100% {
+    background: rgba(4, 5, 7, 0);
+    backdrop-filter: blur(0);
+  }
+}
+
+/* ==========================================================================
+   Section contents (Notion-style) — quiet lines in the left gutter; hovering
+   opens them into labels. Each section has its own soft colour; the AI one
+   shimmers. Only where the gutter is wide enough to hold it.
+   ========================================================================== */
+#about,
+#work,
+#projects,
+#ai-product,
+#skills,
+#education {
+  scroll-margin-top: 28px;
+}
+
+.toc {
+  --toc-about: #64748b;
+  --toc-work: #0d9488;
+  --toc-projects: #d97706;
+  --toc-skills: #db2777;
+  --toc-education: #4f46e5;
+  --toc-ai: linear-gradient(90deg, #7c5cff, #22d3ee, #00c48c, #7c5cff);
+  position: fixed;
+  top: 50%;
+  left: max(20px, calc((100vw - 1100px) / 2 - 196px));
+  z-index: 30;
+  display: none;
+  translate: 0 -50%;
+  animation: tocIn 0.9s 0.5s var(--ease) backwards;
+}
+
+@media (min-width: 1380px) {
+  .toc {
+    display: block;
+  }
+}
+
+@keyframes tocIn {
+  from {
+    opacity: 0;
+    translate: -8px -50%;
+  }
+}
+
+.toc ul {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 10px 12px 10px 8px;
+  list-style: none;
+  border-radius: 12px;
+  background: transparent;
+  opacity: 0.6;
+  transition:
+    background-color 0.3s var(--ease),
+    box-shadow 0.3s var(--ease),
+    opacity 0.3s var(--ease);
+}
+
+.toc:hover ul,
+.toc:focus-within ul {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(10px);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 12px 30px -16px rgba(22, 24, 29, 0.25);
+}
+
+.toc__item {
+  --c: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 6px;
+  border-radius: 7px;
+  color: var(--muted);
+  font-size: 12px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    color 0.25s var(--ease),
+    background-color 0.25s var(--ease);
+}
+
+.toc__item--about { --c: var(--toc-about); }
+.toc__item--work { --c: var(--toc-work); }
+.toc__item--projects { --c: var(--toc-projects); }
+.toc__item--skills { --c: var(--toc-skills); }
+.toc__item--education { --c: var(--toc-education); }
+
+.toc__line {
+  flex: none;
+  width: 14px;
+  height: 2px;
+  border-radius: 2px;
+  background: #d4d4d8;
+  transition:
+    width 0.35s var(--ease),
+    background 0.35s var(--ease);
+}
+
+.toc__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0;
+  translate: -4px 0;
+  transition:
+    opacity 0.25s var(--ease),
+    translate 0.3s var(--ease);
+}
+
+.toc:hover .toc__label,
+.toc:focus-within .toc__label,
+.toc__item[aria-current='true'] .toc__label {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* current section: its line grows and takes the section colour */
+.toc__item[aria-current='true'] {
+  color: var(--c);
+  font-weight: 500;
+}
+
+.toc__item[aria-current='true'] .toc__line {
+  width: 22px;
+  background: var(--c);
+}
+
+.toc__item:hover {
+  color: var(--c);
+  background: color-mix(in srgb, var(--c) 8%, transparent);
+}
+
+.toc__item:hover .toc__line {
+  width: 22px;
+  background: var(--c);
+}
+
+.toc__item:focus-visible {
+  outline: 2px solid var(--c);
+  outline-offset: 1px;
+}
+
+/* the AI entry: gradient line, gradient label and a spark — only lit when
+   hovered or current, plain otherwise */
+.toc__spark {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+
+.toc__item--ai-product:hover .toc__line,
+.toc__item--ai-product[aria-current='true'] .toc__line {
+  background: var(--toc-ai);
+  background-size: 300% 100%;
+  animation: aiFlow 3s linear infinite;
+}
+
+.toc__item--ai-product:hover,
+.toc__item--ai-product[aria-current='true'] {
+  background: linear-gradient(90deg, rgba(124, 92, 255, 0.08), rgba(0, 196, 140, 0.08));
+}
+
+.toc__item--ai-product:hover .toc__label,
+.toc__item--ai-product[aria-current='true'] .toc__label {
+  background: var(--toc-ai);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: aiFlow 3s linear infinite;
+}
+
+.toc__item--ai-product:hover .toc__spark,
+.toc__item--ai-product[aria-current='true'] .toc__spark {
+  fill: #7c5cff;
+  animation: sparkPulse 1.8s var(--ease) infinite;
+}
+
+@keyframes aiFlow {
+  to {
+    background-position: 300% 0;
+  }
+}
+
+@keyframes sparkPulse {
+  50% {
+    scale: 1.18;
+    rotate: 20deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toc,
+  .toc__item--ai-product .toc__line,
+  .toc__item--ai-product .toc__label,
+  .toc__item--ai-product .toc__spark {
+    animation: none !important;
+  }
+}
+
+@media print {
+  .toc {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   Section menu on narrower screens — a twin of the CV button on the left,
+   opening the same contents list as a small card above it.
+   ========================================================================== */
+.toc-fab {
+  position: fixed;
+  left: 1.75rem;
+  bottom: 1.75rem;
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1.15rem;
+  border: 0;
+  border-radius: var(--radius-image);
+  color: #f4f4f5;
+  font: inherit;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  background-color: #232629;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.06) inset,
+    0 10px 26px -12px rgba(22, 24, 29, 0.55);
+  cursor: pointer;
+  transition: transform 0.25s var(--ease);
+}
+
+.toc-fab:hover {
+  transform: translateY(-2px);
+}
+
+.toc-fab:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.toc-fab__icon {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  transition: rotate 0.3s var(--ease);
+}
+
+
+@media (min-width: 1380px) {
+  .toc-fab {
+    display: none;
+  }
+}
+
+@media (max-width: 1379px) {
+  .toc.is-open {
+    display: block;
+    top: auto;
+    left: 1.75rem;
+    bottom: calc(1.75rem + 56px);
+    translate: none;
+    animation: tocPop 0.28s var(--ease);
+  }
+  .toc.is-open ul {
+    opacity: 1;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+    box-shadow:
+      0 0 0 1px var(--line),
+      0 18px 40px -18px rgba(22, 24, 29, 0.35);
+  }
+  .toc.is-open .toc__label {
+    opacity: 1;
+    translate: 0 0;
+  }
+  .toc.is-open .toc__item {
+    padding: 9px 10px;
+    font-size: 13px;
+  }
+}
+
+@keyframes tocPop {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+    scale: 0.97;
+  }
+}
+
+@media (max-width: 640px) {
+  .toc-fab {
+    left: 1rem;
+    bottom: 1rem;
+    gap: 0;
+    padding: 0;
+    width: 3rem;
+    height: 3rem;
+    justify-content: center;
+    border-radius: var(--radius-card);
+  }
+  .toc-fab__label {
+    display: none;
+  }
+  .toc-fab__icon {
+    width: 20px;
+    height: 20px;
+  }
+  .toc.is-open {
+    left: 1rem;
+    bottom: calc(1rem + 3.5rem);
+  }
+}
+
+/* AI modal on phones: the way back stays on screen while scrolling */
+@media (max-width: 640px) {
+  .ai-modal__close {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    z-index: 5;
+    padding: 9px 16px;
+    font-size: 13px;
+    background: rgba(20, 22, 27, 0.85);
+    backdrop-filter: blur(10px);
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.18),
+      0 8px 24px -10px rgba(0, 0, 0, 0.6);
+  }
+  .ai-modal__inner {
+    padding-top: 72px;
+  }
+}
+
+@media print {
+  .toc-fab {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   Work timeline — a hairline down the left with a dot per role; the latest
+   role's dot is filled. Sits in the card's own padding, so hover is unchanged.
+   ========================================================================== */
+.timeline {
+  position: relative;
+  margin: 0;
+  padding: 0 0 0 22px;
+  list-style: none;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 22px;
+  bottom: 22px;
+  width: 1px;
+  background: linear-gradient(var(--line), var(--line) 85%, #0d9488);
+}
+
+.timeline__item {
+  position: relative;
+}
+
+.timeline__item::before {
+  content: '';
+  position: absolute;
+  /* card box starts 14px left of its content (hover-wrapper margin) */
+  left: -8px;
+  top: 19px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1.5px #a1a1aa;
+  transition:
+    box-shadow 0.25s var(--ease),
+    background-color 0.25s var(--ease);
+}
+
+.timeline__item:hover::before {
+  box-shadow: 0 0 0 1.5px #0d9488;
+}
+
+.timeline__item:last-child::before {
+  background: #0d9488;
+  box-shadow:
+    0 0 0 1.5px #0d9488,
+    0 0 0 5px rgba(13, 148, 136, 0.15);
+}
+
+/* the dot must not ride the card's hover lift/blur */
+.hover-container:hover .timeline__item:not(:hover)::before {
+  opacity: 0.6;
+}
+
+@media (max-width: 640px) {
+  .timeline {
+    padding-left: 18px;
+  }
+  .timeline__item::before {
+    left: -4px;
+  }
+}

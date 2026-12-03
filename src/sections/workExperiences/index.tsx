@@ -1,18 +1,26 @@
 import Experience from '../../components/layouts/Experience';
-import { experienceData } from '../../data/data';
+import { useContent } from '../../data/content';
+import { useUi } from '../../i18n/ui';
 import SectionTitle from '../../components/ui/SectionTitle';
 
 export default function WorkExperiences() {
+  const ui = useUi();
+  const { experience: experienceData } = useContent();
   return (
-    <section className="flex flex-col gap-2">
-      <SectionTitle title="Work Experience" />
-      <div className="hover-container flex flex-col gap-4 text-justify">
-        {experienceData.map((experience, index) => (
-          <div key={index} className="hover-wrapper">
+    <section id="work" className="flex flex-col gap-2">
+      <SectionTitle title={ui.work} />
+      {/* Data is newest-first (as in the PDF CV); the page reads as a timeline,
+          oldest at the top, the current role at the end. */}
+      <ol className="timeline hover-container flex flex-col gap-4 text-justify">
+        {[...experienceData].reverse().map((experience) => (
+          <li
+            key={`${experience.company}-${experience.date}`}
+            className="timeline__item hover-wrapper"
+          >
             <Experience experience={experience} />
-          </div>
+          </li>
         ))}
-      </div>
+      </ol>
     </section>
   );
 }
