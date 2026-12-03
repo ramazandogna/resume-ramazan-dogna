@@ -8,6 +8,17 @@ const IDS = ['about', 'work', 'projects', 'ai-product', 'skills', 'education'] a
 type Id = (typeof IDS)[number];
 
 function pickActive(): Id {
+  // At the very bottom the last short sections can never reach the reading
+  // line, so the last section whose heading is on screen wins instead.
+  const doc = document.documentElement;
+  if (window.innerHeight + window.scrollY >= doc.scrollHeight - 4) {
+    let last: Id = IDS[0];
+    for (const id of IDS) {
+      const top = document.getElementById(id)?.getBoundingClientRect().top;
+      if (id !== 'ai-product' && top !== undefined && top < window.innerHeight * 0.85) last = id;
+    }
+    return last;
+  }
   const line = window.innerHeight * 0.35;
   let passed: Id = IDS[0];
   let containing: Id | null = null;
@@ -29,6 +40,25 @@ export default function SectionNav() {
   // Below the wide-screen breakpoint the same list opens from a small button.
   const [menuOpen, setMenuOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
+  const lockRef = useRef(false);
+
+  const jumpTo = (id: Id) => {
+    setActive(id);
+    lockRef.current = true;
+    // The clicked section stays lit until the visitor scrolls on their own —
+    // otherwise a short section near the end would hand over to its neighbour
+    // as soon as the smooth scroll settles.
+    const userEvents = ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const;
+    const release = () => {
+      lockRef.current = false;
+      userEvents.forEach((type) => window.removeEventListener(type, release));
+    };
+    // Registered after this click finishes, so the click itself doesn't count.
+    window.setTimeout(() =>
+      userEvents.forEach((type) => window.addEventListener(type, release, { passive: true }))
+    );
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -48,7 +78,10 @@ export default function SectionNav() {
     let frame = 0;
     const update = () => {
       cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => setActive(pickActive()));
+      frame = requestAnimationFrame(() => {
+        // While a menu jump is scrolling, keep the clicked section lit.
+        if (!lockRef.current) setActive(pickActive());
+      });
     };
     update();
     window.addEventListener('scroll', update, { passive: true });
@@ -89,14 +122,14 @@ export default function SectionNav() {
             <li key={id}>
               <a
                 href={`#${id}`}
-                className={`toc__item toc__item--${id}`}
+                className={`toc__item toc__item--${id}${id === 'ai-product' ? ' toc__item--sub' : ''}${
+                  id === 'projects' && active === 'ai-product' ? ' is-parent' : ''
+                }`}
                 aria-current={active === id ? 'true' : undefined}
                 onClick={(e) => {
                   e.preventDefault();
                   setMenuOpen(false);
-                  document
-                    .getElementById(id)
-                    ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  jumpTo(id);
                 }}
               >
                 <span className="toc__line" aria-hidden="true" />

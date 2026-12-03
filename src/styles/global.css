@@ -1931,3 +1931,46 @@ html.lights-off {
     left: -4px;
   }
 }
+
+/* AI is a chapter of Projects: indented under it with a hairline branch,
+   and while it is current, Projects stays softly lit as its parent. */
+.toc__item--sub {
+  position: relative;
+  margin-left: 18px;
+  font-size: 11.5px;
+}
+
+.toc__item--sub::before {
+  content: '';
+  position: absolute;
+  left: -12px;
+  top: -6px;
+  width: 8px;
+  height: 18px;
+  border-left: 1px solid #e4e4e7;
+  border-bottom: 1px solid #e4e4e7;
+  border-bottom-left-radius: 5px;
+}
+
+.toc__item--sub .toc__line {
+  width: 8px;
+}
+
+.toc__item--sub:hover .toc__line,
+.toc__item--sub[aria-current='true'] .toc__line {
+  width: 14px;
+}
+
+.toc__item.is-parent {
+  color: color-mix(in srgb, var(--c) 70%, var(--muted));
+}
+
+.toc__item.is-parent .toc__line {
+  width: 18px;
+  background: color-mix(in srgb, var(--c) 55%, #d4d4d8);
+}
+
+.toc__item.is-parent .toc__label {
+  opacity: 1;
+  translate: 0 0;
+}
