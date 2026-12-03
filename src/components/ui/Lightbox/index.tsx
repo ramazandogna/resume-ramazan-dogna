@@ -9,7 +9,12 @@ interface LightboxProps {
 
 export default function Lightbox({ src, alt, onClose }: LightboxProps) {
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      // Consume it so a surrounding modal <dialog> stays open.
+      e.preventDefault();
+      onClose();
+    };
     const overflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', onKey);
@@ -29,6 +34,7 @@ export default function Lightbox({ src, alt, onClose }: LightboxProps) {
         ×
       </button>
     </div>,
-    document.body
+    // Inside an open modal <dialog> everything outside is inert, so render there.
+    document.querySelector<HTMLDialogElement>('dialog[open]') ?? document.body
   );
 }
