@@ -12,9 +12,11 @@ export default function WorkExperiences() {
       {/* Data is newest-first (as in the PDF CV); the page reads as a timeline,
           oldest at the top, the current role at the end. */}
       <ol className="timeline hover-container flex flex-col gap-4 text-justify">
-        {[...experienceData].reverse().map((experience) => (
+        {/* key = companyLink + index: the same in every language, so switching
+            language updates the cards instead of remounting them */}
+        {[...experienceData].reverse().map((experience, i) => (
           <li
-            key={`${experience.company}-${experience.date}`}
+            key={`${experience.companyLink}-${i}`}
             className="timeline__item hover-wrapper"
           >
             <Experience experience={experience} />

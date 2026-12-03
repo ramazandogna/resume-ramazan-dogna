@@ -14,7 +14,7 @@ import WorkExperiences from '../sections/workExperiences';
 
 export default function HomeLayout() {
   const { lang } = useLang();
-  useReveal([lang === 'ja']);
+  useReveal([lang]);
 
   return (
     <div className="flex flex-col">
