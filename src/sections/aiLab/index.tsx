@@ -58,6 +58,7 @@ export default function AiLab() {
         <span className="ai-lab__title">{ui.lab.title}</span>
         <span className="ai-lab__teaser">{ui.lab.teaser}</span>
         <span className="ai-lab__cta">
+          <span className="ai-lab__cta-dot" aria-hidden="true" />
           {ui.lab.open}
           <span className="ai-lab__arrow" aria-hidden="true">
             →

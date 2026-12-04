@@ -11,7 +11,7 @@ const en = {
   skills: 'Skills',
   noPublicLink: 'No Public Link',
   downloadCv: 'Download CV',
-  sections: 'Sections',
+  sections: 'Contents',
   enlarge: 'Enlarge screenshot of',
   close: 'Close',
   lab: {
@@ -40,7 +40,7 @@ const tr: UiText = {
   skills: 'Yetenekler',
   noPublicLink: 'Herkese açık bağlantı yok',
   downloadCv: 'CV İndir',
-  sections: 'Bölümler',
+  sections: 'İçindekiler',
   enlarge: 'Ekran görüntüsünü büyüt:',
   close: 'Kapat',
   lab: {

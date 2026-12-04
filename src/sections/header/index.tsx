@@ -14,8 +14,9 @@ export default function Header() {
         <div className="flex flex-col justify-between flex-1">
           {/* Name and Title - Top Left */}
           <div className="mb-6 md:mb-4">
-            <h2 className="text-32px md:text-42px font-300 uppercase tracking-[0.02em]">
-              Ramazan <span className="font-600">Doğan</span>
+            <h2 className="name text-32px md:text-42px font-300 uppercase tracking-[0.02em]">
+              <span className="name-word">Ramazan</span>{' '}
+              <span className="name-word font-600">Doğan</span>
             </h2>
             <h3 className="text-lg mt-2 text-[var(--ink-soft)]">{ui.role}</h3>
           </div>
@@ -50,6 +51,9 @@ export default function Header() {
               >
                 <img src={icons.site} alt="site Icon" className="mr-2" />
                 ramazandogna.com
+                <span className="hint-dot" aria-hidden="true">
+                  ?
+                </span>
                 <span className="tooltip transition-all absolute left-full ml-2 hidden group-hover:block bg-gray-700 text-white text-sm p-2 rounded">
                   {ui.siteTooltip}
                 </span>

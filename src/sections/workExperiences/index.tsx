@@ -17,6 +17,7 @@ export default function WorkExperiences() {
         {[...experienceData].reverse().map((experience, i) => (
           <li
             key={`${experience.companyLink}-${i}`}
+            id={`work-${i}`}
             className="timeline__item hover-wrapper"
           >
             <Experience experience={experience} />

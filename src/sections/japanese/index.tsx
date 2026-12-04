@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import profileImage from '../../assets/images/vesika-suit.webp';
 import { asOf, rirekisho as r, shokumu as s } from '../../data/ja';
 
@@ -37,6 +37,29 @@ function BlankRows({ count }: { count: number }) {
         </tr>
       ))}
     </>
+  );
+}
+
+const A4_WIDTH = 794;
+
+/** Zooms an A4-wide form down to the available width (never up), so on a
+ *  phone the 履歴書 looks like the paper form instead of a squeezed grid. */
+function FitToWidth({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const fit = () =>
+      el.style.setProperty('--jp-zoom', String(Math.min(1, el.clientWidth / A4_WIDTH)));
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <div ref={ref} className="jp-fit">
+      {children}
+    </div>
   );
 }
 
@@ -299,7 +322,13 @@ export default function JapaneseResume() {
         </button>
       </div>
       <div key={doc} className="jp-flip">
-        {doc === 'rirekisho' ? <Rirekisho /> : <Shokumu />}
+        {doc === 'rirekisho' ? (
+          <FitToWidth>
+            <Rirekisho />
+          </FitToWidth>
+        ) : (
+          <Shokumu />
+        )}
       </div>
     </div>
   );
