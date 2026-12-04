@@ -2184,3 +2184,111 @@ html.lights-off {
 .is-loading .lang-switch {
   opacity: 0;
 }
+
+/* ==========================================================================
+   Print — the Japanese documents print as clean A4 pages: only the sheet,
+   at paper width, no zoom, no site chrome. The 履歴書 splits into two pages
+   like the paper form (資格・免許 starts page 2); boxes never break.
+   ========================================================================== */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm 14mm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+  }
+
+  #boot,
+  .lang-switch,
+  .jp-toolbar,
+  .toc,
+  .toc-fab,
+  .cv-fab {
+    display: none !important;
+  }
+
+  .jp-page {
+    display: block;
+    padding: 0 !important;
+  }
+
+  .jp-flip,
+  .jp-fit {
+    display: block;
+    width: 100%;
+    animation: none !important;
+  }
+
+  .jp-sheet,
+  .jp-fit .jp-sheet {
+    zoom: 1 !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    margin: 0;
+    padding: 0 !important;
+    box-shadow: none !important;
+    font-size: 11.5pt;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .jp-sheet a {
+    text-decoration: none;
+  }
+
+  .jp-table,
+  .jp-box,
+  .jp-identity,
+  .jp-doc__company,
+  .jp-doc__role {
+    break-inside: avoid;
+  }
+
+  .jp-table tr {
+    break-inside: avoid;
+  }
+
+  .jp-page-break {
+    break-before: page;
+  }
+
+  .jp-doc__h {
+    break-after: avoid;
+  }
+}
+
+/* 履歴書 on paper: sized so page 1 holds identity + 学歴・職歴, page 2 the rest
+   (as in the paper form). */
+@media print {
+  .jp-fit .jp-sheet {
+    font-size: 10pt;
+    gap: 3.5mm;
+  }
+  .jp-fit .jp-sheet__title {
+    font-size: 20pt;
+  }
+  .jp-fit .jp-identity {
+    grid-template-columns: 1fr 30mm;
+  }
+  .jp-fit .jp-photo {
+    width: 30mm;
+  }
+  .jp-fit .jp-table th,
+  .jp-fit .jp-table td {
+    padding: 1.2mm 2.5mm;
+  }
+  .jp-fit .jp-row--name td {
+    font-size: 17pt;
+    padding: 2.5mm 3.5mm;
+  }
+  .jp-fit .jp-history td {
+    height: 7mm;
+  }
+  .jp-fit .jp-box {
+    min-height: 26mm;
+  }
+}

@@ -157,7 +157,7 @@ function Rirekisho() {
         </tbody>
       </table>
 
-      <table className="jp-table jp-history">
+      <table className="jp-table jp-history jp-page-break">
         <colgroup>
           <col className="jp-col--y" />
           <col className="jp-col--m" />
