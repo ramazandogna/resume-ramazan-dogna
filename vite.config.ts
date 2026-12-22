@@ -28,8 +28,7 @@ export default defineConfig({
       input: {
         main: 'index.html',
         old: 'old/index.html',
-        freelance: 'freelance/index.html',
-        hanko: 'hanko/index.html'
+        freelance: 'freelance/index.html'
       }
     }
   }
