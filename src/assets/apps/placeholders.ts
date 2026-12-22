@@ -30,7 +30,7 @@ export const appShotPlaceholders: Record<string, string> = {
   'cv-rirekisho-maker':
     'data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAADwAgCdASoUAAwAPtFUo0uoJKMhsAgBABoJaQC+SDKUAAD+8PbTXXhqxZY+ET2or2f8XmB47wAAAA==',
   'cv-rakun-medya':
-    'data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAwAwCdASoUAAwAPtFUo0uoJKMhsAgBABoJYwCdABwvFYwAAP7ytM90t4H0YiVcE53kybDWSUTbdz2PobTMAfLf+hSP1nVRWLb4GObs9TYAAAAA',
+    'data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADQAwCdASoUAA0APtFUpEuoJKOhsAgBABoJQBOgBDwN87OH6RAzvwAA/u9kcrGFq7m4icT+zVNP+hi0YJzPTpTtTVm14u7llw0rrvkKZJGhsx80WK8c4N7esAA=',
   'cv-around-the-table-game':
     'data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAACQBACdASoUAAwAPtFUo0uoJKMhsAgBABoJagCdMoH0AAQEQeLiJaF+wfP2NgAA/nGdysisQSq/2DcqKxncvplFW/jtbFI429TXEVtfxq0oH145fK65WT7HwRPGIe2FRqShF12iRuVkbkd0Ig/Ya3AGiMkIlP2U6BJZApgAAAA=',
   'cv-sonic-sculpt':

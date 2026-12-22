@@ -45,7 +45,7 @@ export const tr: Translation = {
     },
     {
       company: 'Umutvadi — yüksek trafikli bir web platformu için dijital varlık ve içerik stratejisi',
-      date: 'Ara 2019 - Ara 2024',
+      date: 'Ara 2019 - Ara 2025',
       title: 'Web İçerik Yöneticisi',
       responsibilities: [
         'Platformun kuruluşundan itibaren genel tasarımını, içerik stratejisini ve SEO optimizasyonunu yönettim.',

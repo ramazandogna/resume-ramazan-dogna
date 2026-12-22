@@ -156,7 +156,7 @@ export const experienceData: ExperienceType[] = [
   {
     company: 'Umutvadi — digital presence & content strategy for a high-traffic web platform',
     companyLink: 'No Public Link Available',
-    date: 'Dec 2019 - Dec 2024',
+    date: 'Dec 2019 - Dec 2025',
     title: 'Web Content Manager',
     responsibilities: [
       'Led the overarching design, content strategy, and SEO optimization of the platform from its inception.',
@@ -530,7 +530,7 @@ export const aiProjectsData: Project[] = [
     description:
       'The website of Rakun Medya, an advertising and events agency in İzmir — signage, print, video, design, web, DJ and social media under one team. Prerendered with vite-ssg for speed and search, with critical CSS inlined and structured data for a local business that only states what is verified: no invented address, opening hours or ratings.',
     linkText: 'Visit the site',
-    linkUrl: 'https://rakunmedya.com/',
+    linkUrl: 'https://rakun-medya.vercel.app/',
     technologies: [
       { name: 'Vue 3', variant: 'lite-green' },
       { name: 'TypeScript', variant: 'blue' },
