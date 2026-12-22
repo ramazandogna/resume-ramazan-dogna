@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
+import { Fragment, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import cvPdf from '../assets/001_Ramazan_Dogan_Software_Engineer.pdf?url';
 import { aiProjectsData, projectsData, type Project } from '../data/data';
 import { COPY, EMAIL, SEAL, draftMail, type Copy, type Intent, type L, type MailLang, type Rich } from './copy';
@@ -10,7 +10,7 @@ const MAIN = ['rei-kit', 'nihongo-grammar', 'kakehashi', 'ethicall', 'lugu', 'ri
 const MORE = ['hibi', 'kakei', 'interview-os', 'pixel-powerpoint', 'rakun-medya', 'sonic-sculpt', 'local-sales-system', 'scrape-and-compare', 'marketplace'];
 const ON_REI = new Set(['kakehashi', 'rirekisho-maker', 'around-the-table-site', 'hibi', 'kakei']);
 const AI = new Set(aiProjectsData.map(p => p.id));
-const JA_CV = '/?lang=ja';
+const JA_CV = '/old/?lang=ja';
 
 // English and Turkish live here; 日本語 opens the 履歴書 viewer on the main page.
 function useLangLite(): [L, (l: L) => void] {
@@ -24,6 +24,24 @@ function useLangLite(): [L, (l: L) => void] {
   useEffect(() => { document.documentElement.lang = lang; }, [lang]);
   return [lang, l => { localStorage.setItem('lang', l); setLang(l); }];
 }
+
+// Light or dark: the saved choice, else the system's.
+type Theme = 'light' | 'dark';
+function useTheme(): [Theme, () => void] {
+  const [theme, setTheme] = useState<Theme>(() => {
+    const saved = localStorage.getItem('hk-theme');
+    if (saved === 'light' || saved === 'dark') return saved;
+    return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  });
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#121316' : '#f6f3ed');
+  }, [theme]);
+  return [theme, () => setTheme(th => { const n = th === 'dark' ? 'light' : 'dark'; localStorage.setItem('hk-theme', n); return n; })];
+}
+
+type SealLang = (typeof SEAL.lines)[number]['lang'];
+const SEAL_TABS: Record<SealLang, string> = { TR: 'Türkçe', EN: 'English', JA: '日本語' };
 
 const rich = (parts: Rich) =>
   parts.map((p, i) => (typeof p === 'string' ? <Fragment key={i}>{p}</Fragment> : <mark key={i} data-r="mark" className="ring">{p.m}</mark>));
@@ -143,7 +161,19 @@ function Popover({ open, onClose, children, className }: { open: boolean; onClos
 
 export default function Hanko() {
   const [lang, setLang] = useLangLite();
+  const [theme, toggleTheme] = useTheme();
   const t = COPY[lang];
+  const tow = useRef<HTMLButtonElement>(null);
+  const [sealLang, setSealLang] = useState<SealLang>('EN');
+  // Click: the outer ring snaps onto the seal, the seal shakes, then the card opens.
+  const openSeal = () => {
+    if (sealOpen) return setSealOpen(false);
+    setSealLang(lang === 'tr' ? 'TR' : 'EN');
+    const b = seal.current!;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return setSealOpen(true);
+    b.classList.remove('is-hit'); void b.offsetWidth; b.classList.add('is-hit');
+    setTimeout(() => { b.classList.remove('is-hit'); setSealOpen(true); }, 560);
+  };
   const back = useRef<SVGPathElement>(null), front = useRef<SVGPathElement>(null);
   const svgB = useRef<SVGSVGElement>(null), svgF = useRef<SVGSVGElement>(null), seal = useRef<HTMLButtonElement>(null);
   const [sealOpen, setSealOpen] = useState(false);
@@ -151,9 +181,9 @@ export default function Hanko() {
   const [active, setActive] = useState('');
 
   useReveal(lang);
-  useEffect(() => startThread({ back: back.current!, front: front.current!, svgs: [svgB.current!, svgF.current!], seal: seal.current! }), [lang]);
+  useEffect(() => startThread({ back: back.current!, front: front.current!, svgs: [svgB.current!, svgF.current!], seal: seal.current!, tow: tow.current }), [lang]);
   useEffect(() => {
-    const ids = ['story', 'products', 'japan', 'contact'];
+    const ids = ['story', 'japan', 'products', 'contact']; // page order: the last one passed wins
     const on = () => { let cur = ''; for (const id of ids) { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top < innerHeight * 0.4) cur = id; } setActive(cur); };
     on(); addEventListener('scroll', on, { passive: true });
     return () => removeEventListener('scroll', on);
@@ -164,6 +194,28 @@ export default function Hanko() {
     addEventListener('keydown', key);
     return () => removeEventListener('keydown', key);
   }, [sealOpen]);
+
+  // Back to top: shows once the hero is gone. On click the thread winds round
+  // the button, then the page is pulled up and the thread reels in with it.
+  useEffect(() => {
+    const b = tow.current!;
+    const on = () => b.classList.toggle('is-shown', scrollY > innerHeight * 0.9);
+    on(); addEventListener('scroll', on, { passive: true });
+    return () => removeEventListener('scroll', on);
+  }, []);
+  const toTop = () => {
+    const b = tow.current!;
+    if (b.dataset.tied) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return scrollTo({ top: 0 });
+    b.dataset.tied = String(performance.now());
+    let done = 0;
+    const untie = () => { if (scrollY > 4) return; clearTimeout(done); removeEventListener('scroll', untie); delete b.dataset.tied; };
+    setTimeout(() => {
+      addEventListener('scroll', untie, { passive: true });
+      done = window.setTimeout(() => { removeEventListener('scroll', untie); delete b.dataset.tied; }, 4000);
+      scrollTo({ top: 0, behavior: 'smooth' });
+    }, 520);
+  };
 
   const fullStack = t.story.chapters;
 
@@ -186,6 +238,9 @@ export default function Hanko() {
             ))}
             <a href={JA_CV} lang="ja">日本語</a>
           </div>
+          <button className="theme" onClick={toggleTheme} aria-label={theme === 'dark' ? t.theme.light : t.theme.dark} title={theme === 'dark' ? t.theme.light : t.theme.dark}>
+            {theme === 'dark' ? '☀' : '☾'}
+          </button>
           <div className="cv">
             <button className="pill pill--ink" aria-expanded={cvOpen} onClick={() => setCvOpen(o => !o)}>{t.cv.button} ▾</button>
             <Popover open={cvOpen} onClose={() => setCvOpen(false)} className="cv__menu">
@@ -200,7 +255,7 @@ export default function Hanko() {
         </div>
       </header>
 
-      <button ref={seal} className="seal" onClick={() => setSealOpen(o => !o)} aria-label="The seal: what the red thread means" aria-expanded={sealOpen}>
+      <button ref={seal} className="seal" onClick={openSeal} aria-label="The seal: what the red thread means" aria-expanded={sealOpen}>
         <img src="/seal.svg" alt="" />
       </button>
 
@@ -218,6 +273,20 @@ export default function Hanko() {
           </p>
           <p className="lead rv">{t.hero.lead}</p>
           <p className="hint rv">{t.hero.hint}</p>
+          <p className="scribble rv">
+            {t.hero.scribble.struck.map((w, i) => (
+              <Fragment key={w}>
+                <s className="struck" style={{ '--d': `${1.1 + i * 0.7}s` } as CSSProperties}>
+                  {w}
+                  <svg viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden>
+                    <path pathLength={1} d="M1 12 C 14 6, 26 15, 40 9 S 66 6, 78 12 S 92 8, 99 10 M 97 6 C 80 13, 60 5, 42 13 S 14 8, 3 14" />
+                  </svg>
+                </s>
+                {', '}
+              </Fragment>
+            ))}
+            <span className="scribble__rest">{t.hero.scribble.rest.replace(/\s*:\)$/, ' ')}<span className="smile">:)</span></span>
+          </p>
         </section>
 
         <section className="scene impact">
@@ -333,11 +402,20 @@ export default function Hanko() {
           <p className="sealcard__kana" lang="ja">{SEAL.kana}</p>
           <p className="sealcard__latin">{SEAL.latin}</p>
           <p className="sealcard__title">{SEAL.title}</p>
-          {SEAL.lines.map(l => (
-            <p key={l.lang} className="sealcard__line" lang={l.lang.toLowerCase()}><span>{l.lang}</span>{l.text}</p>
+          <div className="sealcard__tabs" role="group" aria-label="Language">
+            {SEAL.lines.map(l => (
+              <button key={l.lang} aria-pressed={sealLang === l.lang} onClick={() => setSealLang(l.lang)} lang={l.lang.toLowerCase()}>{SEAL_TABS[l.lang]}</button>
+            ))}
+          </div>
+          {SEAL.lines.filter(l => l.lang === sealLang).map(l => (
+            <p key={l.lang} className="sealcard__line" lang={l.lang.toLowerCase()}>{l.text}</p>
           ))}
         </div>
       )}
+
+      <button ref={tow} className="totop" onClick={toTop} aria-label={t.top} title={t.top}>
+        <svg viewBox="0 0 24 24" aria-hidden><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+      </button>
     </div>
   );
 }

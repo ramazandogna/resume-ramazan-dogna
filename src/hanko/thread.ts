@@ -135,7 +135,14 @@ function route(): { r: Route; hold: number } {
   if (sk) { const K = box(sk); r.add(K.x - 30, K.y).add(K.x - 30, K.b); }
   const ct = one('contact-title'), end = one('end');
   if (ct) { const m = ct.querySelector('[data-r="mark"]') ?? ct; const B = box(m); r.add(B.x - 40, B.y - 40).ring(B, { pad: 18, turns: 1.1 }).mark(m); }
-  if (end) { const Z = box(end); r.add(Z.cx, Z.cy, { pin: true }).mark(end); }
+  if (end) {
+    // Rest beside the heading, then hang down the left margin to the foot of
+    // the page, so the tip is still on screen when the page can't scroll on.
+    const Z = box(end), docH = document.documentElement.scrollHeight, x = Math.max(14, box(ct ?? end).x - 26);
+    r.add(Z.cx, Z.cy, { pin: true }).mark(end);
+    const foot = docH - innerHeight * 0.45;
+    if (foot > Z.cy + 80) r.add(Z.cx - 20, Z.cy + 60).add(x, Math.min(foot, Z.cy + 200)).add(x, foot);
+  }
   return { r, hold };
 }
 
@@ -152,10 +159,12 @@ function crPoint(p0: Node, p1: Node, p2: Node, p3: Node, t: number) {
   return L(L(A1, A2, 0, t2), L(A2, A3, t1, t3), t1, t2);
 }
 
-function sample(n: Node[]) {
-  const out: Sample[] = [], segStart: number[] = [];
+// Every point is kept inside the page width (with a small margin): on a phone
+// a ring or a gutter run would otherwise leave the screen.
+function sample(n: Node[], W: number) {
+  const out: Sample[] = [], segStart: number[] = [], cx = (x: number) => Math.min(W - 10, Math.max(10, x));
   let s = 0, px = n[0].x, py = n[0].y;
-  out.push({ x: px, y: py, s: 0, layer: n[0].layer, gap: false, w: 0 });
+  out.push({ x: cx(px), y: py, s: 0, layer: n[0].layer, gap: false, w: 0 });
   const pinned: boolean[] = [n[0].pin];
   for (let i = 0; i < n.length - 1; i++) {
     segStart[i] = out.length - 1;
@@ -163,6 +172,7 @@ function sample(n: Node[]) {
     const steps = Math.max(1, Math.ceil(Math.hypot(p2.x - p1.x, p2.y - p1.y) / 3));
     for (let j = 1; j <= steps; j++) {
       const q = crPoint(p0, p1, p2, p3, j / steps);
+      q.x = cx(q.x);
       s += Math.hypot(q.x - px, q.y - py); px = q.x; py = q.y;
       out.push({ x: q.x, y: q.y, s, layer: p1.layer, gap: p2.gap, w: 0 });
       pinned.push(p1.pin && p2.pin);
@@ -177,7 +187,9 @@ function sample(n: Node[]) {
   return { pts: out, segStart, total: s };
 }
 
-export function startThread(o: { back: SVGPathElement; front: SVGPathElement; svgs: SVGSVGElement[]; seal: HTMLElement }) {
+// tow: the back-to-top button. While it carries data-tied (a start time), the
+// thread runs from the seal to the button and winds once round it.
+export function startThread(o: { back: SVGPathElement; front: SVGPathElement; svgs: SVGSVGElement[]; seal: HTMLElement; tow?: HTMLElement | null }) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let pts: Sample[] = [], total = 0, holdS = 0, map: (y: number) => number = () => 0;
   let marks: { el: Element; s: number; on: boolean }[] = [];
@@ -186,7 +198,7 @@ export function startThread(o: { back: SVGPathElement; front: SVGPathElement; sv
   const build = () => {
     const { r, hold } = route();
     if (r.n.length < 2) return;
-    const smp = sample(r.n);
+    const smp = sample(r.n, document.documentElement.clientWidth);
     pts = smp.pts; total = smp.total;
     holdS = pts[smp.segStart[hold]]?.s ?? 0;
     for (const m of marks) m.el.classList.remove('is-passed');
@@ -256,9 +268,9 @@ export function startThread(o: { back: SVGPathElement; front: SVGPathElement; sv
     }
 
     // Wind: always a little, gusting right and easing back (~20 s cycle).
-    const t = now / 1000, A = still ? 0 : 9, gust = 0.5 + 0.5 * Math.sin(t * 0.3) * Math.sin(t * 0.11 + 1.3);
+    const t = now / 1000, A = still ? 0 : 15, gust = 0.5 + 0.5 * Math.sin(t * 0.3) * Math.sin(t * 0.11 + 1.3);
     const wx = (y: number, w: number) => A * w * gust * (0.6 + 0.4 * Math.sin(t * 0.9 + y * 0.005));
-    const wy = (y: number, w: number) => A * 0.25 * w * Math.sin(t * 1.3 + y * 0.009);
+    const wy = (y: number, w: number) => A * 0.3 * w * Math.sin(t * 1.3 + y * 0.009);
 
     const tip = at(Math.max(0, s)), top = scrollY - 200, bot = scrollY + innerHeight + 200;
     let dB = '', dF = '', open: number = -1, prev = '';
@@ -278,7 +290,21 @@ export function startThread(o: { back: SVGPathElement; front: SVGPathElement; sv
     o.front.setAttribute('d', dF);
 
     const ahead = at(Math.min(total, s + 6)), tilt = Math.max(-16, Math.min(16, (ahead.x - tip.x) * 1.6));
-    const sx = tip.x + wx(tip.y, tip.w), sy = tip.y + wy(tip.y, tip.w);
+    const W = document.documentElement.clientWidth;
+    const sx = Math.min(W - 22, Math.max(22, tip.x + wx(tip.y, tip.w))), sy = tip.y + wy(tip.y, tip.w);
+    const tied = o.tow?.dataset.tied;
+    if (tied) {
+      const k = Math.min(1, (now - Number(tied)) / 450), rb = o.tow!.getBoundingClientRect();
+      const bx = rb.left + rb.width / 2 + scrollX, by = rb.top + rb.height / 2 + scrollY, R = rb.width / 2 + 7;
+      const a0 = Math.atan2(sy - by, sx - bx), ex = bx + R * Math.cos(a0), ey = by + R * Math.sin(a0);
+      const sag = Math.min(90, Math.hypot(ex - sx, ey - sy) * 0.15);
+      dF += `M${sx.toFixed(1)},${sy.toFixed(1)}Q${((sx + ex) / 2 + sag).toFixed(1)},${((sy + ey) / 2 + sag).toFixed(1)} ${ex.toFixed(1)},${ey.toFixed(1)}`;
+      for (let i = 1, n = Math.round(48 * 1.15 * k); i <= n; i++) {
+        const a = a0 + (i / 48) * 2 * Math.PI;
+        dF += `L${(bx + R * Math.cos(a)).toFixed(1)},${(by + R * Math.sin(a)).toFixed(1)}`;
+      }
+      o.front.setAttribute('d', dF);
+    }
     o.seal.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) translate(-50%, -50%) rotate(${tilt.toFixed(1)}deg)`;
     for (const m of marks) { const on = s >= m.s - 2; if (on !== m.on) { m.on = on; m.el.classList.toggle('is-passed', on); } }
 

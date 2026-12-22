@@ -5,7 +5,8 @@ import NotFound from '../pages/NotFound';
 
 export default function AppRouter() {
   return (
-    <Router>
+    // The previous site now lives under /old; the hanko site owns /.
+    <Router basename="/old">
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/freelance" element={<Freelance />} />

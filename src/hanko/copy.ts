@@ -19,14 +19,14 @@ export interface Chapter {
 
 export const SEAL = {
   kana: 'ドガン・ラマザン',
-  latin: 'Doğan Ramazan',
+  latin: 'Ramazan Doğan',
   title: '赤い糸 · akai ito · the red thread',
   lines: [
     { lang: 'TR', text: 'Doğu Asya’da bir inanış vardır: karşılaşması kaderde olan insanları görünmez bir kırmızı ip birbirine bağlar. Bu ip de benim yolumu bağlıyor; yol boyunca her ekibi, her ürünü ve her şehri.' },
     { lang: 'EN', text: 'An East Asian legend says an invisible red thread ties together people who are meant to meet. This one ties my path together: every team, product and city along the way.' },
     { lang: 'JA', text: '出会う運命の人どうしは、見えない赤い糸で結ばれている。この糸は、私が歩んできたチーム、プロダクト、そして街をひとつにつないでいます。' }
   ]
-};
+} as const;
 
 const en = {
   nav: { story: 'Story', products: 'Products', japan: 'Japan', contact: 'Write to me' },
@@ -35,15 +35,16 @@ const en = {
     kicker: 'Tokyo · since April 2026',
     title: 'Full-Stack Software Engineer',
     lead: 'I take products from a first idea to real users, then I count what happened.',
-    hint: 'Scroll, and the seal follows the thread. Tap the seal to see what the thread means.'
+    hint: 'Scroll, and the seal follows the thread. Tap the seal to see what the thread means.',
+    scribble: { struck: ['I do everything', 'AI does everything'], rest: 'Agents do most of the work, but someone has to lead them :)' }
   },
   impact: {
     title: 'What happened',
     sub: 'Numbers first. The story behind each one is a tap away.',
     stats: [
-      { n: 510, suffix: '+', label: 'enterprise customers on the platform I built for', more: 'Efilli is Turkey’s leading consent management platform, running on 3,000+ domains.' },
-      { n: 3, label: 'customers bought my product while it was still in closed beta', more: 'The Accessibility Platform: my prototype, my backend, my deployment.' },
-      { n: 100, prefix: '~', label: 'consent banners built for corporate websites', more: 'Many of Turkey’s top 100 companies still use these designs.' },
+      { n: 510, suffix: '+', label: 'enterprise customers on the platform I worked on', more: 'Efilli is Turkey’s leading consent management platform, running on 3,000+ domains. I was part of the team behind it.' },
+      { n: 3, label: 'customers bought it while it was still in closed beta', more: 'The Accessibility Platform: a company product whose development I was responsible for.' },
+      { n: 100, prefix: '~', label: 'consent banners built for corporate websites', more: 'I designed them for many of Turkey’s top 100 companies, then sat in setup and performance meetings with most of them. Many still use them.' },
       { n: 1000, suffix: '+', label: 'AI-verified cookie records in production', more: 'Crawled with Puppeteer and Redis, checked by AI APIs before they are stored.' },
       { n: 2, suffix: 'M+', label: 'visitors on a blog I wrote as a hobby', more: '60 articles, top 5 on Google for most target keywords.' }
     ]
@@ -60,7 +61,7 @@ const en = {
         when: 'Feb 2024', where: 'Efilli', role: 'Full-stack developer', knot: 'promoted',
         body: 'The company was in its fastest growth stage, and our team was rewarded for it more than once. This is where I started owning products.',
         items: [
-          { title: 'Accessibility Platform, 0 to 1', body: 'Anticipating the European Accessibility Act, I designed the first prototype and it became a new Efilli product. I planned the system, built the backend, ran frontend planning with a senior developer and deployed everything myself: SSH, Docker, CI/CD, domain and SSL.', win: [{ m: 'Sold to 3 customers' }, ' while still in closed beta.'], beam: true },
+          { title: 'Accessibility Platform, 0 to 1', body: 'Ahead of the European Accessibility Act, I prepared the plan and presented it; it became a new Efilli product. Development was my responsibility: I wrote the backend, planned the frontend with a senior developer, ran the DevOps setup end to end, from zero to one (SSH, Docker, CI/CD, domain, SSL), and shipped it to production.', win: [{ m: 'Sold to 3 customers' }, ' while still in closed beta.'], beam: true },
           { title: 'AI-assisted cookie data system', body: 'Crawls client websites with scheduled Puppeteer and Redis jobs that recover on their own, and checks every cookie with AI APIs before it is stored.', win: [{ m: '1,000+ verified records' }, ' in Efilli’s production database.'] },
           { title: 'Mobile consent test environment', body: 'Built from scratch with React Native to test Efilli’s mobile product.', win: [{ m: 'It became a sales tool' }, ': prospects got their own access and sales used it in live meetings.'] },
           { title: 'Enterprise meetings', body: 'Led technical sales and integration meetings with engineering teams, solving the integration and SEO issues that can follow an install.', win: [{ m: 'Turkey’s largest companies' }, ' were on the other side of the table.'] }
@@ -72,7 +73,7 @@ const en = {
   },
   move: {
     title: 'The thread didn’t snap. It got a bow.',
-    from: { when: 'March 2026', where: 'İzmir, Türkiye', text: 'Left Efilli, even though they asked me to stay.' },
+    from: { when: 'March 2026', where: 'İzmir, Türkiye', text: 'I decided to draw a new path in my career. This time the meeting was with Efilli, not a client. Everything was good, but I chose to draw that path in Japan, and I resigned.' },
     to: { when: 'April 2026', where: 'Tokyo, 日本', text: 'Moved to Japan and started Japanese at ISI Language School.' },
     bow: 'a new knot, tied on purpose'
   },
@@ -133,7 +134,9 @@ const en = {
     copied: 'Copied'
   },
   footer: 'Drawn by hand: one SVG thread, no animation library.',
-  close: 'Close'
+  close: 'Close',
+  top: 'Back to top',
+  theme: { dark: 'Dark mode', light: 'Light mode' }
 };
 
 const tr: typeof en = {
@@ -143,15 +146,16 @@ const tr: typeof en = {
     kicker: 'Tokyo · Nisan 2026’dan beri',
     title: 'Full-Stack Yazılım Mühendisi',
     lead: 'Ürünleri ilk fikirden gerçek kullanıcılara taşıyorum, sonra neler olduğunu sayıyorum.',
-    hint: 'Kaydır, mühür ipi takip etsin. İpin ne anlama geldiğini görmek için mühre dokun.'
+    hint: 'Kaydır, mühür ipi takip etsin. İpin ne anlama geldiğini görmek için mühre dokun.',
+    scribble: { struck: ['Her şeyi ben yapıyorum', 'her şeyi AI yapıyor'], rest: 'İşin çoğunu ajanlar yapıyor, ama onları da birinin yönetmesi gerek :)' }
   },
   impact: {
     title: 'Neler oldu',
     sub: 'Önce sayılar. Her birinin hikâyesi bir dokunuş uzakta.',
     stats: [
-      { n: 510, suffix: '+', label: 'kurumsal müşteri, geliştirdiğim platformda', more: 'Efilli, Türkiye’nin lider çerez onay platformu; 3.000+ domainde çalışıyor.' },
-      { n: 3, label: 'müşteri, ürünüm daha kapalı betadayken satın aldı', more: 'Erişilebilirlik Platformu: prototip, backend ve kurulum benden.' },
-      { n: 100, prefix: '~', label: 'kurumsal siteler için çerez banner’ı', more: 'Türkiye’nin ilk 100 şirketinin birçoğu bu tasarımları hâlâ kullanıyor.' },
+      { n: 510, suffix: '+', label: 'kurumsal müşteri, ekibinde yer aldığım platformda', more: 'Efilli, Türkiye’nin lider çerez onay platformu; 3.000+ domainde çalışıyor. Ben de bu platformun ekibindeydim.' },
+      { n: 3, label: 'müşteri, ürün daha kapalı betadayken satın aldı', more: 'Erişilebilirlik Platformu: geliştirme sorumluluğunu üstlendiğim bir şirket projesi.' },
+      { n: 100, prefix: '~', label: 'kurumsal siteler için çerez banner’ı', more: 'Bu tasarımları Türkiye’nin ilk 100 şirketinin birçoğu için geliştirdim; çoğuyla kurulum ve performans toplantıları yaptık. Birçoğu hâlâ kullanıyor.' },
       { n: 1000, suffix: '+', label: 'AI ile doğrulanmış çerez kaydı canlıda', more: 'Puppeteer ve Redis ile taranıyor, kaydedilmeden önce AI API’leriyle kontrol ediliyor.' },
       { n: 2, suffix: 'M+', label: 'ziyaretçi, hobi olarak yazdığım blogda', more: '60 makale, hedef kelimelerin çoğunda Google’da ilk 5.' }
     ]
@@ -168,7 +172,7 @@ const tr: typeof en = {
         when: 'Şub 2024', where: 'Efilli', role: 'Full-stack geliştirici', knot: 'terfi',
         body: 'Şirket en hızlı büyüme dönemindeydi; ekibimiz bu büyüme için birden çok kez ödüllendirildi. Ürün sahibi olmaya burada başladım.',
         items: [
-          { title: 'Erişilebilirlik Platformu, sıfırdan bire', body: 'Avrupa Erişilebilirlik Yasası’nı öngörerek ilk prototipi tasarladım; yeni bir Efilli ürünü oldu. Sistemi planladım, backend’i yazdım, frontend planlamasını kıdemli bir geliştiriciyle yürüttüm ve her şeyi kendim kurdum: SSH, Docker, CI/CD, domain ve SSL.', win: [{ m: '3 müşteriye satıldı' }, ', ürün daha kapalı betadayken.'], beam: true },
+          { title: 'Erişilebilirlik Platformu, sıfırdan bire', body: 'Avrupa Erişilebilirlik Yasası öncesinde planı hazırlayıp sundum; yeni bir Efilli ürünü oldu. Geliştirme sorumluluğu bendeydi: backend’i yazdım, frontend planlamasını kıdemli bir geliştiriciyle yürüttüm, DevOps kurulumunu (SSH, Docker, CI/CD, domain, SSL) sıfırdan bire uçtan uca yürüttüm ve ürünü başarıyla canlıya aldım.', win: [{ m: '3 müşteriye satıldı' }, ', ürün daha kapalı betadayken.'], beam: true },
           { title: 'AI destekli çerez veri sistemi', body: 'Müşteri sitelerini, hata sonrası kendini toparlayan zamanlanmış Puppeteer ve Redis işleriyle tarıyor; her çerezi kaydetmeden önce AI API’leriyle doğruluyor.', win: [{ m: '1.000+ doğrulanmış kayıt' }, ' Efilli’nin canlı veritabanında.'] },
           { title: 'Mobil onay test ortamı', body: 'Efilli’nin mobil ürününü test etmek için React Native ile sıfırdan kurdum.', win: [{ m: 'Satış aracına dönüştü' }, ': adaylar kendi erişimlerini aldı, satış ekibi canlı toplantılarda kullandı.'] },
           { title: 'Kurumsal toplantılar', body: 'Mühendislik ekipleriyle teknik satış ve entegrasyon toplantılarını yönettim; kurulum sonrası çıkabilecek entegrasyon ve SEO sorunlarını çözdüm.', win: [{ m: 'Türkiye’nin en büyük şirketleri' }, ' masanın karşı tarafındaydı.'] }
@@ -180,7 +184,7 @@ const tr: typeof en = {
   },
   move: {
     title: 'İp kopmadı. Kurdele bağlandı.',
-    from: { when: 'Mart 2026', where: 'İzmir, Türkiye', text: 'Kalmamı istemelerine rağmen Efilli’den ayrıldım.' },
+    from: { when: 'Mart 2026', where: 'İzmir, Türkiye', text: 'Kariyerimde yeni bir yol çizmeye karar verdim. Bu kez toplantıyı bir müşteriyle değil, Efilli ile yaptım. Her şey güzeldi, ama o yolu Japonya’da çizmeye karar verdim ve istifa ettim.' },
     to: { when: 'Nisan 2026', where: 'Tokyo, 日本', text: 'Japonya’ya taşındım ve ISI Dil Okulu’nda Japonca eğitimine başladım.' },
     bow: 'bilerek atılmış yeni bir düğüm'
   },
@@ -241,7 +245,9 @@ const tr: typeof en = {
     copied: 'Kopyalandı'
   },
   footer: 'Elle çizildi: tek bir SVG ip, animasyon kütüphanesi yok.',
-  close: 'Kapat'
+  close: 'Kapat',
+  top: 'Başa dön',
+  theme: { dark: 'Koyu tema', light: 'Açık tema' }
 };
 
 export const COPY = { en, tr };
