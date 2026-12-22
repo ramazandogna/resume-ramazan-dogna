@@ -1,185 +1,343 @@
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
+import cvPdf from '../assets/001_Ramazan_Dogan_Software_Engineer.pdf?url';
+import { aiProjectsData, projectsData, type Project } from '../data/data';
+import { COPY, EMAIL, SEAL, draftMail, type Copy, type Intent, type L, type MailLang, type Rich } from './copy';
+import { startThread } from './thread';
 
-// Prototype of the "hanko + red thread" concept.
-// One red thread runs through every [data-knot] on the page. It draws itself
-// as you scroll and a small seal rides its tip, catching up with a spring.
-// Cards marked [data-stamp] get stamped once when they come into view.
+const ALL = [...projectsData, ...aiProjectsData];
+const byId = (id: string) => ALL.find(p => p.id === id)!;
+const MAIN = ['rei-kit', 'nihongo-grammar', 'kakehashi', 'ethicall', 'lugu', 'rirekisho-maker', 'around-the-table', 'around-the-table-site'];
+const MORE = ['hibi', 'kakei', 'interview-os', 'pixel-powerpoint', 'rakun-medya', 'sonic-sculpt', 'local-sales-system', 'scrape-and-compare', 'marketplace'];
+const ON_REI = new Set(['kakehashi', 'rirekisho-maker', 'around-the-table-site', 'hibi', 'kakei']);
+const AI = new Set(aiProjectsData.map(p => p.id));
+const JA_CV = '/?lang=ja';
 
-const IMPACT = [
-  { n: 510, suffix: '+', label: 'enterprise customers on the platform I worked on', more: 'Efilli is Turkey’s leading consent management platform, running on 3,000+ domains.' },
-  { n: 3, suffix: '', label: 'customers bought my product while it was in closed beta', more: 'The Accessibility Platform: my prototype, my backend, my deployment.' },
-  { n: 100, prefix: '~', suffix: '', label: 'consent banners built for corporate websites', more: 'Many of Turkey’s top 100 companies still use these designs.' },
-  { n: 1000, suffix: '+', label: 'AI-verified cookie records in production', more: 'Crawled with Puppeteer and Redis, checked by AI APIs before being stored.' },
-  { n: 2, suffix: 'M+', label: 'visitors on a blog I wrote as a hobby', more: '60 articles, top 5 on Google for most target keywords.' }
-];
-
-const LADDER = [
-  { when: 'Jul 2023', role: 'Intern · Smartmole’s', win: 'Built the corporate website. Still in use.' },
-  { when: 'Aug 2023', role: 'Intern · Efilli', win: 'A Chrome extension that collected cookies for 1.5 years in production.' },
-  { when: 'Oct 2023', role: 'Frontend · Efilli', win: 'Offered a job. ~100 banner interfaces for big brands.' },
-  { when: 'Feb 2024', role: 'Full-Stack · Efilli', win: 'Took a product from 0 to 1 and sold it in beta.' },
-  { when: 'Mar 2026', role: 'Tokyo', win: 'Asked to stay. Moved to Japan to build my career here.' }
-];
-
-const APPS = ['Kakehashi', 'Hibi', 'Kakei', 'Rirekisho Maker'];
-
-const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-function useCount(target: number, run: boolean) {
-  const [v, setV] = useState(0);
-  useEffect(() => {
-    if (!run) return;
-    if (reduced()) return setV(target);
-    let raf = 0;
-    const t0 = performance.now();
-    const step = (t: number) => {
-      const k = Math.min(1, (t - t0) / 900);
-      setV(Math.round(target * (1 - (1 - k) ** 3)));
-      if (k < 1) raf = requestAnimationFrame(step);
-    };
-    raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
-  }, [target, run]);
-  return v;
+// English and Turkish live here; 日本語 opens the 履歴書 viewer on the main page.
+function useLangLite(): [L, (l: L) => void] {
+  const [lang, setLang] = useState<L>(() => {
+    const q = new URLSearchParams(location.search).get('lang');
+    if (q === 'tr' || q === 'en') return q;
+    const saved = localStorage.getItem('lang');
+    if (saved === 'tr' || saved === 'en') return saved;
+    return navigator.language.toLowerCase().startsWith('tr') ? 'tr' : 'en';
+  });
+  useEffect(() => { document.documentElement.lang = lang; }, [lang]);
+  return [lang, l => { localStorage.setItem('lang', l); setLang(l); }];
 }
 
-function Stat({ item }: { item: (typeof IMPACT)[number] }) {
+const rich = (parts: Rich) =>
+  parts.map((p, i) => (typeof p === 'string' ? <Fragment key={i}>{p}</Fragment> : <mark key={i} data-r="mark" className="ring">{p.m}</mark>));
+
+function useReveal(dep: unknown) {
+  useEffect(() => {
+    const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && (e.target.classList.add('in'), io.unobserve(e.target))), { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.rv:not(.in)').forEach(el => io.observe(el));
+    return () => io.disconnect();
+  }, [dep]);
+}
+
+function Stat({ item, lang }: { item: Copy['impact']['stats'][number] & { prefix?: string; suffix?: string }; lang: L }) {
   const ref = useRef<HTMLButtonElement>(null);
-  const [seen, setSeen] = useState(false);
+  const [v, setV] = useState(0);
   const [open, setOpen] = useState(false);
   useEffect(() => {
-    const io = new IntersectionObserver(([e]) => e.isIntersecting && setSeen(true), { threshold: 0.6 });
-    io.observe(ref.current!);
+    const el = ref.current!;
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return setV(item.n);
+      const t0 = performance.now();
+      const step = (t: number) => { const k = Math.min(1, (t - t0) / 1100); setV(Math.round(item.n * (1 - (1 - k) ** 3))); if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    }, { threshold: 0.7 });
+    io.observe(el);
     return () => io.disconnect();
-  }, []);
-  const v = useCount(item.n, seen);
+  }, [item.n]);
   return (
-    <button ref={ref} className={`stat${seen ? ' is-stamped' : ''}${open ? ' is-open' : ''}`} onClick={() => setOpen(o => !o)} aria-expanded={open}>
-      <span className="stat__mark" aria-hidden>済</span>
-      <span className="stat__n">{item.prefix}{v.toLocaleString('en-US')}{item.suffix}</span>
+    <button ref={ref} className={`stat${open ? ' is-open' : ''}`} onClick={() => setOpen(o => !o)} aria-expanded={open}>
+      <span className="stat__n" data-r="stat">
+        {item.prefix}{v.toLocaleString(lang === 'tr' ? 'tr-TR' : 'en-US')}{item.suffix}
+        <span className="stamp" aria-hidden>済</span>
+      </span>
       <span className="stat__label">{item.label}</span>
       <span className="stat__more">{item.more}</span>
     </button>
   );
 }
 
-export default function Hanko() {
-  const pathRef = useRef<SVGPathElement>(null);
-  const svgRef = useRef<SVGSVGElement>(null);
-  const sealRef = useRef<HTMLButtonElement>(null);
-  const [kana, setKana] = useState(false);
+function Card({ p, t }: { p: Project; t: Copy }) {
+  const secondary = p.demoUrl ? (/github/i.test(p.demoUrl) ? t.products.source : t.products.beta) : null;
+  return (
+    <article className={`card rv${p.id === 'rei-kit' ? ' card--root' : ''}`} data-r="card">
+      <div className="card__shot" style={{ backgroundImage: p.imageBlur ? `url(${p.imageBlur})` : undefined }}>
+        {p.image && <img src={p.image} alt="" loading="lazy" decoding="async" />}
+      </div>
+      <div className="card__body">
+        <div className="card__tags">
+          {ON_REI.has(p.id) && <span className="tag tag--rei">{t.products.onRei}</span>}
+          {AI.has(p.id) && <span className="tag">{t.products.ai}</span>}
+        </div>
+        <h3>{p.title.split(' — ')[0]}</h3>
+        <p className="card__sub">{p.title.split(' — ')[1]}</p>
+        <p>{t.products.blurbs[p.id]}</p>
+        <div className="card__links">
+          {p.linkUrl && <a className="pill pill--ink" href={p.linkUrl} target="_blank" rel="noreferrer">{t.products.open} ↗</a>}
+          {p.demoUrl && <a className="pill" href={p.demoUrl} target="_blank" rel="noreferrer">{secondary} ↗</a>}
+        </div>
+      </div>
+    </article>
+  );
+}
 
+function Contact({ t, lang }: { t: Copy; lang: L }) {
+  const [intent, setIntent] = useState<Intent>(() => (new URLSearchParams(location.search).get('intent') as Intent) || 'hire');
+  const [mailLang, setMailLang] = useState<MailLang>(lang);
+  const [f, setF] = useState({ name: '', company: '', message: '' });
+  const [copied, setCopied] = useState(false);
+  useEffect(() => setMailLang(lang), [lang]);
+  const field = (k: keyof typeof f) => ({ value: f[k], onChange: (e: { target: { value: string } }) => setF({ ...f, [k]: e.target.value }) });
+  return (
+    <div className="contact rv">
+      <div className="intents" role="radiogroup">
+        {(Object.keys(t.contact.intents) as Intent[]).map(k => (
+          <button key={k} role="radio" aria-checked={intent === k} className={`intent${intent === k ? ' is-on' : ''}`} onClick={() => setIntent(k)}>
+            <strong>{t.contact.intents[k][0]}</strong>
+            <span>{t.contact.intents[k][1]}</span>
+          </button>
+        ))}
+      </div>
+      <form className="mailform" onSubmit={e => { e.preventDefault(); location.href = draftMail(intent, mailLang, f); }}>
+        <label><span>{t.contact.name}</span><input {...field('name')} autoComplete="name" /></label>
+        {intent !== 'hello' && <label><span>{t.contact.company}</span><input {...field('company')} autoComplete="organization" /></label>}
+        <label className="wide"><span>{t.contact.message}</span><textarea rows={4} {...field('message')} /></label>
+        <div className="mailform__foot wide">
+          <div className="seg" role="radiogroup" aria-label={t.contact.mailLang}>
+            <span>{t.contact.mailLang}</span>
+            {(['en', 'tr', 'ja'] as MailLang[]).map(l => (
+              <button type="button" key={l} role="radio" aria-checked={mailLang === l} className={mailLang === l ? 'is-on' : ''} onClick={() => setMailLang(l)}>
+                {l === 'ja' ? '日本語' : l.toUpperCase()}
+              </button>
+            ))}
+          </div>
+          <button type="submit" className="pill pill--shu">{t.contact.send} →</button>
+          <button type="button" className="pill" onClick={() => navigator.clipboard?.writeText(EMAIL).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1600); })}>
+            {copied ? `✓ ${t.contact.copied}` : t.contact.copy}
+          </button>
+        </div>
+      </form>
+    </div>
+  );
+}
+
+function Popover({ open, onClose, children, className }: { open: boolean; onClose: () => void; children: ReactNode; className: string }) {
+  const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const path = pathRef.current!, svg = svgRef.current!, seal = sealRef.current!;
-    let pts: { x: number; y: number; s: number }[] = [];
-    let total = 0, s = 0, vel = 0, raf = 0, last = 0;
-    let knots: { el: Element; s: number }[] = [];
+    if (!open) return;
+    const key = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    const click = (e: MouseEvent) => !ref.current?.parentElement?.contains(e.target as Node) && onClose();
+    addEventListener('keydown', key); addEventListener('pointerdown', click);
+    return () => { removeEventListener('keydown', key); removeEventListener('pointerdown', click); };
+  }, [open, onClose]);
+  return <div ref={ref} className={`${className}${open ? ' is-open' : ''}`} hidden={!open}>{children}</div>;
+}
 
-    // Build one smooth path through the knots' real positions.
-    const build = () => {
-      const els = [...document.querySelectorAll('[data-knot]')];
-      const p = els.map(el => {
-        const r = el.getBoundingClientRect();
-        return { x: r.left + r.width / 2 + scrollX, y: r.top + r.height / 2 + scrollY };
-      });
-      svg.setAttribute('height', String(document.documentElement.scrollHeight));
-      let d = `M${p[0].x},${p[0].y}`;
-      for (let i = 1; i < p.length; i++) {
-        const a = p[i - 1], b = p[i], my = (b.y - a.y) * 0.5;
-        d += ` C${a.x},${a.y + my} ${b.x},${b.y - my} ${b.x},${b.y}`;
-      }
-      path.setAttribute('d', d);
-      total = path.getTotalLength();
-      pts = [];
-      for (let l = 0; l <= total; l += 4) { const q = path.getPointAtLength(l); pts.push({ x: q.x, y: q.y, s: l }); }
-      knots = els.map((el, i) => ({ el, s: i === 0 ? 0 : pts.reduce((best, q) => (Math.hypot(q.x - p[i].x, q.y - p[i].y) < Math.hypot(best.x - p[i].x, best.y - p[i].y) ? q : best)).s }));
-      path.style.strokeDasharray = `${total} ${total}`;
-    };
+export default function Hanko() {
+  const [lang, setLang] = useLangLite();
+  const t = COPY[lang];
+  const back = useRef<SVGPathElement>(null), front = useRef<SVGPathElement>(null);
+  const svgB = useRef<SVGSVGElement>(null), svgF = useRef<SVGSVGElement>(null), seal = useRef<HTMLButtonElement>(null);
+  const [sealOpen, setSealOpen] = useState(false);
+  const [cvOpen, setCvOpen] = useState(false);
+  const [active, setActive] = useState('');
 
-    // Scroll -> length: the first point (by running max of y) below the reading line.
-    const target = () => {
-      if (reduced()) return total;
-      const line = scrollY + innerHeight * 0.55;
-      let maxY = -Infinity;
-      for (const q of pts) { maxY = Math.max(maxY, q.y); if (maxY >= line) return q.s; }
-      return total;
-    };
-
-    const frame = (t: number) => {
-      raf = 0;
-      const dt = last ? Math.min(0.034, (t - last) / 1000) : 0.016; last = t;
-      const goal = target(), w = 9;
-      if (reduced()) { s = goal; vel = 0; }
-      else { vel += (w * w * (goal - s) - 2 * w * vel) * dt; s += vel * dt; }
-      const settled = Math.abs(goal - s) < 0.3 && Math.abs(vel) < 2;
-      if (settled) { s = goal; vel = 0; }
-      path.style.strokeDashoffset = String(total - s);
-      const q = path.getPointAtLength(Math.max(0, s)), q2 = path.getPointAtLength(Math.min(total, s + 2));
-      const tilt = Math.max(-18, Math.min(18, Math.atan2(q2.x - q.x, q2.y - q.y) * -20));
-      seal.style.transform = `translate3d(${q.x}px, ${q.y}px, 0) translate(-50%, -50%) rotate(${tilt}deg)`;
-      for (const k of knots) k.el.classList.toggle('is-passed', s >= k.s - 2);
-      if (!settled) raf = requestAnimationFrame(frame); else last = 0;
-    };
-    const wake = () => { if (!raf) raf = requestAnimationFrame(frame); };
-
-    build(); wake();
-    const ro = new ResizeObserver(() => { build(); wake(); });
-    ro.observe(document.body);
-    addEventListener('scroll', wake, { passive: true });
-    return () => { ro.disconnect(); removeEventListener('scroll', wake); cancelAnimationFrame(raf); };
+  useReveal(lang);
+  useEffect(() => startThread({ back: back.current!, front: front.current!, svgs: [svgB.current!, svgF.current!], seal: seal.current! }), [lang]);
+  useEffect(() => {
+    const ids = ['story', 'products', 'japan', 'contact'];
+    const on = () => { let cur = ''; for (const id of ids) { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top < innerHeight * 0.4) cur = id; } setActive(cur); };
+    on(); addEventListener('scroll', on, { passive: true });
+    return () => removeEventListener('scroll', on);
   }, []);
+  useEffect(() => {
+    if (!sealOpen) return;
+    const key = (e: KeyboardEvent) => e.key === 'Escape' && setSealOpen(false);
+    addEventListener('keydown', key);
+    return () => removeEventListener('keydown', key);
+  }, [sealOpen]);
+
+  const fullStack = t.story.chapters;
 
   return (
     <div className="hk">
-      <svg ref={svgRef} className="hk-thread" width="100%" aria-hidden>
-        <path ref={pathRef} />
-      </svg>
-      <button ref={sealRef} className={`hk-seal${kana ? ' is-kana' : ''}`} onClick={() => setKana(k => !k)} aria-label="Seal: show my name in katakana">
-        <span className="hk-seal__ink">{kana ? 'ラマザン' : 'R'}</span>
+      <svg ref={svgB} className="thread thread--back" aria-hidden><path ref={back} /></svg>
+
+      <header className="bar">
+        <nav className="strip strip--nav" aria-label="Sections">
+          <a className="logo" href="#top" aria-label="Ramazan Doğan, top"><img src="/seal.svg" alt="" width="26" height="26" /></a>
+          {(['story', 'japan', 'products'] as const).map(k => (
+            <a key={k} href={`#${k}`} aria-current={active === k ? 'true' : undefined}>{t.nav[k]}</a>
+          ))}
+          <a href="#contact" className="accent" aria-current={active === 'contact' ? 'true' : undefined}>{t.nav.contact}</a>
+        </nav>
+        <div className="strip strip--set">
+          <div className="langs" role="group" aria-label="Language">
+            {(['en', 'tr'] as L[]).map(l => (
+              <button key={l} aria-pressed={lang === l} onClick={() => setLang(l)}>{l.toUpperCase()}</button>
+            ))}
+            <a href={JA_CV} lang="ja">日本語</a>
+          </div>
+          <div className="cv">
+            <button className="pill pill--ink" aria-expanded={cvOpen} onClick={() => setCvOpen(o => !o)}>{t.cv.button} ▾</button>
+            <Popover open={cvOpen} onClose={() => setCvOpen(false)} className="cv__menu">
+              <a href={cvPdf} download="Ramazan_Dogan_Software_Engineer.pdf" onClick={() => setCvOpen(false)}>
+                <strong>{t.cv.en} ↓</strong><span>{t.cv.enNote}</span>
+              </a>
+              <a href={JA_CV} lang="ja">
+                <strong>{t.cv.ja} →</strong><span>{t.cv.jaNote}</span>
+              </a>
+            </Popover>
+          </div>
+        </div>
+      </header>
+
+      <button ref={seal} className="seal" onClick={() => setSealOpen(o => !o)} aria-label="The seal: what the red thread means" aria-expanded={sealOpen}>
+        <img src="/seal.svg" alt="" />
       </button>
 
-      <section className="scene hero">
-        <p className="eyebrow">Full-Stack Software Engineer · Tokyo</p>
-        <h1>
-          Ramazan Doğan<span className="hero__knot" data-knot />
-        </h1>
-        <p className="lead">I take products from a first idea to real users, and I like to count what happened after.</p>
-        <p className="hint">Scroll. The seal follows the thread.</p>
-      </section>
+      <main id="top">
+        <section className="scene hero">
+          <div className="beam beam--hero" aria-hidden />
+          <p className="kicker rv">{t.hero.kicker}</p>
+          <h1 className="rv">
+            <span className="seal-start" data-r="seal-start" aria-hidden />
+            <span data-r="hero-name">Ramazan Doğan</span>
+          </h1>
+          <p className="hero__title rv">
+            <span data-r="hero-title">{t.hero.title}</span>
+            <span className="hero__end" data-r="hero-end" aria-hidden />
+          </p>
+          <p className="lead rv">{t.hero.lead}</p>
+          <p className="hint rv">{t.hero.hint}</p>
+        </section>
 
-      <section className="scene impact">
-        <h2 data-knot>What happened</h2>
-        <div className="stats">{IMPACT.map(i => <Stat key={i.label} item={i} />)}</div>
-        <p className="hint">Tap a number for the story behind it.</p>
-      </section>
+        <section className="scene impact">
+          <h2 className="rv" data-r="impact-title">{t.impact.title}</h2>
+          <p className="sub rv">{t.impact.sub}</p>
+          <div className="stats">{t.impact.stats.map(s => <Stat key={s.label} item={s} lang={lang} />)}</div>
+        </section>
 
-      <section className="scene ladder">
-        <h2>Intern to owner, in under three years</h2>
-        <ol>
-          {LADDER.map((l, i) => (
-            <li key={l.when} className={i % 2 ? 'r' : 'l'}>
-              <span className="knot" data-knot />
-              <time>{l.when}</time>
-              <strong>{l.role}</strong>
-              <p>{l.win}</p>
-            </li>
+        <section className="scene story" id="story">
+          <h2 className="rv" data-r="story-title">{rich(t.story.title)}</h2>
+          <p className="sub rv">{t.story.sub}</p>
+          <div className="chapters">
+            {fullStack.map(c => (
+              <article key={c.when} className="chapter rv" data-r="chapter">
+                {c.knot && <span className="knot-label" data-r="knot">{c.knot}</span>}
+                <div className="chapter__meta"><time>{c.when}</time><span>{c.where}</span></div>
+                <span className="chapter__dot" data-r="rail" />
+                <div className="chapter__body">
+                  <h3>{c.role}</h3>
+                  <p>{c.body}</p>
+                  {c.win && <p className="win">{rich(c.win)}</p>}
+                  {c.items?.map(it => (
+                    <div key={it.title} className={`item${it.beam ? ' item--beam' : ''}`}>
+                      {it.beam && <div className="beam beam--spot" aria-hidden />}
+                      <h4>{it.title}</h4>
+                      <p>{it.body}</p>
+                      <p className="win">{rich(it.win)}</p>
+                    </div>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="scene move">
+          <div className="beam beam--night" aria-hidden />
+          <h2 className="rv">{t.move.title}</h2>
+          <div className="move__row">
+            <div className="place rv">
+              <span className="place__dot" data-r="move-from" />
+              <time>{t.move.from.when}</time>
+              <strong>{t.move.from.where}</strong>
+              <p>{t.move.from.text}</p>
+            </div>
+            <figure className="bow" data-r="bow">
+              <svg viewBox="0 0 120 70" aria-hidden>
+                <path d="M60 35 C40 8 12 10 14 30 C16 48 42 44 60 35 Z" />
+                <path d="M60 35 C80 8 108 10 106 30 C104 48 78 44 60 35 Z" />
+                <path className="tail" d="M58 37 L44 64 M62 37 L78 62" />
+                <circle cx="60" cy="35" r="5.5" />
+              </svg>
+              <figcaption>{t.move.bow}</figcaption>
+            </figure>
+            <div className="place rv">
+              <span className="place__dot" data-r="move-to" />
+              <time>{t.move.to.when}</time>
+              <strong>{t.move.to.where}</strong>
+              <p>{t.move.to.text}</p>
+            </div>
+          </div>
+        </section>
+
+        <section className="scene japan" id="japan">
+          <div className="beam beam--sun" aria-hidden />
+          <p className="jp rv" lang="ja"><span data-r="jp">日本で、つくる。</span></p>
+          <p className="gloss rv">{t.japan.gloss}</p>
+          <p className="lead rv">{t.japan.body}</p>
+        </section>
+
+        <section className="scene products" id="products">
+          <h2 className="rv" data-r="products-title">{rich(t.products.title)}</h2>
+          <p className="sub rv">{t.products.sub}</p>
+          <div className="grid">{MAIN.map(id => <Card key={id} p={byId(id)} t={t} />)}</div>
+          <h3 className="more__title rv">{t.products.moreTitle}</h3>
+          <ul className="more rv">
+            {MORE.map(id => {
+              const p = byId(id), name = p.title.split(' — ')[0];
+              return (
+                <li key={id}>
+                  {p.linkUrl ? <a href={p.linkUrl} target="_blank" rel="noreferrer">{name} ↗</a> : <span>{name}</span>}
+                  <em>{t.products.more[id]}</em>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+
+        <section className="scene skills">
+          <h2 className="rv">{t.skills.title}</h2>
+          <dl className="rv" data-r="skills">
+            {t.skills.groups.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+          </dl>
+        </section>
+
+        <section className="scene contact-scene" id="contact">
+          <h2 className="rv big" data-r="contact-title">{rich(t.contact.title)}<span className="end" data-r="end" aria-hidden /></h2>
+          <p className="sub rv">{t.contact.sub}</p>
+          <Contact t={t} lang={lang} />
+        </section>
+      </main>
+
+      <footer className="foot">
+        <span>Ramazan Doğan · Tokyo · 2026</span>
+        <span>{t.footer}</span>
+      </footer>
+
+      <svg ref={svgF} className="thread thread--front" aria-hidden><path ref={front} /></svg>
+
+      {sealOpen && (
+        <div className="sealcard" role="dialog" aria-label={SEAL.title}>
+          <button className="sealcard__x" onClick={() => setSealOpen(false)} aria-label={t.close}>×</button>
+          <p className="sealcard__kana" lang="ja">{SEAL.kana}</p>
+          <p className="sealcard__latin">{SEAL.latin}</p>
+          <p className="sealcard__title">{SEAL.title}</p>
+          {SEAL.lines.map(l => (
+            <p key={l.lang} className="sealcard__line" lang={l.lang.toLowerCase()}><span>{l.lang}</span>{l.text}</p>
           ))}
-        </ol>
-      </section>
-
-      <section className="scene tree">
-        <h2>One foundation, four products</h2>
-        <div className="tree__apps">{APPS.map(a => <span key={a} className="leaf">{a}</span>)}</div>
-        <div className="tree__root" data-knot>
-          <strong>REI-KIT</strong>
-          <span>my open-source Vue design system on npm</span>
         </div>
-      </section>
-
-      <section className="scene japan">
-        <p className="jp" data-knot>日本で、つくる。</p>
-        <p className="lead">Studying Japanese at ISI in Tokyo, building products for people who live here.</p>
-      </section>
+      )}
     </div>
   );
 }
