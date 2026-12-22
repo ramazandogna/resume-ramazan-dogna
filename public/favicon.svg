@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <pattern id="weave" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="3" height="3" fill="#9e2219"/><rect width="1.8" height="3" fill="#d9473c"/>
+    </pattern>
+  </defs>
+  <g transform="translate(5 9) scale(.84)">
+    <rect x="2" y="2" width="60" height="60" rx="14" fill="#c8342a"/>
+    <rect x="9" y="9" width="46" height="46" rx="8" fill="none" stroke="#f7f3ec" stroke-width="3"/>
+    <text x="32" y="44" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="32" font-weight="700" fill="#f7f3ec">R</text>
+  </g>
+  <rect x="24.5" y="2" width="15" height="12" rx="3.5" fill="url(#weave)" stroke="#7d1a12" stroke-width=".8"/>
+</svg>

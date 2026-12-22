@@ -42,7 +42,7 @@ function useTheme(): [Theme, () => void] {
   });
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#121316' : '#f6f3ed');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#15191c' : '#f2f4f6');
   }, [theme]);
   return [theme, () => setTheme(th => { const n = th === 'dark' ? 'light' : 'dark'; localStorage.setItem('hk-theme', n); return n; })];
 }
@@ -186,7 +186,8 @@ export default function Hanko() {
     const b = seal.current!;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return setSealOpen(true);
     b.classList.remove('is-hit'); void b.offsetWidth; b.classList.add('is-hit');
-    setTimeout(() => { b.classList.remove('is-hit'); setSealOpen(true); }, 560);
+    setTimeout(() => setSealOpen(true), 300);
+    setTimeout(() => b.classList.remove('is-hit'), 760);
   };
   const back = useRef<SVGPathElement>(null), front = useRef<SVGPathElement>(null);
   const svgB = useRef<SVGSVGElement>(null), svgF = useRef<SVGSVGElement>(null), seal = useRef<HTMLButtonElement>(null);
@@ -429,7 +430,8 @@ export default function Hanko() {
       )}
 
       <button ref={tow} className="totop" onClick={toTop} aria-label={t.top} title={t.top}>
-        <svg viewBox="0 0 24 24" aria-hidden><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+        <svg className="wind" viewBox="0 0 60 60" aria-hidden><circle cx="30" cy="30" r="29" pathLength={1} /></svg>
+        <svg className="arrow" viewBox="0 0 24 24" aria-hidden><path d="M12 19V5M5 12l7-7 7 7" /></svg>
       </button>
     </div>
   );
