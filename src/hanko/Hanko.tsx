@@ -397,6 +397,20 @@ export default function Hanko() {
           </dl>
         </section>
 
+        <section className="scene langs-scene">
+          <h2 className="rv">{t.langs.title}</h2>
+          <p className="sub rv">{t.langs.sub}</p>
+          <ul className="langlist">
+            {t.langs.items.map(l => (
+              <li key={l.name} className="rv">
+                <span className="langlist__name ring" data-r="lang" data-turns={l.turns} lang={l.name === '日本語' ? 'ja' : l.name === 'Türkçe' ? 'tr' : 'en'}>{l.name}</span>
+                <span className="langlist__level">{l.level}</span>
+                <span className="langlist__note">{l.note}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
         <section className="scene contact-scene" id="contact">
           <h2 className="rv big" data-r="contact-title">{rich(t.contact.title)}<span className="end" data-r="end" aria-hidden /></h2>
           <p className="sub rv">{t.contact.sub}</p>

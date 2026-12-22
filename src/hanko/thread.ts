@@ -38,14 +38,16 @@ class Route {
   // A tilted ring through the element: flatter than the text, so it crosses
   // the letters. It starts on the side nearest the thread, runs the lower arc
   // in front of the words first, then goes round behind them.
-  ring(b: Box, o: { pad?: number; flat?: number; tilt?: number; turns?: number; across?: boolean } = {}) {
+  ring(b: Box, o: { pad?: number; flat?: number; tilt?: number; turns?: number; across?: boolean; spread?: number } = {}) {
     const rx = b.w / 2 + (o.pad ?? 16), ry = Math.max(10, b.h * (o.flat ?? 0.42)), tilt = ((o.tilt ?? -5) * Math.PI) / 180;
     const turns = o.turns ?? (o.across ? 1.5 : 1.08), cos = Math.cos(tilt), sin = Math.sin(tilt);
     const from = this.last ? Math.atan2((this.last.y - b.cy) / ry, (this.last.x - b.cx) / rx) : Math.PI;
     const a0 = Math.cos(from) >= 0 ? 0 : Math.PI, dir = a0 === 0 ? 1 : -1;
     const steps = Math.ceil(56 * turns);
     for (let i = 0; i <= steps; i++) {
-      const t = a0 + dir * 2 * Math.PI * turns * (i / steps), ex = rx * Math.cos(t), ey = ry * Math.sin(t);
+      // spread: each turn opens a little wider, so several turns read as a coil
+      const grow = (o.spread ?? 0) * turns * (i / steps);
+      const t = a0 + dir * 2 * Math.PI * turns * (i / steps), ex = (rx + grow) * Math.cos(t), ey = (ry + grow * 0.45) * Math.sin(t);
       this.add(b.cx + ex * cos - ey * sin, b.cy + ex * sin + ey * cos, { layer: Math.sin(t) > 0 ? 1 : 0, pin: true });
     }
     return this;
@@ -133,6 +135,12 @@ function route(): { r: Route; hold: number } {
   // Skills, then the last ring around "Get in touch", and rest.
   const sk = one('skills');
   if (sk) { const K = box(sk); r.add(K.x - 30, K.y).add(K.x - 30, K.b); }
+  // Languages: a full turn round the native one, less as the level drops.
+  for (const el of all('lang')) {
+    const L = box(el), turns = Number((el as HTMLElement).dataset.turns) || 1;
+    r.add(L.x - 34, L.y - 30).ring(L, { pad: 14, flat: 0.42, turns, spread: 5 }).mark(el);
+    r.add(Math.max(14, L.x - 34), r.last.y + 40);
+  }
   const ct = one('contact-title'), end = one('end');
   if (ct) { const m = ct.querySelector('[data-r="mark"]') ?? ct; const B = box(m); r.add(B.x - 40, B.y - 40).ring(B, { pad: 18, turns: 1.1 }).mark(m); }
   if (end) {

@@ -112,6 +112,15 @@ const en = {
       marketplace: 'second-hand marketplace'
     } as Record<string, string>
   },
+  langs: {
+    title: 'Languages',
+    sub: 'The thread winds round each one as far as I can go in it.',
+    items: [
+      { name: 'Türkçe', level: 'Native', note: 'My mother tongue.', turns: 4.5 },
+      { name: 'English', level: 'Professional working', note: 'Daily at work: specs, code reviews, client meetings.', turns: 2.5 },
+      { name: '日本語', level: 'Daily conversation · around N3', note: 'Studying full time at ISI since April 2026. No JLPT certificate yet.', turns: 1.08 }
+    ]
+  },
   skills: {
     title: 'Tools I reach for',
     groups: [
@@ -222,6 +231,15 @@ const tr: typeof en = {
       'scrape-and-compare': 'fiyat tarama ve karşılaştırma',
       marketplace: 'ikinci el pazar yeri'
     }
+  },
+  langs: {
+    title: 'Diller',
+    sub: 'İp her dilin etrafında, o dilde gidebildiğim kadar dolanıyor.',
+    items: [
+      { name: 'Türkçe', level: 'Ana dil', note: 'Ana dilim.', turns: 4.5 },
+      { name: 'English', level: 'Profesyonel çalışma seviyesi', note: 'İşte her gün: dokümanlar, code review, müşteri toplantıları.', turns: 2.5 },
+      { name: '日本語', level: 'Günlük konuşma · N3 civarı', note: 'Nisan 2026’dan beri ISI’da tam zamanlı öğreniyorum. Henüz JLPT sertifikam yok.', turns: 1.08 }
+    ]
   },
   skills: {
     title: 'Elimin altındaki araçlar',
