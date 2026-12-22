@@ -204,6 +204,10 @@ export function startThread(o: { back: SVGPathElement; front: SVGPathElement; sv
   let s = 0, vel = 0, raf = 0, last = 0, intro: number | null = null, built = false;
 
   const build = () => {
+    // The thread layers must not hold the page open: collapse them before
+    // measuring, or a page that got shorter keeps its old height (and the
+    // empty space under the footer) forever.
+    o.svgs.forEach(svg => svg.setAttribute('height', '0'));
     const { r, hold } = route();
     if (r.n.length < 2) return;
     const smp = sample(r.n, document.documentElement.clientWidth);
@@ -334,6 +338,7 @@ export function startThread(o: { back: SVGPathElement; front: SVGPathElement; sv
   document.addEventListener('visibilitychange', wake);
   return () => {
     ro.disconnect(); cancelAnimationFrame(raf); cancelAnimationFrame(pending);
+    o.svgs.forEach(svg => svg.setAttribute('height', '0'));
     removeEventListener('load', rebuild); removeEventListener('scroll', wake);
     document.removeEventListener('visibilitychange', wake);
   };

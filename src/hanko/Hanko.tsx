@@ -193,6 +193,15 @@ export default function Hanko() {
   const svgB = useRef<SVGSVGElement>(null), svgF = useRef<SVGSVGElement>(null), seal = useRef<HTMLButtonElement>(null);
   const [sealOpen, setSealOpen] = useState(false);
   const [cvOpen, setCvOpen] = useState(false);
+  const [setOpen, setSetOpen] = useState(false);
+  const setRef = useRef<HTMLDivElement>(null);
+  // Phone settings: a tap anywhere else folds the items back in.
+  useEffect(() => {
+    if (!setOpen) return;
+    const away = (e: PointerEvent) => { if (!setRef.current?.contains(e.target as Node) && !(e.target as Element).closest?.('.cv__menu')) setSetOpen(false); };
+    addEventListener('pointerdown', away);
+    return () => removeEventListener('pointerdown', away);
+  }, [setOpen]);
   const [active, setActive] = useState('');
 
   useReveal(lang);
@@ -246,17 +255,21 @@ export default function Hanko() {
           ))}
           <a href="#contact" onClick={toSection('contact')} className="accent" aria-current={active === 'contact' ? 'true' : undefined}>{t.nav.contact}</a>
         </nav>
-        <div className="strip strip--set">
+        {/* On phones this strip folds into one button; its items open round it in an arc. */}
+        <div ref={setRef} className={`strip strip--set${setOpen ? ' is-open' : ''}`}>
+          <button className="set-toggle" aria-expanded={setOpen} aria-label={t.settings} onClick={() => setSetOpen(o => !o)}>
+            <svg viewBox="0 0 24 24" aria-hidden><path d="M4 7h10M18 7h2M4 17h4M12 17h8" /><circle cx="16" cy="7" r="2" /><circle cx="10" cy="17" r="2" /></svg>
+          </button>
           <div className="langs" role="group" aria-label="Language">
-            {(['en', 'tr', 'ja'] as PageLang[]).map(l => (
-              <button key={l} aria-pressed={lang === l} onClick={() => (l === 'ja' ? openJa() : setLang(l))} lang={l}>{l === 'ja' ? '日本語' : l.toUpperCase()}</button>
+            {(['en', 'tr', 'ja'] as PageLang[]).map((l, i) => (
+              <button key={l} className="orb" style={{ '--i': i } as CSSProperties} aria-pressed={lang === l} onClick={() => { setSetOpen(false); if (l === 'ja') openJa(); else setLang(l); }} lang={l}>{l === 'ja' ? '日本語' : l.toUpperCase()}</button>
             ))}
           </div>
-          <button className="theme" onClick={toggleTheme} aria-label={theme === 'dark' ? t.theme.light : t.theme.dark} title={theme === 'dark' ? t.theme.light : t.theme.dark}>
+          <button className="theme orb" style={{ '--i': 3 } as CSSProperties} onClick={toggleTheme} aria-label={theme === 'dark' ? t.theme.light : t.theme.dark} title={theme === 'dark' ? t.theme.light : t.theme.dark}>
             {theme === 'dark' ? '☀' : '☾'}
           </button>
-          <div className="cv">
-            <button className="pill pill--ink" aria-expanded={cvOpen} onClick={() => setCvOpen(o => !o)}>{t.cv.button} ▾</button>
+          <div className="cv orb" style={{ '--i': 4 } as CSSProperties}>
+            <button className="pill pill--ink" aria-expanded={cvOpen} onClick={() => setCvOpen(o => !o)}>{t.cv.button}<span className="caret" aria-hidden> ▾</span></button>
             <Popover open={cvOpen} onClose={() => setCvOpen(false)} className="cv__menu">
               <a href={cvPdf} download="Ramazan_Dogan_Software_Engineer.pdf" onClick={() => setCvOpen(false)}>
                 <strong>{t.cv.en} ↓</strong><span>{t.cv.enNote}</span>

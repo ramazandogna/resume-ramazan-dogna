@@ -145,6 +145,7 @@ const en = {
   footer: 'Drawn by hand: one SVG thread, no animation library.',
   close: 'Close',
   top: 'Back to top',
+  settings: 'Language, theme and CV',
   theme: { dark: 'Dark mode', light: 'Light mode' }
 };
 
@@ -265,6 +266,7 @@ const tr: typeof en = {
   footer: 'Elle çizildi: tek bir SVG ip, animasyon kütüphanesi yok.',
   close: 'Kapat',
   top: 'Başa dön',
+  settings: 'Dil, tema ve CV',
   theme: { dark: 'Koyu tema', light: 'Açık tema' }
 };
 
