@@ -28,6 +28,7 @@ export default defineConfig({
       input: {
         main: 'index.html',
         old: 'old/index.html',
+        rirekisho: 'rirekisho/index.html',
         freelance: 'freelance/index.html'
       }
     }

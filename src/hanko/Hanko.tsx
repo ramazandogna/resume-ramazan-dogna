@@ -10,7 +10,7 @@ const MAIN = ['rei-kit', 'nihongo-grammar', 'kakehashi', 'ethicall', 'lugu', 'ri
 const MORE = ['hibi', 'kakei', 'interview-os', 'pixel-powerpoint', 'rakun-medya', 'sonic-sculpt', 'local-sales-system', 'scrape-and-compare', 'marketplace'];
 const ON_REI = new Set(['kakehashi', 'rirekisho-maker', 'around-the-table-site', 'hibi', 'kakei']);
 const AI = new Set(aiProjectsData.map(p => p.id));
-const JA_CV = '/old/?lang=ja';
+const JA_CV = '/rirekisho/';
 
 // English and Turkish live here; 日本語 opens the 履歴書 viewer on the main page.
 function useLangLite(): [L, (l: L) => void] {
