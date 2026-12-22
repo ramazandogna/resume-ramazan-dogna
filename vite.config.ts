@@ -27,7 +27,8 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: 'index.html',
-        freelance: 'freelance/index.html'
+        freelance: 'freelance/index.html',
+        hanko: 'hanko/index.html'
       }
     }
   }
