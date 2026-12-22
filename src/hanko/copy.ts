@@ -29,7 +29,7 @@ export const SEAL = {
 } as const;
 
 const en = {
-  nav: { story: 'Story', products: 'Products', japan: 'Japan', contact: 'Write to me' },
+  nav: { story: 'Story', products: 'Products', japan: 'Japan', contact: 'Get in touch' },
   cv: { button: 'CV', en: 'English CV', enNote: 'PDF · downloads', ja: '履歴書・職務経歴書', jaNote: 'Japanese · opens the page' },
   hero: {
     kicker: 'Tokyo · since April 2026',
@@ -122,7 +122,7 @@ const en = {
     ]
   },
   contact: {
-    title: [{ m: 'Write to me' }] as Rich,
+    title: [{ m: 'Get in touch' }] as Rich,
     sub: 'Pick what this is about. I’ll write the first lines; your mail app sends it.',
     intents: { hire: ['Hire me', 'a full-time role, in Japan or remote'], project: ['A project', 'freelance or contract work'], hello: ['Just say hi', 'questions, ideas, a coffee in Tokyo'] },
     name: 'Your name',
@@ -140,7 +140,7 @@ const en = {
 };
 
 const tr: typeof en = {
-  nav: { story: 'Hikâye', products: 'Ürünler', japan: 'Japonya', contact: 'Bana yaz' },
+  nav: { story: 'Hikâye', products: 'Ürünler', japan: 'Japonya', contact: 'Bana ulaş' },
   cv: { button: 'CV', en: 'İngilizce CV', enNote: 'PDF · iner', ja: '履歴書・職務経歴書', jaNote: 'Japonca · sayfayı açar' },
   hero: {
     kicker: 'Tokyo · Nisan 2026’dan beri',
@@ -233,7 +233,7 @@ const tr: typeof en = {
     ]
   },
   contact: {
-    title: [{ m: 'Bana yaz' }],
+    title: [{ m: 'Bana ulaş' }],
     sub: 'Ne hakkında olduğunu seç. İlk satırları ben yazayım, gönderme işini mail uygulaman yapsın.',
     intents: { hire: ['Beni işe al', 'Japonya’da ya da uzaktan tam zamanlı rol'], project: ['Proje teklifi', 'freelance ya da sözleşmeli iş'], hello: ['Sadece merhaba', 'soru, fikir, Tokyo’da bir kahve'] },
     name: 'Adın',

@@ -1,0 +1,491 @@
+/* 履歴書 / 職務経歴書, drawn as A4 paper forms. The sheets stay white paper in
+   both themes; only the toolbar follows the site colours. */
+/* ==========================================================================
+   Japanese mode — 履歴書 / 職務経歴書 drawn as A4 paper forms.
+   ========================================================================== */
+.jp-page {
+  --jp-ink: #1a1a1a;
+  --jp-rule: #3a3a3a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 72px 12px 60px;
+  font-family: 'Hiragino Mincho ProN', 'Yu Mincho', 'YuMincho', 'Noto Serif JP', serif;
+  color: var(--jp-ink);
+}
+
+.jp-toolbar {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--line);
+  font-family: 'Hiragino Sans', 'Yu Gothic', sans-serif;
+}
+
+.jp-toolbar button {
+  padding: 7px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    background-color 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+
+.jp-toolbar button[aria-selected='true'] {
+  background: var(--ink);
+  color: #fff;
+}
+
+.jp-toolbar button:hover:not([aria-selected='true']) {
+  color: var(--ink);
+}
+
+.jp-toolbar .jp-toolbar__print {
+  margin-left: 6px;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.jp-flip {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  perspective: 1600px;
+  animation: jpFlip 0.55s var(--ease);
+  transform-origin: top center;
+}
+
+@keyframes jpFlip {
+  from {
+    opacity: 0;
+    transform: rotateX(-8deg) translateY(-10px);
+  }
+}
+
+.jp-sheet {
+  width: 100%;
+  max-width: 794px; /* A4 at 96dpi */
+  min-height: 1123px;
+  padding: 48px 52px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 24px 60px -30px rgba(22, 24, 29, 0.35);
+  font-size: 13px;
+  line-height: 1.65;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.jp-sheet a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.jp-sheet__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.jp-sheet__title {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+}
+
+.jp-sheet__date {
+  font-size: 12px;
+}
+
+.jp-identity {
+  display: grid;
+  grid-template-columns: 1fr 120px;
+  gap: 14px;
+  align-items: start;
+}
+
+/* 証明写真 30 × 40 mm */
+.jp-photo {
+  width: 120px;
+  aspect-ratio: 3 / 4;
+  margin: 0;
+  border: 1px solid var(--jp-rule);
+  overflow: hidden;
+}
+
+.jp-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.jp-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1.5px solid var(--jp-rule);
+}
+
+.jp-table th,
+.jp-table td {
+  border: 1px solid var(--jp-rule);
+  padding: 6px 10px;
+  vertical-align: middle;
+  text-align: left;
+}
+
+.jp-table th {
+  width: 88px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.jp-table thead th {
+  text-align: center;
+}
+
+.jp-table .jp-th--narrow {
+  width: 76px;
+  text-align: center;
+}
+
+.jp-row--furi th,
+.jp-row--furi td {
+  font-size: 10.5px;
+  padding-top: 3px;
+  padding-bottom: 3px;
+  border-bottom-style: dashed;
+}
+
+.jp-row--name td {
+  font-size: 22px;
+  letter-spacing: 0.12em;
+  padding: 12px 14px;
+}
+
+.jp-history td {
+  height: 30px;
+}
+
+.jp-col--y {
+  width: 64px;
+}
+
+.jp-col--m {
+  width: 44px;
+}
+
+.jp-center {
+  text-align: center !important;
+}
+
+.jp-right {
+  text-align: right !important;
+}
+
+.jp-box {
+  border: 1.5px solid var(--jp-rule);
+  padding: 8px 12px 12px;
+  min-height: 96px;
+}
+
+.jp-box h2 {
+  font-size: 12px;
+  font-weight: 500;
+  margin-bottom: 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px dashed var(--jp-rule);
+}
+
+/* 職務経歴書 */
+.jp-sheet--doc {
+  gap: 6px;
+}
+
+.jp-doc__head {
+  text-align: right;
+  margin-bottom: 6px;
+}
+
+.jp-doc__head .jp-sheet__title {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.jp-doc__h {
+  margin-top: 14px;
+  padding-bottom: 3px;
+  font-size: 14px;
+  font-weight: 600;
+  border-bottom: 1.5px solid var(--jp-rule);
+}
+
+.jp-doc__company {
+  margin-top: 6px;
+}
+
+.jp-doc__company-name {
+  font-weight: 600;
+}
+
+.jp-doc__role {
+  margin: 6px 0 0 8px;
+}
+
+.jp-doc__role-title span {
+  margin-right: 8px;
+}
+
+.jp-sheet--doc ul {
+  margin: 2px 0 0;
+  padding-left: 1.2em;
+  list-style: '・';
+}
+
+.jp-doc__links {
+  margin-top: 4px;
+}
+
+.jp-doc__skills div {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+}
+
+.jp-doc__skills dt::after {
+  content: '：';
+}
+
+@media (max-width: 640px) {
+  .jp-page {
+    padding: 64px 8px 40px;
+  }
+  /* 職務経歴書 is flowing text, so it simply reflows on a phone */
+  .jp-sheet--doc {
+    padding: 24px 16px;
+    min-height: 0;
+    font-size: 12px;
+  }
+  .jp-toolbar {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+/* 履歴書 is a form: it is always drawn at A4 width and zoomed to fit the
+   screen (see FitToWidth), like a PDF preview, so the grid never breaks. */
+.jp-fit {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.jp-fit .jp-sheet {
+  flex: none;
+  width: 794px;
+  max-width: none;
+  zoom: var(--jp-zoom, 1);
+}
+
+@media print {
+  .jp-fit .jp-sheet {
+    zoom: 1;
+    width: auto;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 10mm;
+  }
+  body {
+    background: #fff;
+  }
+  .jp-page {
+    padding: 0;
+  }
+  .jp-flip {
+    animation: none;
+  }
+  .jp-sheet {
+    box-shadow: none;
+    padding: 0;
+    min-height: 0;
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jp-flip {
+    animation: none;
+  }
+}
+
+/* closer to the paper form */
+.jp-table small {
+  font-size: 10px;
+  margin-right: 6px;
+}
+.jp-address td {
+  vertical-align: top;
+}
+.jp-address__line {
+  font-size: 15px;
+  margin-top: 2px;
+}
+.jp-address__phone {
+  width: 196px;
+}
+.jp-identity .jp-table th,
+.jp-table thead th {
+  font-size: 11px;
+}
+.jp-box h2,
+.jp-station thead th {
+  font-weight: 700;
+  text-align: left;
+  width: auto;
+}
+.jp-box h2 {
+  border-bottom: 0;
+  padding-bottom: 0;
+  margin-bottom: 2px;
+}
+.jp-sheet--doc {
+  font-family: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Noto Sans JP', sans-serif;
+}
+.jp-sheet--doc .jp-sheet__title {
+  letter-spacing: 0.05em;
+  font-weight: 700;
+}
+.jp-doc__h {
+  border-bottom-width: 1px;
+  font-weight: 700;
+}
+.jp-history {
+  table-layout: fixed;
+}
+.jp-history th {
+  width: auto;
+}
+
+/* ==========================================================================
+   Print — the Japanese documents print as clean A4 pages: only the sheet,
+   at paper width, no zoom, no site chrome. The 履歴書 splits into two pages
+   like the paper form (資格・免許 starts page 2); boxes never break.
+   ========================================================================== */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm 14mm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+  }
+
+  #boot,
+  .lang-switch,
+  .jp-toolbar,
+  .toc,
+  .toc-fab,
+  .cv-fab {
+    display: none !important;
+  }
+
+  .jp-page {
+    display: block;
+    padding: 0 !important;
+  }
+
+  .jp-flip,
+  .jp-fit {
+    display: block;
+    width: 100%;
+    animation: none !important;
+  }
+
+  .jp-sheet,
+  .jp-fit .jp-sheet {
+    zoom: 1 !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    margin: 0;
+    padding: 0 !important;
+    box-shadow: none !important;
+    font-size: 11.5pt;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .jp-sheet a {
+    text-decoration: none;
+  }
+
+  .jp-table,
+  .jp-box,
+  .jp-identity,
+  .jp-doc__company,
+  .jp-doc__role {
+    break-inside: avoid;
+  }
+
+  .jp-table tr {
+    break-inside: avoid;
+  }
+
+  .jp-page-break {
+    break-before: page;
+  }
+
+  .jp-doc__h {
+    break-after: avoid;
+  }
+}
+
+/* 履歴書 on paper: sized so page 1 holds identity + 学歴・職歴, page 2 the rest
+   (as in the paper form). */
+@media print {
+  .jp-fit .jp-sheet {
+    font-size: 10pt;
+    gap: 3.5mm;
+  }
+  .jp-fit .jp-sheet__title {
+    font-size: 20pt;
+  }
+  .jp-fit .jp-identity {
+    grid-template-columns: 1fr 30mm;
+  }
+  .jp-fit .jp-photo {
+    width: 30mm;
+  }
+  .jp-fit .jp-table th,
+  .jp-fit .jp-table td {
+    padding: 1.2mm 2.5mm;
+  }
+  .jp-fit .jp-row--name td {
+    font-size: 17pt;
+    padding: 2.5mm 3.5mm;
+  }
+  .jp-fit .jp-history td {
+    height: 7mm;
+  }
+  .jp-fit .jp-box {
+    min-height: 26mm;
+  }
+}
+
+@media print {
+  .bar, .foot, .seal, .totop, .thread { display: none !important; }
+}

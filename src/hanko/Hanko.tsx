@@ -1,7 +1,8 @@
-import { Fragment, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { Fragment, useEffect, useRef, useState, type CSSProperties, type MouseEvent as ReactMouseEvent, type ReactNode } from 'react';
 import cvPdf from '../assets/001_Ramazan_Dogan_Software_Engineer.pdf?url';
 import { aiProjectsData, projectsData, type Project } from '../data/data';
 import { COPY, EMAIL, SEAL, draftMail, type Copy, type Intent, type L, type MailLang, type Rich } from './copy';
+import Rirekisho from './Rirekisho';
 import { startThread } from './thread';
 
 const ALL = [...projectsData, ...aiProjectsData];
@@ -10,19 +11,25 @@ const MAIN = ['rei-kit', 'nihongo-grammar', 'kakehashi', 'ethicall', 'lugu', 'ri
 const MORE = ['hibi', 'kakei', 'interview-os', 'pixel-powerpoint', 'rakun-medya', 'sonic-sculpt', 'local-sales-system', 'scrape-and-compare', 'marketplace'];
 const ON_REI = new Set(['kakehashi', 'rirekisho-maker', 'around-the-table-site', 'hibi', 'kakei']);
 const AI = new Set(aiProjectsData.map(p => p.id));
-const JA_CV = '/rirekisho/';
 
-// English and Turkish live here; 日本語 opens the 履歴書 viewer on the main page.
-function useLangLite(): [L, (l: L) => void] {
-  const [lang, setLang] = useState<L>(() => {
-    const q = new URLSearchParams(location.search).get('lang');
-    if (q === 'tr' || q === 'en') return q;
-    const saved = localStorage.getItem('lang');
-    if (saved === 'tr' || saved === 'en') return saved;
-    return navigator.language.toLowerCase().startsWith('tr') ? 'tr' : 'en';
-  });
-  useEffect(() => { document.documentElement.lang = lang; }, [lang]);
-  return [lang, l => { localStorage.setItem('lang', l); setLang(l); }];
+// en / tr show the site; ja shows the 履歴書 and 職務経歴書 inside the same
+// page, with the same bar and footer. ?lang= wins, then the saved choice.
+type PageLang = L | 'ja';
+const PAGE_LANGS: PageLang[] = ['en', 'tr', 'ja'];
+function useLang(): [PageLang, L, (l: PageLang) => void] {
+  const pick = (v: string | null) => (PAGE_LANGS.includes(v as PageLang) ? (v as PageLang) : null);
+  const [lang, setLang] = useState<PageLang>(() =>
+    pick(new URLSearchParams(location.search).get('lang')) ?? pick(localStorage.getItem('lang')) ??
+    (navigator.language.toLowerCase().startsWith('tr') ? 'tr' : 'en'));
+  // The language the site text falls back to while the Japanese CV is open.
+  const [text, setText] = useState<L>(() => (lang === 'ja' ? (navigator.language.toLowerCase().startsWith('tr') ? 'tr' : 'en') : lang));
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    const url = new URL(location.href);
+    if (lang === 'en') url.searchParams.delete('lang'); else url.searchParams.set('lang', lang);
+    history.replaceState(null, '', url);
+  }, [lang]);
+  return [lang, text, l => { localStorage.setItem('lang', l); if (l !== 'ja') setText(l); setLang(l); }];
 }
 
 // Light or dark: the saved choice, else the system's.
@@ -160,15 +167,22 @@ function Popover({ open, onClose, children, className }: { open: boolean; onClos
 }
 
 export default function Hanko() {
-  const [lang, setLang] = useLangLite();
+  const [lang, text, setLang] = useLang();
   const [theme, toggleTheme] = useTheme();
-  const t = COPY[lang];
+  const ja = lang === 'ja', t = COPY[text];
+  // From the Japanese CV, a section link returns to the site and scrolls there.
+  const toSection = (k: string) => (e: ReactMouseEvent) => {
+    if (!ja) return;
+    e.preventDefault(); setLang(text);
+    setTimeout(() => document.getElementById(k)?.scrollIntoView(), 80);
+  };
+  const openJa = () => { setCvOpen(false); setLang('ja'); scrollTo({ top: 0 }); };
   const tow = useRef<HTMLButtonElement>(null);
   const [sealLang, setSealLang] = useState<SealLang>('EN');
   // Click: the outer ring snaps onto the seal, the seal shakes, then the card opens.
   const openSeal = () => {
     if (sealOpen) return setSealOpen(false);
-    setSealLang(lang === 'tr' ? 'TR' : 'EN');
+    setSealLang(text === 'tr' ? 'TR' : 'EN');
     const b = seal.current!;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return setSealOpen(true);
     b.classList.remove('is-hit'); void b.offsetWidth; b.classList.add('is-hit');
@@ -181,7 +195,7 @@ export default function Hanko() {
   const [active, setActive] = useState('');
 
   useReveal(lang);
-  useEffect(() => startThread({ back: back.current!, front: front.current!, svgs: [svgB.current!, svgF.current!], seal: seal.current!, tow: tow.current }), [lang]);
+  useEffect(() => (ja ? undefined : startThread({ back: back.current!, front: front.current!, svgs: [svgB.current!, svgF.current!], seal: seal.current!, tow: tow.current })), [ja, text]);
   useEffect(() => {
     const ids = ['story', 'japan', 'products', 'contact']; // page order: the last one passed wins
     const on = () => { let cur = ''; for (const id of ids) { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top < innerHeight * 0.4) cur = id; } setActive(cur); };
@@ -220,23 +234,22 @@ export default function Hanko() {
   const fullStack = t.story.chapters;
 
   return (
-    <div className="hk">
+    <div className={`hk${ja ? ' hk--ja' : ''}`}>
       <svg ref={svgB} className="thread thread--back" aria-hidden><path ref={back} /></svg>
 
       <header className="bar">
         <nav className="strip strip--nav" aria-label="Sections">
-          <a className="logo" href="#top" aria-label="Ramazan Doğan, top"><img src="/seal.svg" alt="" width="26" height="26" /></a>
+          <a className="logo" href="#top" onClick={toSection('top')} aria-label="Ramazan Doğan, top"><img src="/seal.svg" alt="" width="26" height="26" /></a>
           {(['story', 'japan', 'products'] as const).map(k => (
-            <a key={k} href={`#${k}`} aria-current={active === k ? 'true' : undefined}>{t.nav[k]}</a>
+            <a key={k} href={`#${k}`} onClick={toSection(k)} aria-current={active === k ? 'true' : undefined}>{t.nav[k]}</a>
           ))}
-          <a href="#contact" className="accent" aria-current={active === 'contact' ? 'true' : undefined}>{t.nav.contact}</a>
+          <a href="#contact" onClick={toSection('contact')} className="accent" aria-current={active === 'contact' ? 'true' : undefined}>{t.nav.contact}</a>
         </nav>
         <div className="strip strip--set">
           <div className="langs" role="group" aria-label="Language">
-            {(['en', 'tr'] as L[]).map(l => (
-              <button key={l} aria-pressed={lang === l} onClick={() => setLang(l)}>{l.toUpperCase()}</button>
+            {(['en', 'tr', 'ja'] as PageLang[]).map(l => (
+              <button key={l} aria-pressed={lang === l} onClick={() => (l === 'ja' ? openJa() : setLang(l))} lang={l}>{l === 'ja' ? '日本語' : l.toUpperCase()}</button>
             ))}
-            <a href={JA_CV} lang="ja">日本語</a>
           </div>
           <button className="theme" onClick={toggleTheme} aria-label={theme === 'dark' ? t.theme.light : t.theme.dark} title={theme === 'dark' ? t.theme.light : t.theme.dark}>
             {theme === 'dark' ? '☀' : '☾'}
@@ -247,7 +260,7 @@ export default function Hanko() {
               <a href={cvPdf} download="Ramazan_Dogan_Software_Engineer.pdf" onClick={() => setCvOpen(false)}>
                 <strong>{t.cv.en} ↓</strong><span>{t.cv.enNote}</span>
               </a>
-              <a href={JA_CV} lang="ja">
+              <a href="?lang=ja" lang="ja" onClick={e => { e.preventDefault(); openJa(); }}>
                 <strong>{t.cv.ja} →</strong><span>{t.cv.jaNote}</span>
               </a>
             </Popover>
@@ -260,6 +273,7 @@ export default function Hanko() {
       </button>
 
       <main id="top">
+        {ja ? <Rirekisho /> : (<>
         <section className="scene hero">
           <div className="beam beam--hero" aria-hidden />
           <p className="kicker rv">{t.hero.kicker}</p>
@@ -387,6 +401,7 @@ export default function Hanko() {
           <p className="sub rv">{t.contact.sub}</p>
           <Contact t={t} lang={lang} />
         </section>
+        </>)}
       </main>
 
       <footer className="foot">

@@ -1,6 +1,5 @@
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
-import UnoCSS from 'unocss/vite';
 import { signatureComment } from './src/signature';
 
 // Writes the source signature right under <!DOCTYPE html> in every page, in
@@ -19,7 +18,7 @@ function sourceSignature(): Plugin {
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), UnoCSS(), sourceSignature()],
+  plugins: [react(), sourceSignature()],
   build: {
     // One HTML file per route, so a static host can serve /freelance directly
     // instead of needing a rewrite rule. The router takes over from there.
@@ -27,7 +26,6 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: 'index.html',
-        old: 'old/index.html',
         rirekisho: 'rirekisho/index.html',
         freelance: 'freelance/index.html'
       }

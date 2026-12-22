@@ -130,7 +130,7 @@ function route(): { r: Route; hold: number } {
     r.add(edge, lastCard.y - 20).add(edge, lastCard.b + 22);
   });
 
-  // Skills, then the last ring around "Write to me", and rest.
+  // Skills, then the last ring around "Get in touch", and rest.
   const sk = one('skills');
   if (sk) { const K = box(sk); r.add(K.x - 30, K.y).add(K.x - 30, K.b); }
   const ct = one('contact-title'), end = one('end');
@@ -268,15 +268,17 @@ export function startThread(o: { back: SVGPathElement; front: SVGPathElement; sv
     }
 
     // Wind: always a little, gusting right and easing back (~20 s cycle).
-    const t = now / 1000, A = still ? 0 : 15, gust = 0.5 + 0.5 * Math.sin(t * 0.3) * Math.sin(t * 0.11 + 1.3);
-    const wx = (y: number, w: number) => A * w * gust * (0.6 + 0.4 * Math.sin(t * 0.9 + y * 0.005));
-    const wy = (y: number, w: number) => A * 0.3 * w * Math.sin(t * 1.3 + y * 0.009);
+    // Wind moves only the seal on the tip (gusting right, easing back, ~20 s
+    // cycle). The thread stays put; its last stretch bends to follow the seal.
+    const t = now / 1000, A = still ? 0 : 12, gust = 0.5 + 0.5 * Math.sin(t * 0.3) * Math.sin(t * 0.11 + 1.3);
+    const ox = A * gust * (0.6 + 0.4 * Math.sin(t * 0.9)), oy = A * 0.35 * Math.sin(t * 1.3);
+    const reach = 110, pull = (s0: number) => { const k = Math.max(0, 1 - (s - s0) / reach); return k * k * (3 - 2 * k); };
 
     const tip = at(Math.max(0, s)), top = scrollY - 200, bot = scrollY + innerHeight + 200;
     let dB = '', dF = '', open: number = -1, prev = '';
     for (let i = 0; i <= tip.i + 1 && i < pts.length; i++) {
       const p = i <= tip.i ? pts[i] : null;
-      const x = p ? p.x + wx(p.y, p.w) : tip.x + wx(tip.y, tip.w), y = p ? p.y + wy(p.y, p.w) : tip.y + wy(tip.y, tip.w);
+      const k = p ? pull(p.s) : 1, x = (p ? p.x : tip.x) + ox * k, y = (p ? p.y : tip.y) + oy * k;
       const pt = `${x.toFixed(1)},${y.toFixed(1)}`;
       const seg = p ?? { layer: tip.layer, gap: false, y: tip.y };
       const visible = seg.y > top && seg.y < bot;
@@ -291,7 +293,7 @@ export function startThread(o: { back: SVGPathElement; front: SVGPathElement; sv
 
     const ahead = at(Math.min(total, s + 6)), tilt = Math.max(-16, Math.min(16, (ahead.x - tip.x) * 1.6));
     const W = document.documentElement.clientWidth;
-    const sx = Math.min(W - 22, Math.max(22, tip.x + wx(tip.y, tip.w))), sy = tip.y + wy(tip.y, tip.w);
+    const sx = Math.min(W - 30, Math.max(30, tip.x + ox)), sy = tip.y + oy;
     const tied = o.tow?.dataset.tied;
     if (tied) {
       const k = Math.min(1, (now - Number(tied)) / 450), rb = o.tow!.getBoundingClientRect();
@@ -305,7 +307,7 @@ export function startThread(o: { back: SVGPathElement; front: SVGPathElement; sv
       }
       o.front.setAttribute('d', dF);
     }
-    o.seal.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) translate(-50%, -50%) rotate(${tilt.toFixed(1)}deg)`;
+    o.seal.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) translate(-50%, -8px) rotate(${tilt.toFixed(1)}deg)`;
     for (const m of marks) { const on = s >= m.s - 2; if (on !== m.on) { m.on = on; m.el.classList.toggle('is-passed', on); } }
 
     if (!document.hidden) raf = requestAnimationFrame(frame); // wind keeps it alive

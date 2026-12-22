@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
-import profileImage from '../../assets/images/vesika-suit.webp';
-import { asOf, rirekisho as r, shokumu as s } from '../../data/ja';
+import profileImage from '../assets/images/vesika-suit.webp';
+import { asOf, rirekisho as r, shokumu as s } from '../data/ja';
+import './rirekisho.css';
 
 type Doc = 'rirekisho' | 'shokumu';
 
