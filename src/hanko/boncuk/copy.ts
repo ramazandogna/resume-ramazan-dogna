@@ -36,7 +36,7 @@ const en = {
     clips: ['The clipboard remembers', 'Text, pictures and files. Take one and drop it where it belongs.'],
     captions: ['Speech becomes text', 'Captions in Turkish, English and Japanese, written on your own Mac.'],
     captionLine: 'and that is how it hangs there',
-    shrink: ['Smaller, not worse', 'It compares the result with the original before it calls it the same.'],
+    shrink: ['Smaller, not worse', 'It compares the result with the original before it calls it the same. Or name a size: one minute of ProRes went from 11.7 GB to 9.6 MB.'],
     levels: ['Looks the same', 'Very close', 'For sharing'],
     camera: ['You, in the corner', 'Camera and picture snap to nine places while you record.']
   },
@@ -127,7 +127,7 @@ const tr: typeof en = {
     clips: ['Pano unutmaz', 'Yazı, görsel ve dosyalar. Tutun, ait olduğu yere bırakın.'],
     captions: ['Konuşma yazıya dönüşür', 'Türkçe, İngilizce ve Japonca altyazı, kendi Mac’inizde hazırlanır.'],
     captionLine: 'işte orada böyle asılı duruyor',
-    shrink: ['Küçülür, bozulmaz', 'Sonucu aslıyla karşılaştırmadan “aynı” demez.'],
+    shrink: ['Küçülür, bozulmaz', 'Sonucu aslıyla karşılaştırmadan “aynı” demez. Ya da boyutu siz söyleyin: bir dakikalık ProRes, 11,7 GB’tan 9,6 MB’a indi.'],
     levels: ['Aynı görünür', 'Çok az fark', 'Paylaşmalık'],
     camera: ['Köşede siz', 'Kamera ve görsel, kayıt sürerken dokuz yere yapışır.']
   },
