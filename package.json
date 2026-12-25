@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:boncuk": "tsc -b && vite build -c vite.boncuk.config.ts",
     "lint": "eslint .",
     "preview": "vite preview",
     "write": "prettier --write ."

@@ -1,13 +1,23 @@
 import { useEffect, useRef, useState } from 'react';
 import type { L } from '../copy';
 import { useReveal, useTheme } from '../page';
+import logo from '../../assets/boncuk/logo.svg';
 import Bead from './Bead';
-import { COPY } from './copy';
+import { COPY, HELLO } from './copy';
 
 const SOURCE = 'https://github.com/ramazandogna/boncuk';
-const SHOTS = import.meta.glob<string>('../../assets/boncuk/*-*.webp', { eager: true, query: '?url', import: 'default' });
+const HOME = 'https://ramazandogna.com/';
+const SIZE = '10 MB';
+/** Fill these in when a release is out: the buttons then become real links. */
+const DOWNLOADS: Record<'mac' | 'win', string | null> = { mac: null, win: null };
+const COMMANDS = { mac: ['Homebrew', 'brew install --cask ramazandogna/tap/boncuk'], win: ['winget', 'winget install RamazanDogna.Boncuk'] } as const;
+/** The address of the film, when there is one. The button shows up by itself. */
+const FILM: string | null = null;
+const SHOTS = import.meta.glob<string>('../../assets/boncuk/*-*-*.webp', { eager: true, query: '?url', import: 'default' });
 
-// Shares ?lang= and the saved choice with the home page. Japanese has no text here.
+type Words = (typeof COPY)[L];
+
+// Shares ?lang= with the home page.
 function useText(): [L, (l: L) => void] {
   const [lang, setLang] = useState<L>(() => {
     const chosen = new URLSearchParams(location.search).get('lang') ?? localStorage.getItem('lang');
@@ -18,90 +28,174 @@ function useText(): [L, (l: L) => void] {
   return [lang, l => { localStorage.setItem('lang', l); setLang(l); }];
 }
 
+const Icon = ({ d }: { d: string }) => <svg className="ico" viewBox="0 0 24 24" aria-hidden><path d={d} /></svg>;
+const DOWN = 'M12 4v11M7.500 11 12 15.500 16.500 11M5 20h14';
+const MAC = 'M5.500 5h13a1.500 1.500 0 0 1 1.500 1.500V16H4V6.500A1.500 1.500 0 0 1 5.500 5zM2.500 19h19M10 5v1.500h4V5';
+const WIN = 'M4 6l7-1v6.500H4zM13 4.700 20 3.700v7.800h-7zM4 13.500h7V20l-7-1zM13 13.500h7v7.800l-7-1z';
+
+const Word = () => <span className="word">BONCUK</span>;
+
+/** A Mac with its notch, and Boncuk at work in it. */
+function Tour({ t, lang, theme }: { t: Words; lang: L; theme: string }) {
+  const [at, setAt] = useState(0);
+  const [film, setFilm] = useState(false);
+  const scene = t.scenes[at], tabs = useRef<HTMLDivElement>(null);
+  const keys = (e: React.KeyboardEvent) => {
+    const by = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (!by) return;
+    const next = (at + by + t.scenes.length) % t.scenes.length;
+    setAt(next);
+    tabs.current!.querySelectorAll('button')[next].focus();
+  };
+  return (
+    <div className="tour rv">
+      <div className="tabs" role="tablist" aria-label={t.nav.tour} ref={tabs} onKeyDown={keys} style={{ '--at': at, '--n': t.scenes.length } as React.CSSProperties}>
+        {t.scenes.map((s, i) => <button key={s.shot} role="tab" id={`tab-${s.shot}`} aria-selected={i === at} aria-controls="scene" tabIndex={i === at ? 0 : -1} onClick={() => setAt(i)}>{s.tab}</button>)}
+      </div>
+      <div className="mac" id="scene" role="tabpanel" aria-labelledby={`tab-${scene.shot}`}>
+        <div className="mac__bar" aria-hidden><b>Finder</b><i /><i /><i /><span /><img src={logo} alt="" /><em /><em /><time>09:41</time></div>
+        <div className="mac__notch" aria-hidden />
+        {scene.shot !== 'clips' && <svg className="mac__cord" viewBox="0 0 40 40" aria-hidden><path d="M2 0C11 0 11 9 20 9S29 0 38 0z" /><path d="M20 8V40" /></svg>}
+        {scene.shot !== 'clips' && <img className="mac__bead" src={logo} alt="" />}
+        {film && FILM ? <video className="mac__film" src={FILM} controls autoPlay playsInline />
+          : <img key={scene.shot + lang + theme} className={`mac__shot mac__shot--${scene.shot}`} src={SHOTS[`../../assets/boncuk/${scene.shot}-${lang}-${theme}.webp`]} alt={`${scene.title}. ${scene.body}`} decoding="async" />}
+        {FILM && !film && <button className="play" onClick={() => setFilm(true)}><Icon d="M8 5v14l11-7z" />{t.film}</button>}
+      </div>
+      <div className="tour__say" key={scene.shot} aria-live="polite"><h3>{scene.title}</h3><p>{scene.body}</p></div>
+    </div>
+  );
+}
+
+function Command({ os, t }: { os: 'mac' | 'win'; t: Words }) {
+  const [done, setDone] = useState(false);
+  const [name, text] = COMMANDS[os];
+  const copy = async () => { await navigator.clipboard.writeText(text); setDone(true); setTimeout(() => setDone(false), 1600); };
+  return (
+    <div className="cmd"><small>{t.orWith} {name}</small>
+      <button onClick={() => void copy()} aria-label={`${t.copy}: ${text}`}><code><i>{os === 'mac' ? '$' : '>'}</i>{text}</code><span role="status">{done ? t.copied : t.copy}</span></button>
+    </div>
+  );
+}
+
+function Get({ os, t }: { os: 'mac' | 'win'; t: Words }) {
+  const [asked, setAsked] = useState(false);
+  const [name, needs] = t[os], url = DOWNLOADS[os], label = os === 'mac' ? t.getMac : t.getWin;
+  return (
+    <article className={`get get--${os}`}>
+      <header><span className="get__os"><Icon d={os === 'mac' ? MAC : WIN} /></span><div><h3>{name}</h3><p>{needs}</p></div>{!url && <em>{t.soon}</em>}</header>
+      {url ? <a className="btn btn--blue" href={url}><Icon d={DOWN} />{label}</a>
+        : <button className={`btn ${os === 'mac' ? 'btn--blue' : ''}`} onClick={() => setAsked(true)}><Icon d={DOWN} />{label}</button>}
+      <p className="get__note" role="status">{asked && t.soonNote}</p>
+      <Command os={os} t={t} />
+    </article>
+  );
+}
+
+const WAVE = [10, 22, 34, 18, 40, 52, 30, 44, 60, 38, 26, 48, 66, 40, 54, 30, 20, 42, 58, 36, 24, 46, 62, 34, 50, 28, 16, 36, 48, 26, 14, 30, 20, 10];
+
+function Cards({ t }: { t: Words }) {
+  const c = t.cards;
+  const text = ([title, body]: string[]) => <div className="cell__text"><h3>{title}</h3><p>{body}</p></div>;
+  return (
+    <div className="cells">
+      <article className="cell cell--fps rv"><div className="fps" aria-hidden><b>120</b><i /><i /><i /><i /></div>{text(c.fps)}</article>
+      <article className="cell cell--voice rv"><svg className="wave" viewBox="0 0 340 90" aria-hidden><rect className="wave__pick" x="129" y="4" width="92" height="82" rx="12" />{WAVE.map((h, i) => <rect key={i} className={i > 12 && i < 22 ? 'is-new' : ''} style={{ '--i': i } as React.CSSProperties} x={i * 10 + 2} y={45 - h / 2} width="4.500" height={h} rx="2.250" />)}</svg>{text(c.voice)}</article>
+      <article className="cell cell--clips rv"><div className="pile" aria-hidden><span /><span /><span><Icon d="M6 5h12v14H6zM9 9h6M9 13h4" /></span><i /></div>{text(c.clips)}</article>
+      <article className="cell cell--caps rv"><div className="says" aria-hidden><p>{c.captionLine.split(' ').map((w, i) => <span key={i} style={{ '--i': i } as React.CSSProperties}>{w} </span>)}</p></div>{text(c.captions)}</article>
+      <article className="cell cell--shrink rv"><ul className="bars" aria-hidden>{c.levels.map((l, i) => <li key={l} style={{ '--w': `${[74, 48, 24][i]}%` } as React.CSSProperties}><i /><span>{l}</span></li>)}</ul>{text(c.shrink)}</article>
+      <article className="cell cell--cam rv"><div className="nine" aria-hidden>{Array.from({ length: 9 }, (_, i) => <i key={i} />)}<b><img src={logo} alt="" /></b></div>{text(c.camera)}</article>
+    </div>
+  );
+}
+
 export default function Boncuk() {
   const [lang, setLang] = useText();
   const [theme, toggleTheme] = useTheme();
   const t = COPY[lang];
-  const line = useRef<HTMLDivElement>(null);
   useReveal(lang);
-  // The thread grows with the page and lights each dot it passes.
-  useEffect(() => {
-    const on = () => {
-      const el = line.current!, r = el.getBoundingClientRect(), tip = innerHeight * 0.6;
-      el.style.setProperty('--grown', `${Math.max(0, Math.min(1, (tip - r.top) / r.height))}`);
-      el.parentElement!.querySelectorAll('.chapter__dot').forEach(d => d.classList.toggle('is-passed', d.getBoundingClientRect().top < tip));
-    };
-    on(); addEventListener('scroll', on, { passive: true }); addEventListener('resize', on);
-    return () => { removeEventListener('scroll', on); removeEventListener('resize', on); };
-  }, []);
   const themeName = theme === 'dark' ? t.theme.light : t.theme.dark;
+  const lines = ([a, b]: string[]) => <>{a}<br /><span>{b}</span></>;
 
   return (
     <div className="hk bk">
-      <header className="bar">
-        <nav className="strip strip--nav" aria-label="Sections">
-          <a className="logo" href="/" aria-label={t.back}><img src="/seal.svg" alt="" width="26" height="26" /></a>
-          <a href="#how">{t.nav.how}</a>
-          <a href="#facts">{t.nav.facts}</a>
-          <a href={SOURCE} className="accent" target="_blank" rel="noreferrer">GitHub ↗</a>
-        </nav>
-        <div className="strip">
-          <div className="langs" role="group" aria-label="Language">
-            {(['en', 'tr'] as L[]).map(l => <button key={l} aria-pressed={lang === l} onClick={() => setLang(l)} lang={l}>{l.toUpperCase()}</button>)}
-          </div>
-          <button className="theme" onClick={toggleTheme} aria-label={themeName} title={themeName}>{theme === 'dark' ? '☀' : '☾'}</button>
+      <div className="air" aria-hidden />
+      <header className="top">
+        <a className="brand" href="#top" aria-label="Boncuk"><img src={logo} alt="" width="26" height="30" /><Word /></a>
+        <nav aria-label="Boncuk"><a href="#tour">{t.nav.tour}</a><a href="#features">{t.nav.features}</a><a href="#safe">{t.nav.safe}</a><a href="#faq">{t.nav.faq}</a></nav>
+        <div className="top__end">
+          <div className="lang" role="group" aria-label="Language">{(['tr', 'en'] as L[]).map(l => <button key={l} aria-pressed={lang === l} onClick={() => setLang(l)} lang={l}>{l.toUpperCase()}</button>)}</div>
+          <button className="mode" onClick={toggleTheme} aria-label={themeName} title={themeName}><Icon d={theme === 'dark' ? 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400' : 'M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z'} /></button>
+          <a className="btn btn--blue btn--small" href="#install"><Icon d={DOWN} /><span>{t.download}</span></a>
         </div>
       </header>
+      <Bead label="Boncuk" />
 
       <main id="top">
-        <section className="scene hero bk-hero">
-          <div className="beam beam--hero" aria-hidden />
-          <Bead label="Boncuk" />
-          <div className="bk-hero__text">
-            <p className="kicker rv">{t.kicker}</p>
-            <h1 className="rv">Boncuk</h1>
-            <p className="hero__title rv">{t.title}</p>
-            <p className="lead rv">{t.lead}</p>
-            <div className="card__links rv">
-              <a className="pill pill--shu" href={SOURCE} target="_blank" rel="noreferrer">{t.source} ↗</a>
-            </div>
-            <p className="hint rv">{t.status}<br />{t.hint}</p>
+        <section className="first">
+          <div className="first__text">
+            <p className="tag rv">{t.kicker}</p>
+            <h1 className="rv">{lines(t.title)}</h1>
+            <p className="say rv">{t.lead}</p>
+            <div className="row rv"><a className="btn btn--blue btn--big" href="#install"><Icon d={DOWN} />{t.forMac}</a><a className="btn btn--big" href={SOURCE} target="_blank" rel="noreferrer">GitHub ↗</a></div>
+            <p className="facts rv"><span><b>{SIZE}</b> {t.size}</span><i /><span>{t.hint}</span></p>
+          </div>
+          <div className="dock dock--first" data-dock="first" aria-hidden />
+        </section>
+
+        <section className="sec sec--mid" id="tour">
+          <h2 className="rv">{t.tourTitle}</h2><p className="say rv">{t.tourSub}</p>
+          <Tour t={t} lang={lang} theme={theme} />
+        </section>
+
+        <section className="sec why">
+          <div><h2 className="rv">{lines(t.whyTitle)}</h2><p className="say rv">{t.whySub}</p>
+            <div className="why__end rv"><img src={logo} alt="" /><div><h3>{t.whyEnd[0]} <span>{t.whyEnd[1]}</span></h3><p>{t.whyNote}</p></div></div></div>
+          <ol className="steps rv">{t.steps.map((s, i) => <li key={s} style={{ '--i': i } as React.CSSProperties}><i>{i + 1}</i><span>{s}</span></li>)}</ol>
+        </section>
+
+        <section className="sec" id="features">
+          <h2 className="rv">{t.featuresTitle}</h2><p className="say rv">{t.featuresSub}</p>
+          <Cards t={t} />
+        </section>
+
+        <section className="night" id="watch">
+          <div className="night__in">
+            <div><h2 className="rv">{lines(t.watchTitle)}</h2><p className="say rv">{t.watchSub}</p>
+              <dl>{t.watch.map(([k, v]) => <div key={k} className="rv"><dt>{k}</dt><dd>{v}</dd></div>)}</dl></div>
+            <div className="dock dock--night" data-dock aria-hidden />
           </div>
         </section>
 
-        <section className="scene" id="how">
-          <h2 className="rv">{t.howTitle}</h2>
-          <p className="sub rv">{t.howSub}</p>
-          <div className="bk-scenes">
-            <div ref={line} className="bk-line" aria-hidden />
-            {t.scenes.map(s => (
-              <article key={s.shot} className="bk-scene">
-                <span className="chapter__dot" aria-hidden />
-                <div className="bk-scene__text rv"><h3>{s.title}</h3><p>{s.body}</p></div>
-                <div className="bk-shot rv"><img src={SHOTS[`../../assets/boncuk/${s.shot}-${lang}-${theme}.webp`]} alt={s.title} loading="lazy" decoding="async" /></div>
-              </article>
-            ))}
+        <section className="sec" id="safe">
+          <h2 className="rv">{t.safeTitle}</h2><p className="say rv">{t.safeSub}</p>
+          <div className="safe">
+            <article className="cell cell--open rv"><h3>{t.open[0]}</h3><p>{t.open[1]}</p><a className="btn" href={SOURCE} target="_blank" rel="noreferrer">{t.open[2]} ↗</a></article>
+            <article className="cell cell--ask rv"><h3>{t.permitTitle}</h3><ul>{t.permits.map(([k, v]) => <li key={k}><b>{k}</b><span>{v}</span><i aria-hidden /></li>)}</ul></article>
+            <article className="cell rv"><h3>{t.local[0]}</h3><p>{t.local[1]}</p></article>
+            <article className="cell rv"><h3>{t.net[0]}</h3><p>{t.net[1]}</p></article>
           </div>
+          <div className="hello rv"><div><h3>{t.langTitle}</h3><p>{t.langSub}</p></div>
+            <ul>{HELLO.map(([code, word], i) => <li key={code} lang={code} className={i < 2 ? 'is-now' : ''}>{word}{i < 2 && <small lang={lang}>{t.today}</small>}</li>)}</ul></div>
         </section>
 
-        <section className="scene skills" id="facts">
-          <h2 className="rv">{t.whyTitle}</h2>
-          <p className="sub rv">{t.whySub}</p>
-          <dl className="rv">{t.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        <section className="sec sec--mid" id="install">
+          <h2 className="rv">{t.installTitle}</h2><p className="say rv">{t.installSub}</p>
+          <ol className="three rv">{t.steps3.map(([k, v], i) => <li key={k}><i>{i + 1}</i><b>{k}</b><span>{v}</span></li>)}</ol>
+          <div className="gets rv"><Get os="mac" t={t} /><Get os="win" t={t} /></div>
         </section>
 
-        <section className="scene move">
-          <div className="beam beam--night" aria-hidden />
-          <h2 className="rv">{t.threadTitle}</h2>
-          <p className="lead rv">{t.threadBody}</p>
-          <p className="rv"><a className="pill pill--shu" href="/">{t.back} →</a></p>
+        <section className="sec faq" id="faq">
+          <h2 className="rv">{t.faqTitle}</h2>
+          <div className="rv">{t.faq.map(([q, a]) => <details key={q} name="faq"><summary>{q}<i aria-hidden /></summary><p>{a}</p></details>)}</div>
+        </section>
+
+        <section className="last">
+          <div className="dock dock--end" data-dock aria-hidden />
+          <h2 className="rv">{lines(t.endTitle)}</h2>
+          <div className="row rv"><a className="btn btn--blue btn--big" href="#install"><Icon d={DOWN} />{t.forMac}</a><a className="btn btn--big" href={SOURCE} target="_blank" rel="noreferrer">{t.source} ↗</a></div>
         </section>
       </main>
-
-      <footer className="foot">
-        <span>Ramazan Doğan · Tokyo · 2026</span>
-        <span>{t.footer}</span>
-      </footer>
+      <footer className="low"><Word /><span>{t.footer}</span><a href={HOME}>{t.madeBy} Ramazan Doğan ↗</a></footer>
     </div>
   );
 }

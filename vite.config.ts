@@ -5,7 +5,7 @@ import { signatureComment } from './src/signature';
 // Writes the source signature right under <!DOCTYPE html> in every page, in
 // dev and in the build, so "View Page Source" opens on it.
 // Vite does not minify HTML, so the monogram keeps its line breaks.
-function sourceSignature(): Plugin {
+export function sourceSignature(): Plugin {
   return {
     name: 'source-signature',
     transformIndexHtml: {
@@ -26,7 +26,6 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: 'index.html',
-        boncuk: 'boncuk/index.html',
         rirekisho: 'rirekisho/index.html',
         freelance: 'freelance/index.html'
       }
