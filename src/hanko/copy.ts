@@ -91,6 +91,7 @@ const en = {
     source: 'Source',
     blurbs: {
       'rei-kit': '106 accessible Vue 3 components. One attribute switches the material, another the palette, and every palette passes WCAG AA. Published to npm.',
+      boncuk: 'A screen and voice recorder that hangs from the Mac’s notch as a glass eye. Open source, Rust and Tauri, in development.',
       'nihongo-grammar': 'The site I study Japanese with every day, JLPT N5 to N3. Furigana on every kanji, quizzes that bring a miss back until it sticks.',
       kakehashi: 'A Japanese course for Turkish speakers, in the order a school in Japan teaches: 86 days, 2,205 exam questions, access enforced in Postgres.',
       ethicall: 'Technical lead. Anonymous misconduct reports through a web form, AI chat, e-mail, an AI voice line and WhatsApp, under KVKK and the EU directive.',
@@ -212,6 +213,7 @@ const tr: typeof en = {
     source: 'Kaynak',
     blurbs: {
       'rei-kit': '106 erişilebilir Vue 3 bileşeni. Bir öznitelik malzemeyi, diğeri paleti değiştiriyor; her palet WCAG AA’dan geçiyor. npm’de yayında.',
+      boncuk: 'Mac’in çentiğinden cam bir göz gibi sarkan ekran ve ses kaydedici. Açık kaynak, Rust ve Tauri, geliştiriliyor.',
       'nihongo-grammar': 'Her gün Japonca çalıştığım site, JLPT N5’ten N3’e. Her kanjide furigana; yanlışı oturana kadar geri getiren testler.',
       kakehashi: 'Türkçe konuşanlar için, Japonya’daki bir okulun öğrettiği sırayla ilerleyen Japonca kursu: 86 gün, 2.205 sınav sorusu, erişim kontrolü Postgres’te.',
       ethicall: 'Teknik lider. Web formu, AI sohbet, e-posta, AI sesli hat ve WhatsApp üzerinden anonim etik ihlal bildirimi; KVKK ve AB direktifine uygun.',

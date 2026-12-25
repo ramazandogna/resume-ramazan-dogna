@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Boncuk — a screen and voice recorder that hangs from the notch</title>
+    <meta name="description" content="Boncuk is an open-source screen and voice recorder for the Mac, shaped like a nazar bead on a red cord. By Ramazan Doğan." />
+    <meta name="author" content="Ramazan Doğan" />
+    <link rel="canonical" href="https://ramazandogna.com/boncuk/" />
+    <link rel="icon" type="image/svg+xml" href="/boncuk.svg" />
+    <meta name="theme-color" content="#f2f4f6" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ramazan Doğan" />
+    <meta property="og:url" content="https://ramazandogna.com/boncuk/" />
+    <meta property="og:title" content="Boncuk — a screen and voice recorder that hangs from the notch" />
+    <meta property="og:description" content="Open source, for the Mac. The eye is the record button." />
+    <script>
+      (function () {
+        var t = localStorage.getItem('hk-theme');
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/hanko/boncuk/main.tsx"></script>
+  </body>
+</html>

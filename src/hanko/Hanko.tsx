@@ -2,12 +2,13 @@ import { Fragment, useEffect, useRef, useState, type CSSProperties, type MouseEv
 import cvPdf from '../assets/001_Ramazan_Dogan_Software_Engineer.pdf?url';
 import { aiProjectsData, projectsData, type Project } from '../data/data';
 import { COPY, EMAIL, SEAL, draftMail, type Copy, type Intent, type L, type MailLang, type Rich } from './copy';
+import { useReveal, useTheme } from './page';
 import Rirekisho from './Rirekisho';
 import { startThread } from './thread';
 
 const ALL = [...projectsData, ...aiProjectsData];
 const byId = (id: string) => ALL.find(p => p.id === id)!;
-const MAIN = ['rei-kit', 'nihongo-grammar', 'kakehashi', 'ethicall', 'lugu', 'rirekisho-maker', 'around-the-table', 'around-the-table-site'];
+const MAIN = ['rei-kit', 'boncuk', 'nihongo-grammar', 'kakehashi', 'ethicall', 'lugu', 'rirekisho-maker', 'around-the-table', 'around-the-table-site'];
 const MORE = ['hibi', 'kakei', 'interview-os', 'pixel-powerpoint', 'rakun-medya', 'sonic-sculpt', 'local-sales-system', 'scrape-and-compare', 'marketplace'];
 const ON_REI = new Set(['kakehashi', 'rirekisho-maker', 'around-the-table-site', 'hibi', 'kakei']);
 const AI = new Set(aiProjectsData.map(p => p.id));
@@ -32,34 +33,11 @@ function useLang(): [PageLang, L, (l: PageLang) => void] {
   return [lang, text, l => { localStorage.setItem('lang', l); if (l !== 'ja') setText(l); setLang(l); }];
 }
 
-// Light or dark: the saved choice, else the system's.
-type Theme = 'light' | 'dark';
-function useTheme(): [Theme, () => void] {
-  const [theme, setTheme] = useState<Theme>(() => {
-    const saved = localStorage.getItem('hk-theme');
-    if (saved === 'light' || saved === 'dark') return saved;
-    return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  });
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#15191c' : '#f2f4f6');
-  }, [theme]);
-  return [theme, () => setTheme(th => { const n = th === 'dark' ? 'light' : 'dark'; localStorage.setItem('hk-theme', n); return n; })];
-}
-
 type SealLang = (typeof SEAL.lines)[number]['lang'];
 const SEAL_TABS: Record<SealLang, string> = { TR: 'Türkçe', EN: 'English', JA: '日本語' };
 
 const rich = (parts: Rich) =>
   parts.map((p, i) => (typeof p === 'string' ? <Fragment key={i}>{p}</Fragment> : <mark key={i} data-r="mark" className="ring">{p.m}</mark>));
-
-function useReveal(dep: unknown) {
-  useEffect(() => {
-    const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && (e.target.classList.add('in'), io.unobserve(e.target))), { rootMargin: '0px 0px -8% 0px' });
-    document.querySelectorAll('.rv:not(.in)').forEach(el => io.observe(el));
-    return () => io.disconnect();
-  }, [dep]);
-}
 
 function Stat({ item, lang }: { item: Copy['impact']['stats'][number] & { prefix?: string; suffix?: string }; lang: L }) {
   const ref = useRef<HTMLButtonElement>(null);

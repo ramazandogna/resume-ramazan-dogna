@@ -26,6 +26,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: 'index.html',
+        boncuk: 'boncuk/index.html',
         rirekisho: 'rirekisho/index.html',
         freelance: 'freelance/index.html'
       }

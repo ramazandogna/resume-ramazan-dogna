@@ -5,6 +5,7 @@ import kakehashiShot from '../assets/apps/cv-kakehashi.webp';
 import kakeiShot from '../assets/apps/cv-kakei-ss.webp';
 import localSalesShot from '../assets/apps/cv-local-sale-system.webp';
 import marketplaceShot from '../assets/apps/cv-online-sales.webp';
+import boncukShot from '../assets/boncuk/card.webp';
 import reiKitShot from '../assets/apps/cv-rei-kit-ss.webp';
 import scrapeShot from '../assets/apps/cv-scrape-and-compare.webp';
 import luguShot from '../assets/apps/cv-lugu-learn.webp';
@@ -190,6 +191,24 @@ export interface Project {
 }
 
 export const projectsData: Project[] = [
+  {
+    id: 'boncuk',
+    title: 'Boncuk — Screen & Voice Recorder for the Mac',
+    image: boncukShot,
+    description:
+      'An open-source recorder shaped like a nazar boncuğu, a glass eye that hangs from the notch on a red cord. The eye is the record button. It records a display, a window or an area at up to 120 frames a second, writes to disk as it goes so a crash loses seconds and not the recording, and never changes the raw take: saying a sentence again, throwing a part away and undo only edit a list. Rust and Tauri 2, with ScreenCaptureKit and AVFoundation underneath and no ffmpeg.',
+    linkText: 'See the page',
+    linkUrl: '/boncuk/',
+    demoText: 'GitHub',
+    demoUrl: 'https://github.com/ramazandogna/boncuk',
+    technologies: [
+      { name: 'Rust', variant: 'black' },
+      { name: 'Tauri 2', variant: 'yellow' },
+      { name: 'TypeScript', variant: 'blue' },
+      { name: 'ScreenCaptureKit', variant: 'gray' },
+      { name: 'macOS', variant: 'gray' }
+    ]
+  },
   {
     id: 'rei-kit',
     title: 'rei-kit — Vue 3 Design System & Shared Runtime',
