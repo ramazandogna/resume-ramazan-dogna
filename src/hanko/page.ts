@@ -5,6 +5,13 @@ import { useEffect, useState } from 'react';
 export type Theme = 'light' | 'dark';
 export function useTheme(): [Theme, () => void] {
   const [theme, setTheme] = useState<Theme>(() => {
+    // The two sites do not share a store, so a link between them carries the choice.
+    const url = new URL(location.href), sent = url.searchParams.get('theme');
+    if (sent) {
+      if (sent === 'light' || sent === 'dark') localStorage.setItem('hk-theme', sent);
+      url.searchParams.delete('theme');
+      history.replaceState(null, '', url);
+    }
     const saved = localStorage.getItem('hk-theme');
     if (saved === 'light' || saved === 'dark') return saved;
     return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';

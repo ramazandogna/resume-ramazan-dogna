@@ -7,7 +7,8 @@ import { COPY, HELLO } from './copy';
 
 const SOURCE = 'https://github.com/ramazandogna/boncuk';
 const HOME = 'https://ramazandogna.com/';
-const SIZE = '10 MB';
+/** Of the app and of its .dmg, as `scripts/release.sh` made them. */
+const SIZE = '11 MB', DOWNLOAD = '6 MB';
 /** Fill these in when a release is out: the buttons then become real links. */
 const DOWNLOADS: Record<'mac' | 'win', string | null> = { mac: null, win: null };
 const COMMANDS = { mac: ['Homebrew', 'brew install --cask ramazandogna/tap/boncuk'], win: ['winget', 'winget install RamazanDogna.Boncuk'] } as const;
@@ -30,6 +31,8 @@ function useText(): [L, (l: L) => void] {
 
 const Icon = ({ d }: { d: string }) => <svg className="ico" viewBox="0 0 24 24" aria-hidden><path d={d} /></svg>;
 const DOWN = 'M12 4v11M7.500 11 12 15.500 16.500 11M5 20h14';
+const BELOW = 'M12 5v14M6 13l6 6 6-6', ABOVE = 'M12 19V5M6 11l6-6 6 6';
+const JOBS = ['M5 5h14a1.500 1.500 0 0 1 1.500 1.500v8A1.500 1.500 0 0 1 19 16H5a1.500 1.500 0 0 1-1.500-1.500v-8A1.500 1.500 0 0 1 5 5zM9 20h6', 'M12 3.500a3 3 0 0 1 3 3V11a3 3 0 0 1-6 0V6.500a3 3 0 0 1 3-3zM5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21', 'M8.500 5H7a1.500 1.500 0 0 0-1.500 1.500v12A1.500 1.500 0 0 0 7 20h10a1.500 1.500 0 0 0 1.500-1.500v-12A1.500 1.500 0 0 0 17 5h-1.500M9 3.500h6V7H9zM9 11.500h6M9 15h4'];
 const MAC = 'M5.500 5h13a1.500 1.500 0 0 1 1.500 1.500V16H4V6.500A1.500 1.500 0 0 1 5.500 5zM2.500 19h19M10 5v1.500h4V5';
 const WIN = 'M4 6l7-1v6.500H4zM13 4.700 20 3.700v7.800h-7zM4 13.500h7V20l-7-1zM13 13.500h7v7.800l-7-1z';
 
@@ -108,24 +111,39 @@ function Cards({ t }: { t: Words }) {
   );
 }
 
+/** Appears once the first screen is gone, and leads back to it. */
+function Up({ name }: { name: string }) {
+  const [shown, setShown] = useState(false);
+  useEffect(() => {
+    const look = () => setShown(scrollY > innerHeight * .7);
+    look();
+    addEventListener('scroll', look, { passive: true });
+    return () => removeEventListener('scroll', look);
+  }, []);
+  const go = () => scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  return <button className={`totop up${shown ? ' is-shown' : ''}`} onClick={go} aria-label={name} title={name} tabIndex={shown ? 0 : -1} aria-hidden={!shown}><Icon d={ABOVE} /></button>;
+}
+
 export default function Boncuk() {
   const [lang, setLang] = useText();
   const [theme, toggleTheme] = useTheme();
   const t = COPY[lang];
   useReveal(lang);
   const themeName = theme === 'dark' ? t.theme.light : t.theme.dark;
+  const home = `${HOME}?lang=${lang}&theme=${theme}`;
   const lines = ([a, b]: string[]) => <>{a}<br /><span>{b}</span></>;
 
   return (
     <div className="hk bk">
       <div className="air" aria-hidden />
       <header className="top">
+        <a className="from" href={home} title={t.back}><Icon d="M14.500 6 8.500 12l6 6" /><span>Ramazan Doğan</span></a>
         <a className="brand" href="#top" aria-label="Boncuk"><img src={logo} alt="" width="26" height="30" /><Word /></a>
         <nav aria-label="Boncuk"><a href="#tour">{t.nav.tour}</a><a href="#features">{t.nav.features}</a><a href="#safe">{t.nav.safe}</a><a href="#faq">{t.nav.faq}</a></nav>
         <div className="top__end">
           <div className="lang" role="group" aria-label="Language">{(['tr', 'en'] as L[]).map(l => <button key={l} aria-pressed={lang === l} onClick={() => setLang(l)} lang={l}>{l.toUpperCase()}</button>)}</div>
           <button className="mode" onClick={toggleTheme} aria-label={themeName} title={themeName}><Icon d={theme === 'dark' ? 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400' : 'M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z'} /></button>
-          <a className="btn btn--blue btn--small" href="#install"><Icon d={DOWN} /><span>{t.download}</span></a>
+          <a className="btn btn--blue btn--small" href="#install"><Icon d={BELOW} /><span>{t.download}</span></a>
         </div>
       </header>
       <Bead label="Boncuk" />
@@ -136,11 +154,13 @@ export default function Boncuk() {
             <p className="tag rv">{t.kicker}</p>
             <h1 className="rv">{lines(t.title)}</h1>
             <p className="say rv">{t.lead}</p>
-            <div className="row rv"><a className="btn btn--blue btn--big" href="#install"><Icon d={DOWN} />{t.forMac}</a><a className="btn btn--big" href={SOURCE} target="_blank" rel="noreferrer">GitHub ↗</a></div>
-            <p className="facts rv"><span><b>{SIZE}</b> {t.size}</span><i /><span>{t.hint}</span></p>
+            <div className="row rv"><a className="btn btn--blue btn--big" href="#tour"><Icon d={BELOW} />{t.meet}</a><a className="btn btn--big" href={SOURCE} target="_blank" rel="noreferrer">GitHub ↗</a></div>
+            <p className="facts rv"><span><b>{DOWNLOAD}</b> {t.size}</span><i /><span>{t.hint}</span></p>
           </div>
           <div className="dock dock--first" data-dock="first" aria-hidden />
         </section>
+
+        <ul className="jobs" aria-label="Boncuk">{t.jobs.map(([name, what], i) => <li key={name} className="rv" style={{ '--i': i } as React.CSSProperties}><i><Icon d={JOBS[i]} /></i><div><b>{name}</b><span>{what}</span></div></li>)}</ul>
 
         <section className="sec sec--mid" id="tour">
           <h2 className="rv">{t.tourTitle}</h2><p className="say rv">{t.tourSub}</p>
@@ -158,9 +178,13 @@ export default function Boncuk() {
           <Cards t={t} />
         </section>
 
-        <section className="night" id="watch">
+        <section className="night" id="rust">
           <div className="night__in">
-            <div><h2 className="rv">{lines(t.watchTitle)}</h2><p className="say rv">{t.watchSub}</p>
+            <div className="night__part"><p className="made rv"><b>Rust</b>{t.rustTag}</p><h2 className="rv">{lines(t.rustTitle)}</h2><p className="say rv">{t.rustSub}</p>
+              <ul className="nums">{[[SIZE.split(' ')[0], ' MB', t.appSize], ...t.nums].map(([n, unit, what]) => <li key={what} className="rv"><b>{n}<small>{unit}</small></b><span>{what}</span></li>)}</ul>
+              <dl>{t.rust.map(([k, v]) => <div key={k} className="rv"><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+              <p className="fine rv">{t.rustNote}</p></div>
+            <div className="night__part" id="watch"><h2 className="rv">{lines(t.watchTitle)}</h2><p className="say rv">{t.watchSub}</p>
               <dl>{t.watch.map(([k, v]) => <div key={k} className="rv"><dt>{k}</dt><dd>{v}</dd></div>)}</dl></div>
             <div className="dock dock--night" data-dock aria-hidden />
           </div>
@@ -175,7 +199,7 @@ export default function Boncuk() {
             <article className="cell rv"><h3>{t.net[0]}</h3><p>{t.net[1]}</p></article>
           </div>
           <div className="hello rv"><div><h3>{t.langTitle}</h3><p>{t.langSub}</p></div>
-            <ul>{HELLO.map(([code, word], i) => <li key={code} lang={code} className={i < 2 ? 'is-now' : ''}>{word}{i < 2 && <small lang={lang}>{t.today}</small>}</li>)}</ul></div>
+            <ul>{HELLO.map(([code, word], i) => <li key={code} lang={code} dir={code === 'ar' ? 'rtl' : undefined} style={{ '--i': i } as React.CSSProperties}>{word}</li>)}</ul></div>
         </section>
 
         <section className="sec sec--mid" id="install">
@@ -192,10 +216,11 @@ export default function Boncuk() {
         <section className="last">
           <div className="dock dock--end" data-dock aria-hidden />
           <h2 className="rv">{lines(t.endTitle)}</h2>
-          <div className="row rv"><a className="btn btn--blue btn--big" href="#install"><Icon d={DOWN} />{t.forMac}</a><a className="btn btn--big" href={SOURCE} target="_blank" rel="noreferrer">{t.source} ↗</a></div>
+          <div className="row rv"><a className="btn btn--blue btn--big" href="#install"><Icon d={ABOVE} />{t.toInstall}</a><a className="btn btn--big" href={SOURCE} target="_blank" rel="noreferrer">{t.source} ↗</a></div>
         </section>
       </main>
-      <footer className="low"><Word /><span>{t.footer}</span><a href={HOME}>{t.madeBy} Ramazan Doğan ↗</a></footer>
+      <footer className="low"><Word /><span>{t.footer}</span><a href={home}>{t.madeBy} Ramazan Doğan →</a></footer>
+      <Up name={t.up} />
     </div>
   );
 }
