@@ -89,6 +89,7 @@ const en = {
     open: 'Open',
     beta: 'Beta',
     source: 'Source',
+    boncuk: { tag: 'Product', home: 'boncuk.ramazandogna.com', line: 'One click, and it is recording.', facts: ['Screen', 'Voice', 'Clipboard', '6 MB'], visit: 'Visit Boncuk' },
     blurbs: {
       'rei-kit': '106 accessible Vue 3 components. One attribute switches the material, another the palette, and every palette passes WCAG AA. Published to npm.',
       boncuk: 'A screen and voice recorder that hangs from the Mac’s notch as a glass eye. Open source, Rust and Tauri, in development.',
@@ -211,6 +212,7 @@ const tr: typeof en = {
     open: 'Aç',
     beta: 'Beta',
     source: 'Kaynak',
+    boncuk: { tag: 'Ürün', home: 'boncuk.ramazandogna.com', line: 'Tek dokunuş, kayıtta.', facts: ['Ekran', 'Ses', 'Pano', '6 MB'], visit: 'Boncuk’a git' },
     blurbs: {
       'rei-kit': '106 erişilebilir Vue 3 bileşeni. Bir öznitelik malzemeyi, diğeri paleti değiştiriyor; her palet WCAG AA’dan geçiyor. npm’de yayında.',
       boncuk: 'Mac’in çentiğinden cam bir göz gibi sarkan ekran ve ses kaydedici. Açık kaynak, Rust ve Tauri, geliştiriliyor.',

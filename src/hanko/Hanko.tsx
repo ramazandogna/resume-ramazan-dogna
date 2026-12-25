@@ -3,6 +3,7 @@ import cvPdf from '../assets/001_Ramazan_Dogan_Software_Engineer.pdf?url';
 import { aiProjectsData, projectsData, type Project } from '../data/data';
 import { COPY, EMAIL, SEAL, draftMail, type Copy, type Intent, type L, type MailLang, type Rich } from './copy';
 import { useReveal, useTheme } from './page';
+import boncukLogo from '../assets/boncuk/logo.svg';
 import Rirekisho from './Rirekisho';
 import { startThread } from './thread';
 
@@ -65,6 +66,33 @@ function Stat({ item, lang }: { item: Copy['impact']['stats'][number] & { prefix
       <span className="stat__label">{item.label}</span>
       <span className="stat__more">{item.more}</span>
     </button>
+  );
+}
+
+/** Boncuk is a product with a site of its own, so its card behaves like one: when the red
+ *  thread ties its knot, the glass comes down over the picture and the bead lights up. */
+function Boncuk({ p, t, look }: { p: Project; t: Copy; look: string }) {
+  const b = t.products.boncuk, href = `${p.linkUrl}?${look}`;
+  return (
+    <article className="card card--boncuk rv" data-r="card">
+      <a className="card__shot" href={href} aria-label={`Boncuk. ${b.line} ${b.visit}`}>
+        <img src={p.image} alt="" loading="lazy" decoding="async" />
+        <span className="pitch" aria-hidden>
+          <span className="pitch__bead"><img src={boncukLogo} alt="" /></span>
+          <span className="pitch__say"><b>{b.line}</b><small>{b.facts.map(f => <i key={f}>{f}</i>)}</small></span>
+        </span>
+      </a>
+      <div className="card__body">
+        <div className="card__tags"><span className="tag tag--product">{b.tag}</span><span className="tag">{b.home}</span></div>
+        <h3>Boncuk</h3>
+        <p className="card__sub">{p.title.split(' — ')[1]}</p>
+        <p>{t.products.blurbs[p.id]}</p>
+        <div className="card__links">
+          <a className="pill pill--ink" href={href}>{b.visit} →</a>
+          {p.demoUrl && <a className="pill" href={p.demoUrl} target="_blank" rel="noreferrer">{t.products.source} ↗</a>}
+        </div>
+      </div>
+    </article>
   );
 }
 
@@ -366,7 +394,7 @@ export default function Hanko() {
         <section className="scene products" id="products">
           <h2 className="rv" data-r="products-title">{rich(t.products.title)}</h2>
           <p className="sub rv">{t.products.sub}</p>
-          <div className="grid">{MAIN.map(id => <Card key={id} p={byId(id)} t={t} />)}</div>
+          <div className="grid">{MAIN.map(id => id === 'boncuk' ? <Boncuk key={id} p={byId(id)} t={t} look={`lang=${text}&theme=${theme}`} /> : <Card key={id} p={byId(id)} t={t} />)}</div>
           <h3 className="more__title rv">{t.products.moreTitle}</h3>
           <ul className="more rv">
             {MORE.map(id => {
