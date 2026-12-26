@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 export type Theme = 'light' | 'dark';
 export function useTheme(): [Theme, () => void] {
   const [theme, setTheme] = useState<Theme>(() => {
+    if (import.meta.env.SSR) return 'light';
     // The two sites do not share a store, so a link between them carries the choice.
     const url = new URL(location.href), sent = url.searchParams.get('theme');
     if (sent) {

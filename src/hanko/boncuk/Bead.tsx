@@ -118,7 +118,7 @@ export default function Bead({ label }: { label: string }) {
   return (
     <div className="hang">
       <svg className="hang__cord" aria-hidden><g ref={cord}><path /><path /></g></svg>
-      <svg ref={glass} className="hang__bead" style={{ width: SIZE, left: -SIZE / 2, top: -HOLE, transformOrigin: `50% ${HOLE}px` }} viewBox="4 -8 92 106" role="img" aria-label={label}>
+      <svg ref={glass} className="hang__bead" style={{ width: SIZE, left: -SIZE / 2, top: -HOLE, transform: 'translateY(-400px)', transformOrigin: `50% ${HOLE}px` }} viewBox="4 -8 92 106" role="img" aria-label={label}>
         <Glass eye={eye} />
       </svg>
     </div>

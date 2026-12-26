@@ -3,19 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Boncuk: one click, the bead does the rest</title>
-    <meta name="description" content="A tiny glass eye that hangs from the top of your screen. It records your screen and your voice and keeps what you copy, and makes huge videos small. Free and open source, for Mac and Windows." />
+    <!--seo-->
+    <title>Boncuk</title>
+    <!--/seo-->
     <meta name="author" content="Ramazan Doğan" />
-    <link rel="canonical" href="https://boncuk.ramazandogna.com/" />
+    <meta name="robots" content="max-image-preview:large, max-video-preview:-1" />
     <link rel="icon" type="image/svg+xml" href="../src/assets/boncuk/logo.svg" />
     <meta name="theme-color" content="#eef2f9" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Boncuk" />
-    <meta property="og:image" content="https://boncuk.ramazandogna.com/og.png" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta property="og:url" content="https://boncuk.ramazandogna.com/" />
-    <meta property="og:title" content="Boncuk: one click, the bead does the rest" />
-    <meta property="og:description" content="Open source, for Mac and Windows. The eye is the record button." />
+    <noscript><style>.rv { opacity: 1 !important; filter: none !important; }</style></noscript>
+    <!--choose--><script>
+      // The first page is in English. Whoever asks for another language goes on to it.
+      (function () {
+        var url = new URL(location.href), all = ['tr', 'de', 'es', 'fr', 'pt', 'ru', 'ar', 'hi', 'zh', 'ja', 'ko'];
+        var asked = url.searchParams.get('lang') || localStorage.getItem('boncuk-lang') || navigator.language || '';
+        var lang = asked.toLowerCase().split('-')[0];
+        url.searchParams.delete('lang');
+        if (location.pathname === '/' && all.indexOf(lang) >= 0) location.replace('/' + lang + '/' + url.search + url.hash);
+      })();
+    </script><!--/choose-->
     <script>
       (function () {
         var t = localStorage.getItem('hk-theme');

@@ -41,7 +41,9 @@ Two sites come from this repository. Upload what is inside each folder to the ro
 | ramazandogna.com | `pnpm build` | `dist` |
 | boncuk.ramazandogna.com | `pnpm build:boncuk` | `dist-boncuk` |
 
-The Boncuk site carries the app itself. For a new version, run `scripts/release.sh` in the boncuk project, copy `target/release-files/Boncuk_<version>_universal.dmg` to `boncuk/public`, and change `src/hanko/boncuk/release.ts`. The build stops when the file is missing.
+The Boncuk site carries the app itself. For a new version, run `scripts/release.sh` in the boncuk project, copy `target/release-files/Boncuk_<version>_universal.dmg` to `boncuk/public`, and change `src/hanko/boncuk/release.ts`. The build stops when a file that is offered is missing. For Windows, copy `Boncuk_<version>_x64-setup.exe` there too and write its size in `release.ts`; until then the page says "coming soon".
+
+The build writes a finished page for each of the twelve languages (`/`, `/tr/`, `/de/` …) with its own title, description, links to the other languages and structured data, and the sitemap (`boncuk/pages.ts`, `src/hanko/boncuk/render.tsx`). The words are in `src/hanko/boncuk/words`. The film is in `src/assets/boncuk/film` and is loaded only after a click.
 
 ## Folder Structure (src/)
 

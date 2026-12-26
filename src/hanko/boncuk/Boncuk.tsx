@@ -1,42 +1,20 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { useReveal, useTheme } from '../page';
 import logo from '../../assets/boncuk/logo.svg';
 import Bead from './Bead';
 import Desks from './Desks';
-import { COPY, HELLO, LANGUAGES, type Tongue, type Words } from './copy';
-import { DATE, FILES, NAME, SIZE } from './release';
+import Film from './Film';
+import Icon from './Icon';
+import { linkTo } from './address';
+import { HELLO, LANGUAGES, type Tongue, type Words } from './copy';
+import { DATE, FILES, NAME, READY, SIZE, type System } from './release';
 import { isLoud, listen, play, setLoud } from './sound';
 
 const SOURCE = 'https://github.com/ramazandogna/boncuk';
 const HOME = 'https://ramazandogna.com/';
 const NOTES = `${SOURCE}/blob/main/CHANGELOG.md`;
-/** The address of the film, when there is one. The button shows up by itself. */
-const FILM: string | null = null;
 const SHOTS = import.meta.glob<string>('../../assets/boncuk/*-*-*.webp', { eager: true, query: '?url', import: 'default' });
 
-
-const known = (code: string | null | undefined) => LANGUAGES.find(([l]) => l === code?.toLowerCase().split('-')[0])?.[0];
-
-/** The link decides, then an earlier choice, then the browser. English when the browser
- *  asks for a language that the page does not have. */
-function useText(): [Tongue, (l: Tongue) => void] {
-  const [lang, setLang] = useState<Tongue>(() =>
-    known(new URLSearchParams(location.search).get('lang')) ?? known(localStorage.getItem('boncuk-lang')) ?? known(navigator.language) ?? 'en');
-  useEffect(() => {
-    document.documentElement.lang = lang;
-    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-  }, [lang]);
-  return [lang, l => {
-    localStorage.setItem('boncuk-lang', l);
-    // An old ?lang= would win over the choice after a reload.
-    const url = new URL(location.href);
-    url.searchParams.delete('lang');
-    history.replaceState(null, '', url);
-    setLang(l);
-  }];
-}
-
-const Icon = ({ d }: { d: string }) => <svg className="ico" viewBox="0 0 24 24" aria-hidden><path d={d} /></svg>;
 const DOWN = 'M12 4v11M7.500 11 12 15.500 16.500 11M5 20h14';
 const BELOW = 'M12 5v14M6 13l6 6 6-6', ABOVE = 'M12 19V5M6 11l6-6 6 6';
 const JOBS = ['M5 5h14a1.500 1.500 0 0 1 1.500 1.500v8A1.500 1.500 0 0 1 19 16H5a1.500 1.500 0 0 1-1.500-1.500v-8A1.500 1.500 0 0 1 5 5zM9 20h6', 'M12 3.500a3 3 0 0 1 3 3V11a3 3 0 0 1-6 0V6.500a3 3 0 0 1 3-3zM5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21', 'M4 4l6 6M10 5v5H5M20 20l-6-6M14 19v-5h5', 'M8.500 5H7a1.500 1.500 0 0 0-1.500 1.500v12A1.500 1.500 0 0 0 7 20h10a1.500 1.500 0 0 0 1.500-1.500v-12A1.500 1.500 0 0 0 17 5h-1.500M9 3.500h6V7H9zM9 11.500h6M9 15h4'];
@@ -49,7 +27,6 @@ const Word = () => <span className="word">BONCUK</span>;
 /** A Mac with its notch, and Boncuk at work in it. */
 function Tour({ t, lang, theme }: { t: Words; lang: Tongue; theme: string }) {
   const [at, setAt] = useState(0);
-  const [film, setFilm] = useState(false);
   const scene = t.scenes[at], tabs = useRef<HTMLDivElement>(null);
   const keys = (e: React.KeyboardEvent) => {
     const by = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
@@ -68,19 +45,19 @@ function Tour({ t, lang, theme }: { t: Words; lang: Tongue; theme: string }) {
         <div className="mac__notch" aria-hidden />
         {scene.shot !== 'clips' && <svg className="mac__cord" viewBox="0 0 40 40" aria-hidden><path d="M2 0C11 0 11 9 20 9S29 0 38 0z" /><path d="M20 8V40" /></svg>}
         {scene.shot !== 'clips' && <img className="mac__bead" src={logo} alt="" />}
-        {film && FILM ? <video className="mac__film" src={FILM} controls autoPlay playsInline />
-          : <img key={scene.shot + lang + theme} className={`mac__shot mac__shot--${scene.shot}`} src={SHOTS[`../../assets/boncuk/${scene.shot}-${lang}-${theme}.webp`]} alt={`${scene.title}. ${scene.body}`} decoding="async" />}
-        {FILM && !film && <button className="play" onClick={() => setFilm(true)}><Icon d="M8 5v14l11-7z" />{t.film}</button>}
+        <img key={scene.shot + lang + theme} className={`mac__shot mac__shot--${scene.shot}`} src={SHOTS[`../../assets/boncuk/${scene.shot}-${lang}-${theme}.webp`]} alt={`${scene.title}. ${scene.body}`} decoding="async" loading="lazy" />
       </div>
-      <div className="tour__say" key={scene.shot} aria-live="polite"><h3>{scene.title}</h3><p>{scene.body}</p></div>
+      <div aria-live="polite">{t.scenes.map((s, i) => <div className="tour__say" key={s.shot} hidden={i !== at}><h3>{s.title}</h3><p>{s.body}</p></div>)}</div>
     </div>
   );
 }
 
-type System = keyof typeof FILES;
 /** The computer in front of the visitor. Its download comes first. */
 const SYSTEM: System = /Windows/.test(navigator.userAgent) ? 'win' : 'mac';
-const SYSTEMS: System[] = SYSTEM === 'win' ? ['win', 'mac'] : ['mac', 'win'];
+const never = () => () => {};
+/** False in the page that the build wrote and while React takes it over: until then nobody
+ *  knows the visitor's computer, theme or sound. */
+const useHere = () => useSyncExternalStore(never, () => true, () => false);
 
 /** Version, date and what is new, in one line. */
 function Version({ t, lang }: { t: Words; lang: Tongue }) {
@@ -88,14 +65,15 @@ function Version({ t, lang }: { t: Words; lang: Tongue }) {
   return <p className="ver"><b>{NAME}</b><span>{t.fresh} · {day}</span><a href={NOTES} target="_blank" rel="noreferrer">{t.notes} ↗</a></p>;
 }
 
-function Get({ os, t, lang }: { os: System; t: Words; lang: Tongue }) {
+function Get({ os, mine, t, lang }: { os: System; mine: boolean; t: Words; lang: Tongue }) {
   const [name, needs] = t[os], { file, size } = FILES[os], first = os === 'mac' ? t.firstOpen : t.firstOpenWin;
   return (
-    <article className={`get${os === SYSTEM ? ' is-mine' : ''}`}>
+    <article className={`get${mine ? ' is-mine' : ''}`}>
       <header><span className="get__os"><Icon d={os === 'mac' ? MAC : WIN} /></span><div><h3>{name}</h3><p>{needs}</p></div></header>
+      {!READY.includes(os) ? <><p className="ver"><b>{t.soon[0]}</b></p><p className="get__soon">{t.soon[1]}</p></> : <>
       <Version t={t} lang={lang} />
-      <a className={`btn${os === SYSTEM ? ' btn--blue' : ''}`} href={`/${file}`} download><Icon d={DOWN} />{t.get.replace('{0}', NAME)}{size && <small dir="ltr">{size}</small>}</a>
-      <details className="first-open"><summary>{first[0]}<i aria-hidden /></summary><p>{first[1]}</p></details>
+      <a className={`btn${mine ? ' btn--blue' : ''}`} href={`/${file}`} download><Icon d={DOWN} />{t.get.replace('{0}', NAME)}{size && <small dir="ltr">{size}</small>}</a>
+      <details className="first-open"><summary>{first[0]}<i aria-hidden /></summary><p>{first[1]}</p></details></>}
     </article>
   );
 }
@@ -130,12 +108,14 @@ function Up({ name }: { name: string }) {
   return <button className={`totop up${shown ? ' is-shown' : ''}`} onClick={go} aria-label={name} title={name} tabIndex={shown ? 0 : -1} aria-hidden={!shown}><Icon d={ABOVE} /></button>;
 }
 
-export default function Boncuk() {
-  const [lang, setLang] = useText();
-  const [theme, toggleTheme] = useTheme();
-  const t = COPY[lang];
+export default function Boncuk({ lang, t }: { lang: Tongue; t: Words }) {
+  const here = useHere(), [chosen, toggleTheme] = useTheme();
+  const theme = here ? chosen : 'light', system = here ? SYSTEM : 'mac';
+  const systems: System[] = system === 'win' ? ['win', 'mac'] : ['mac', 'win'];
+  const size = FILES[system].size ?? FILES.mac.size;
+  const choose = (l: Tongue) => { localStorage.setItem('boncuk-lang', l); location.assign(linkTo(l)); };
   useReveal(lang);
-  const [loud, setSound] = useState(isLoud);
+  const [sounds, setSound] = useState(() => import.meta.env.SSR || isLoud()), loud = !here || sounds;
   const soundName = loud ? t.sound.off : t.sound.on;
   useEffect(listen, []);
   const themeName = theme === 'dark' ? t.theme.light : t.theme.dark;
@@ -151,7 +131,7 @@ export default function Boncuk() {
         <a className="brand" href="#top" aria-label="Boncuk"><img src={logo} alt="" width="26" height="30" /><Word /><small>{NAME}</small></a>
         <nav aria-label="Boncuk"><a href="#tour">{t.nav.tour}</a><a href="#features">{t.nav.features}</a><a href="#safe">{t.nav.safe}</a><a href="#faq">{t.nav.faq}</a></nav>
         <div className="top__end">
-          <label className="lang"><Icon d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3.500 9.500h17M3.500 14.500h17M12 3c-5 5.500-5 12.500 0 18M12 3c5 5.500 5 12.500 0 18" /><select value={lang} onChange={e => { play('sec'); setLang(e.target.value as Tongue); }} aria-label="Language">{LANGUAGES.map(([l, name]) => <option key={l} value={l} lang={l}>{name}</option>)}</select></label>
+          <label className="lang"><Icon d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3.500 9.500h17M3.500 14.500h17M12 3c-5 5.500-5 12.500 0 18M12 3c5 5.500 5 12.500 0 18" /><select value={lang} onChange={e => { play('sec'); choose(e.target.value as Tongue); }} aria-label="Language">{LANGUAGES.map(([l, name]) => <option key={l} value={l} lang={l}>{name}</option>)}</select></label>
           <button className="mode" data-quiet onClick={() => { setLoud(!loud); setSound(!loud); play('sec'); }} aria-label={soundName} title={soundName}><Icon d={loud ? LOUD : MUTE} /></button>
           <button className="mode" onClick={toggleTheme} aria-label={themeName} title={themeName}><Icon d={theme === 'dark' ? 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400' : 'M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z'} /></button>
           <a className="btn btn--blue btn--small" href="#install"><Icon d={BELOW} /><span>{t.download}</span></a>
@@ -166,12 +146,17 @@ export default function Boncuk() {
             <h1 className="rv">{lines(t.title)}</h1>
             <p className="say rv">{t.lead}</p>
             <div className="row rv"><a className="btn btn--blue btn--big" href="#tour"><Icon d={BELOW} />{t.meet}</a><a className="btn btn--big" href={SOURCE} target="_blank" rel="noreferrer">GitHub ↗</a></div>
-            <p className="facts rv"><span><b><bdi>{FILES[SYSTEM].size ?? FILES.mac.size}</bdi></b> {t.size}</span><i /><span>{t.hint}</span></p>
+            <p className="facts rv"><span><b><bdi>{size}</bdi></b> {t.size}</span><i /><span>{t.hint}</span></p>
           </div>
           <div className="dock dock--first" data-dock="first" aria-hidden />
         </section>
 
         <ul className="jobs" aria-label="Boncuk">{t.jobs.map(([name, what], i) => <li key={name} className="rv" style={{ '--i': i } as React.CSSProperties}><i><Icon d={JOBS[i]} /></i><div><b>{name}</b><span>{what}</span></div></li>)}</ul>
+
+        <section className="sec sec--mid sec--film" id="film">
+          <h2 className="rv">{lines(t.filmTitle)}</h2><p className="say rv">{t.filmSub}</p>
+          <Film t={t} />
+        </section>
 
         <section className="sec sec--mid sec--desks" id="desks">
           <h2 className="rv">{lines(t.deskTitle)}</h2><p className="say rv">{t.deskSub}</p>
@@ -215,13 +200,13 @@ export default function Boncuk() {
             <article className="cell rv"><h3>{t.net[0]}</h3><p>{t.net[1]}</p></article>
           </div>
           <div className="hello rv"><div><h3>{t.langTitle}</h3><p>{t.langSub}</p></div>
-            <ul>{HELLO.map(([code, word], i) => <li key={code} lang={code} dir={code === 'ar' ? 'rtl' : undefined} style={{ '--i': i } as React.CSSProperties}>{word}</li>)}</ul></div>
+            <ul>{HELLO.map(([code, word], i) => <li key={code} style={{ '--i': i } as React.CSSProperties}><a href={linkTo(code)} hrefLang={code} lang={code} dir={code === 'ar' ? 'rtl' : undefined} aria-current={code === lang ? 'page' : undefined} onClick={() => localStorage.setItem('boncuk-lang', code)}>{word}</a></li>)}</ul></div>
         </section>
 
         <section className="sec sec--mid" id="install">
           <h2 className="rv">{t.installTitle}</h2><p className="say rv">{t.installSub}</p>
           <ol className="three rv">{t.steps3.map(([k, v], i) => <li key={k}><i>{i + 1}</i><b>{k}</b><span>{v}</span></li>)}</ol>
-          <div className="gets rv">{SYSTEMS.map(os => <Get key={os} os={os} t={t} lang={lang} />)}</div>
+          <div className="gets rv">{systems.map(os => <Get key={os} os={os} mine={os === system} t={t} lang={lang} />)}</div>
         </section>
 
         <section className="sec faq" id="faq">
