@@ -34,7 +34,7 @@ const en = {
   hero: {
     kicker: 'Tokyo · since April 2026',
     title: 'Full-Stack Software Engineer',
-    lead: 'I take products from a first idea to real users, then I count what happened.',
+    lead: 'I design and build products, from the first idea until real people use them every day.',
     hint: 'Scroll, and the seal follows the thread. Tap the seal to see what the thread means.',
     scribble: { struck: ['I do everything', 'AI does everything'], rest: 'Agents do most of the work, but someone has to lead them :)' }
   },
@@ -157,7 +157,7 @@ const tr: typeof en = {
   hero: {
     kicker: 'Tokyo · Nisan 2026’dan beri',
     title: 'Full-Stack Yazılım Mühendisi',
-    lead: 'Ürünleri ilk fikirden gerçek kullanıcılara taşıyorum, sonra neler olduğunu sayıyorum.',
+    lead: 'Ürünleri fikir aşamasından alıp tasarlıyor, geliştiriyor ve gerçek kullanıcıların her gün kullandığı hâle getiriyorum.',
     hint: 'Kaydır, mühür ipi takip etsin. İpin ne anlama geldiğini görmek için mühre dokun.',
     scribble: { struck: ['Her şeyi ben yapıyorum', 'her şeyi AI yapıyor'], rest: 'İşin çoğunu ajanlar yapıyor, ama onları da birinin yönetmesi gerek :)' }
   },

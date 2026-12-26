@@ -64,7 +64,7 @@ function Stat({ item, lang }: { item: Copy['impact']['stats'][number] & { prefix
         <span className="stamp" aria-hidden>済</span>
       </span>
       <span className="stat__label">{item.label}</span>
-      <span className="stat__more">{item.more}</span>
+      <span className="stat__more"><span>{item.more}</span></span>
     </button>
   );
 }

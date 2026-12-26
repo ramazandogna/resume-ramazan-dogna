@@ -145,8 +145,10 @@ h3 { margin: 0; }
 .stat__n { position: relative; display: inline-block; align-self: flex-start; font-size: clamp(40px, 4.6vw, 62px); font-weight: 640; letter-spacing: -.042em; font-variant-numeric: tabular-nums; transition: color .2s; }
 .stat:hover .stat__n { color: var(--shu); }
 .stat__label { color: var(--muted); font-size: 15px; line-height: 1.45; letter-spacing: -.005em; }
-.stat__more { font-size: 14px; line-height: 1.5; max-height: 0; overflow: hidden; opacity: 0; transition: max-height .4s, opacity .4s; }
-.stat.is-open .stat__more { max-height: 8em; opacity: 1; }
+/* The row grows to the height of the text itself, however narrow the column is. */
+.stat__more { font-size: 14px; line-height: 1.5; display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .4s, opacity .4s; }
+.stat__more > span { min-height: 0; overflow: hidden; overflow-wrap: break-word; }
+.stat.is-open .stat__more { grid-template-rows: 1fr; opacity: 1; }
 .stamp { position: absolute; top: -10px; right: -38px; width: 30px; height: 30px; display: grid; place-items: center; border: 1.5px solid var(--shu); border-radius: 50%;
   color: var(--shu); font: 600 13px var(--serif); letter-spacing: 0; opacity: 0; rotate: -14deg; }
 .is-passed > .stamp { animation: stamp .45s .15s cubic-bezier(.2, 1.6, .4, 1) both; }
