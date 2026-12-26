@@ -3,7 +3,7 @@ import { useReveal, useTheme } from '../page';
 import logo from '../../assets/boncuk/logo.svg';
 import Bead from './Bead';
 import { COPY, HELLO, LANGUAGES, type Tongue, type Words } from './copy';
-import { DATE, DOWNLOAD, FILE, NAME, SIZE } from './release';
+import { DATE, FILES, NAME, SIZE } from './release';
 import { isLoud, listen, play, setLoud } from './sound';
 
 const SOURCE = 'https://github.com/ramazandogna/boncuk';
@@ -76,20 +76,25 @@ function Tour({ t, lang, theme }: { t: Words; lang: Tongue; theme: string }) {
   );
 }
 
+type System = keyof typeof FILES;
+/** The computer in front of the visitor. Its download comes first. */
+const SYSTEM: System = /Windows/.test(navigator.userAgent) ? 'win' : 'mac';
+const SYSTEMS: System[] = SYSTEM === 'win' ? ['win', 'mac'] : ['mac', 'win'];
+
 /** Version, date and what is new, in one line. */
 function Version({ t, lang }: { t: Words; lang: Tongue }) {
   const day = new Date(`${DATE}T00:00`).toLocaleDateString(lang === 'ar' ? 'ar-u-nu-latn' : lang === 'en' ? 'en-US' : lang, { day: 'numeric', month: 'long', year: 'numeric' });
   return <p className="ver"><b>{NAME}</b><span>{t.fresh} · {day}</span><a href={NOTES} target="_blank" rel="noreferrer">{t.notes} ↗</a></p>;
 }
 
-function Get({ os, t, lang }: { os: 'mac' | 'win'; t: Words; lang: Tongue }) {
-  const [name, needs] = t[os], mac = os === 'mac';
+function Get({ os, t, lang }: { os: System; t: Words; lang: Tongue }) {
+  const [name, needs] = t[os], { file, size } = FILES[os], first = os === 'mac' ? t.firstOpen : t.firstOpenWin;
   return (
-    <article className={`get get--${os}`}>
-      <header><span className="get__os"><Icon d={mac ? MAC : WIN} /></span><div><h3>{name}</h3><p>{needs}</p></div>{!mac && <em>{t.soon}</em>}</header>
-      {mac ? <><Version t={t} lang={lang} /><a className="btn btn--blue" href={`/${FILE}`} download><Icon d={DOWN} />{t.getMac.replace('{0}', NAME)}<small dir="ltr">{DOWNLOAD}</small></a>
-        <details className="first-open"><summary>{t.firstOpen[0]}<i aria-hidden /></summary><p>{t.firstOpen[1]}</p></details></>
-        : <><p className="get__note">{t.soonNote}</p><a className="btn" href={SOURCE} target="_blank" rel="noreferrer">{t.getWin} ↗</a></>}
+    <article className={`get${os === SYSTEM ? ' is-mine' : ''}`}>
+      <header><span className="get__os"><Icon d={os === 'mac' ? MAC : WIN} /></span><div><h3>{name}</h3><p>{needs}</p></div></header>
+      <Version t={t} lang={lang} />
+      <a className={`btn${os === SYSTEM ? ' btn--blue' : ''}`} href={`/${file}`} download><Icon d={DOWN} />{t.get.replace('{0}', NAME)}{size && <small dir="ltr">{size}</small>}</a>
+      <details className="first-open"><summary>{first[0]}<i aria-hidden /></summary><p>{first[1]}</p></details>
     </article>
   );
 }
@@ -160,7 +165,7 @@ export default function Boncuk() {
             <h1 className="rv">{lines(t.title)}</h1>
             <p className="say rv">{t.lead}</p>
             <div className="row rv"><a className="btn btn--blue btn--big" href="#tour"><Icon d={BELOW} />{t.meet}</a><a className="btn btn--big" href={SOURCE} target="_blank" rel="noreferrer">GitHub ↗</a></div>
-            <p className="facts rv"><span><b><bdi>{DOWNLOAD}</bdi></b> {t.size}</span><i /><span>{t.hint}</span></p>
+            <p className="facts rv"><span><b><bdi>{FILES[SYSTEM].size ?? FILES.mac.size}</bdi></b> {t.size}</span><i /><span>{t.hint}</span></p>
           </div>
           <div className="dock dock--first" data-dock="first" aria-hidden />
         </section>
@@ -210,7 +215,7 @@ export default function Boncuk() {
         <section className="sec sec--mid" id="install">
           <h2 className="rv">{t.installTitle}</h2><p className="say rv">{t.installSub}</p>
           <ol className="three rv">{t.steps3.map(([k, v], i) => <li key={k}><i>{i + 1}</i><b>{k}</b><span>{v}</span></li>)}</ol>
-          <div className="gets rv"><Get os="mac" t={t} lang={lang} /><Get os="win" t={t} lang={lang} /></div>
+          <div className="gets rv">{SYSTEMS.map(os => <Get key={os} os={os} t={t} lang={lang} />)}</div>
         </section>
 
         <section className="sec faq" id="faq">

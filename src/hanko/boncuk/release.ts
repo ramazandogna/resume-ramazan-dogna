@@ -4,6 +4,10 @@ export const VERSION = '0.1.0';
 /** What people read: `v0.1`. The last number shows only when it is not zero. */
 export const NAME = `v${VERSION.replace(/\.0$/, '')}`;
 export const DATE = '2026-12-26';
-export const FILE = `Boncuk_${VERSION}_universal.dmg`;
-/** Of the app on the disk and of the file above, as `scripts/release.sh` made them. */
-export const SIZE = '24 MB', DOWNLOAD = '11 MB';
+/** What is offered for each system, and how large it is. `null` until the file was made. */
+export const FILES = {
+  mac: { file: `Boncuk_${VERSION}_universal.dmg`, size: '11 MB' as string | null },
+  win: { file: `Boncuk_${VERSION}_x64-setup.exe`, size: null as string | null },
+};
+/** Of the Mac app on the disk, as `scripts/release.sh` made it. */
+export const SIZE = '24 MB';

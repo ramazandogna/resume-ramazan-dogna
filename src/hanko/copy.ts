@@ -92,7 +92,7 @@ const en = {
     boncuk: { tag: 'Product', home: 'boncuk.ramazandogna.com', line: 'One click, and it is recording.', facts: ['Screen', 'Voice', 'Render', 'v0.1'], visit: 'Visit Boncuk' },
     blurbs: {
       'rei-kit': '106 accessible Vue 3 components. One attribute switches the material, another the palette, and every palette passes WCAG AA. Published to npm.',
-      boncuk: 'A screen and voice recorder that hangs from the Mac’s notch as a glass eye. It also makes huge videos small. Open source, Rust and Tauri; v0.1 is out.',
+      boncuk: 'A screen and voice recorder that hangs from the top of your screen as a glass eye. It also makes huge videos small. For Mac and Windows, open source, Rust and Tauri; v0.1 is out.',
       'nihongo-grammar': 'The site I study Japanese with every day, JLPT N5 to N3. Furigana on every kanji, quizzes that bring a miss back until it sticks.',
       kakehashi: 'A Japanese course for Turkish speakers, in the order a school in Japan teaches: 86 days, 2,205 exam questions, access enforced in Postgres.',
       ethicall: 'Technical lead. Anonymous misconduct reports through a web form, AI chat, e-mail, an AI voice line and WhatsApp, under KVKK and the EU directive.',
@@ -215,7 +215,7 @@ const tr: typeof en = {
     boncuk: { tag: 'Ürün', home: 'boncuk.ramazandogna.com', line: 'Tek dokunuş, kayıtta.', facts: ['Ekran', 'Ses', 'Render', 'v0.1'], visit: 'Boncuk’a git' },
     blurbs: {
       'rei-kit': '106 erişilebilir Vue 3 bileşeni. Bir öznitelik malzemeyi, diğeri paleti değiştiriyor; her palet WCAG AA’dan geçiyor. npm’de yayında.',
-      boncuk: 'Mac’in çentiğinden cam bir göz gibi sarkan ekran ve ses kaydedici. Koca videoları da küçültür. Açık kaynak, Rust ve Tauri; v0.1 yayında.',
+      boncuk: 'Ekranın tepesinden cam bir göz gibi sarkan ekran ve ses kaydedici. Koca videoları da küçültür. Mac ve Windows için, açık kaynak, Rust ve Tauri; v0.1 yayında.',
       'nihongo-grammar': 'Her gün Japonca çalıştığım site, JLPT N5’ten N3’e. Her kanjide furigana; yanlışı oturana kadar geri getiren testler.',
       kakehashi: 'Türkçe konuşanlar için, Japonya’daki bir okulun öğrettiği sırayla ilerleyen Japonca kursu: 86 gün, 2.205 sınav sorusu, erişim kontrolü Postgres’te.',
       ethicall: 'Teknik lider. Web formu, AI sohbet, e-posta, AI sesli hat ve WhatsApp üzerinden anonim etik ihlal bildirimi; KVKK ve AB direktifine uygun.',
