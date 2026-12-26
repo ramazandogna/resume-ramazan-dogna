@@ -22,7 +22,7 @@ export function listen() {
     const on = (event.target as Element).closest?.('button, a, summary');
     if (!on || on.matches('[data-quiet]')) return;
     if (on.matches('summary')) play(on.parentElement!.hasAttribute('open') ? 'kapa' : 'ac');
-    else if (on.matches('.lang button, .mode')) play('sec');
+    else if (on.matches('.mode')) play('sec');
     else if (on.matches('[download]')) play('ac');
     else play('tik');
   };

@@ -1,5 +1,14 @@
-// All words on the Boncuk page, in English and Turkish.
-import type { L } from '../copy';
+// All words on the Boncuk page. The other languages are in `words`, with the same keys.
+import { ar } from './words/ar';
+import { de } from './words/de';
+import { es } from './words/es';
+import { fr } from './words/fr';
+import { hi } from './words/hi';
+import { ja } from './words/ja';
+import { ko } from './words/ko';
+import { pt } from './words/pt';
+import { ru } from './words/ru';
+import { zh } from './words/zh';
 
 const en = {
   nav: { tour: 'Tour', features: 'Features', safe: 'Privacy', faq: 'Questions' },
@@ -95,7 +104,9 @@ const en = {
   footer: 'Hung by hand, on a red cord.'
 };
 
-const tr: typeof en = {
+export type Words = typeof en;
+
+const tr: Words = {
   nav: { tour: 'Tur', features: 'Neler yapar', safe: 'Güven', faq: 'Sorular' },
   download: 'Kurulum',
   back: 'Boncuk’u yapan Ramazan Doğan’ın sitesine dön',
@@ -189,5 +200,12 @@ const tr: typeof en = {
   footer: 'Kırmızı ipe elle asıldı.'
 };
 
-export const COPY: Record<L, typeof en> = { en, tr };
+const ALL = { tr, en, de, es, fr, pt, ru, ar, hi, zh, ja, ko };
+export type Tongue = keyof typeof ALL;
+export const COPY: Record<Tongue, Words> = ALL;
+/** The languages of the app, in its order and by the names that their speakers use. */
+export const LANGUAGES: [Tongue, string][] = [
+  ['tr', 'Türkçe'], ['en', 'English'], ['de', 'Deutsch'], ['es', 'Español'], ['fr', 'Français'], ['pt', 'Português'],
+  ['ru', 'Русский'], ['ar', 'العربية'], ['hi', 'हिन्दी'], ['zh', '简体中文'], ['ja', '日本語'], ['ko', '한국어']
+];
 export const HELLO: [string, string][] = [['tr', 'Merhaba'], ['en', 'Hello'], ['zh', '你好'], ['hi', 'नमस्ते'], ['es', 'Hola'], ['ar', 'مرحبا'], ['fr', 'Bonjour'], ['pt', 'Olá'], ['ru', 'Привет'], ['ja', 'こんにちは'], ['de', 'Hallo'], ['ko', '안녕하세요']];
