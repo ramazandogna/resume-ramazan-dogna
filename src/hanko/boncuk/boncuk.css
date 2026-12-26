@@ -72,6 +72,31 @@ html[data-theme='dark']:has(.bk) { --paper: #0d1220; }
 .bk h3 { font-size: 21px; font-weight: 640; letter-spacing: -.026em; line-height: 1.2; }
 .sec--mid { text-align: center; } .sec--mid :is(h2, .say) { margin-inline-start: auto; margin-inline-end: auto; }
 
+/* The bead on both computers. Drawn, with the places and sizes of the app. */
+.desks { display: grid; grid-template-columns: 1fr 1fr; gap: 34px 26px; margin-top: 54px; }
+.desk { margin: 0; min-width: 0; --wall-a: #a9c4ff; --wall-b: #6e98f4; --pane: #f7f9fe; --ink-2: #1b2648; --soft: #c3cbde; --dim: #e4e9f4; --used: #1238b0; --metal: #dfe3ea; --metal-low: #a4abb9; --grip: #b4bac6; --lid: #0a0c12; }
+.desk--win { --wall-a: #cfe3f7; --wall-b: #9cc3ee; --metal: #8d95a6; --metal-low: #545b6c; --grip: #6b7385; }
+:root[data-theme='dark'] .desk { --wall-a: #1b2f74; --wall-b: #0f1a45; --pane: #1a2238; --ink-2: #e8edfa; --soft: #465273; --dim: #2a3450; --used: #2b56da; --metal: #868e9f; --metal-low: #4a5162; --grip: #5d6576; }
+:root[data-theme='dark'] .desk--win { --wall-a: #16314f; --wall-b: #0c1c33; --metal: #5b6375; --metal-low: #2e3442; --grip: #3d4454; }
+.desk__art { display: block; width: 100%; height: auto; direction: ltr; overflow: visible; filter: drop-shadow(0 26px 24px rgb(11 30 90 / .26)); }
+.desk__lid { fill: var(--lid); } .desk__edge { fill: none; stroke: rgb(255 255 255 / .2); stroke-width: 1.500; }
+.desk__metal { stop-color: var(--metal); } .desk__metal--low { stop-color: var(--metal-low); } .desk__grip { fill: var(--grip); }
+.desk__wall { fill: var(--wall-a); } .desk__hill { fill: var(--wall-b); opacity: .55; }
+.desk__papers { opacity: .5; } .desk__pane { fill: var(--pane); } .desk__on { fill: var(--dim); } .desk__ink { fill: var(--ink-2); } .desk__soft { fill: var(--soft); } .desk__well { fill: var(--dim); } .desk__used { fill: var(--used); }
+.desk__line { fill: none; stroke: var(--ink-2); stroke-width: 1.800; stroke-linecap: round; stroke-linejoin: round; } .desk__ring { fill: none; stroke: var(--ink-2); stroke-width: 2; } .desk__rule { stroke: var(--dim); stroke-width: 1.500; }
+.desk__bar { fill: rgb(8 18 60 / .3); } .desk__mark { fill: rgb(255 255 255 / .85); } .desk__hole { fill: #4465b8; } .desk__notch { fill: var(--lid); }
+.desk__task { fill: var(--pane); opacity: .94; } .desk__text { font: 500 12.500px/1 var(--sans); fill: var(--ink-2); } .desk--mac .desk__text { fill: #fff; font-size: 13.500px; } .desk__text--bold { font-weight: 680; }
+.desk--win .desk__text { font-size: 11.500px; }
+.desk__cord { fill: none; stroke: #a5241a; } .desk__cord + .desk__cord { stroke: #e5604d; stroke-dasharray: 5 3.200; }
+.desk__bead { cursor: pointer; outline: none; filter: drop-shadow(0 9px 8px rgb(7 28 112 / .42)); } .desk__bead:focus-visible { filter: drop-shadow(0 0 5px #fff) drop-shadow(0 0 8px var(--blue-2)); }
+.desk__panel { transform-origin: 201px 0; animation: arrive .42s cubic-bezier(.2, .9, .3, 1) both; filter: drop-shadow(0 22px 26px rgb(9 24 80 / .34)); }
+.desk__halo { fill: #fff; opacity: 0; transition: opacity .3s; } .desk--win .desk__halo { fill: var(--blue-2); } .is-here .desk__halo { opacity: .32; animation: here 2.200s ease-in-out 3; } @keyframes here { 50% { transform: scale(1.5); opacity: .1; } }
+.desk figcaption { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 24px; padding-inline: 6px; } .desk figcaption b { font-size: 19px; font-weight: 640; letter-spacing: -.02em; }
+.spots { position: relative; display: grid; grid-template-columns: repeat(var(--n), 1fr); padding: 4px; border-radius: 99px; background: var(--card); box-shadow: var(--lift); }
+.spots::before { content: ''; position: absolute; inset: 4px auto 4px 4px; width: calc((100% - 8px) / var(--n)); translate: calc(100% * var(--at)) 0; border-radius: 99px; background: radial-gradient(130% 190% at 24% -40%, #6f9bff, #2450d6 38%, #1238b0 72%); box-shadow: inset 0 1px 0 rgb(255 255 255 / .4); transition: translate .42s cubic-bezier(.3, 1.250, .4, 1); }
+.spots button { position: relative; min-height: 38px; padding: 0 14px; border: 0; border-radius: 99px; background: none; font-size: 14px; font-weight: 560; white-space: nowrap; cursor: pointer; transition: color .25s; } .spots [aria-pressed=true] { color: #fff; }
+.desks__size { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 14px; font-size: 15px; color: var(--muted); } .desks__size .spots { color: var(--ink); }
+
 /* The Mac */
 .tour { margin-top: 48px; }
 .tabs { position: relative; display: inline-grid; grid-template-columns: repeat(var(--n), 1fr); padding: 5px; border-radius: 99px; background: var(--card); box-shadow: var(--lift); }
@@ -181,6 +206,7 @@ html[data-theme='dark']:has(.bk) { --paper: #0d1220; }
   .btn--small span, .brand small { display: none; } .btn--small { padding: 0 12px; } .mode { width: 34px; } .lang { padding: 0; width: 34px; justify-content: center; } .lang select { position: absolute; inset: 0; width: 100%; max-width: none; opacity: 0; } .top { padding-inline-start: 13px; } .top__end { gap: 5px; } .brand { font-size: 13.500px; gap: 8px; }
   .first { grid-template-columns: 1fr; padding: 90px 20px 50px; align-content: end; } .first__text { grid-row: 2; padding: 0; } .dock--first { width: 150px; justify-self: end; margin: 26px 12px 34px 0; }
   .sec { padding: 96px 20px 20px; } .night { margin-top: 96px; } .night__in { grid-template-columns: 1fr; padding: 80px 20px; } .dock--night { width: 150px; grid-column: 1; grid-row: 1; position: static; justify-self: end; margin: 70px 0 0; } .night__part { grid-column: 1; }
+  .desks { grid-template-columns: 1fr; gap: 40px; } .desk figcaption { display: grid; justify-content: stretch; text-align: center; } .spots button { padding: 0 8px; min-height: 42px; }
   .cells, .safe, .gets { grid-template-columns: 1fr; } .cell { min-height: 300px; }
   .tabs { display: grid; } .tabs button { padding: 0 6px; font-size: 13.500px; } .mac { height: 560px; border-width: 7px; } .mac__bar b, .mac__bar i { display: none; } .mac__notch { width: 130px; } .mac__shot--screen, .mac__shot--count, .mac__shot--render { width: 340px; } .mac__shot--voice { width: 300px; } .mac__shot { max-width: 104%; } .mac__shot--clips { top: 150px; width: 660px; max-width: none; left: 8px; translate: 0; }
   .three { grid-template-columns: 1fr; gap: 24px; } .three::before { display: none; } .three li { grid-template-columns: 48px 1fr; column-gap: 18px; justify-items: start; text-align: start; padding: 0; } .three i { grid-row: span 2; margin: 0; } .three b { align-self: end; }

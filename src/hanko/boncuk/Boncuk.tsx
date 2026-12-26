@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useReveal, useTheme } from '../page';
 import logo from '../../assets/boncuk/logo.svg';
 import Bead from './Bead';
+import Desks from './Desks';
 import { COPY, HELLO, LANGUAGES, type Tongue, type Words } from './copy';
 import { DATE, FILES, NAME, SIZE } from './release';
 import { isLoud, listen, play, setLoud } from './sound';
@@ -171,6 +172,11 @@ export default function Boncuk() {
         </section>
 
         <ul className="jobs" aria-label="Boncuk">{t.jobs.map(([name, what], i) => <li key={name} className="rv" style={{ '--i': i } as React.CSSProperties}><i><Icon d={JOBS[i]} /></i><div><b>{name}</b><span>{what}</span></div></li>)}</ul>
+
+        <section className="sec sec--mid sec--desks" id="desks">
+          <h2 className="rv">{lines(t.deskTitle)}</h2><p className="say rv">{t.deskSub}</p>
+          <Desks t={t} />
+        </section>
 
         <section className="sec sec--mid" id="tour">
           <h2 className="rv">{t.tourTitle}</h2><p className="say rv">{t.tourSub}</p>
