@@ -82,7 +82,7 @@ export const fr: Words = {
   mac: ['Mac', 'macOS 14 ou ultérieur, Apple silicon et Intel'],
   win: ['Windows', 'Windows 10 et 11, 64 bits'],
   get: 'Télécharger {0}',
-  soon: ['Bientôt', 'La version Windows est encore en test. Elle sera ici dès qu’elle aura réussi.'],
+  beta: ['La version Windows est toute récente et moins testée que celle du Mac.', 'Signaler un problème'],
   fresh: 'Dernière version', notes: 'Ce qu’elle contient',
   firstOpen: ['macOS bloquera le premier lancement', 'Cette version n’est pas encore enregistrée auprès d’Apple, macOS dit donc ne pas pouvoir la vérifier. Cliquez sur Terminé, ouvrez Réglages Système, Confidentialité et sécurité, descendez et choisissez « Ouvrir quand même ». Une seule fois suffit.'],
   firstOpenWin: ['Windows peut bloquer la première ouverture', 'Cette version n’est pas encore signée, Windows dit donc ne pas la connaître. Choisissez Informations complémentaires, puis Exécuter quand même. Une seule fois suffit.'],

@@ -7,7 +7,7 @@ import Film from './Film';
 import Icon from './Icon';
 import { linkTo } from './address';
 import { HELLO, LANGUAGES, type Tongue, type Words } from './copy';
-import { DATE, FILES, NAME, READY, SIZE, type System } from './release';
+import { DATE, FILES, NAME, SIZE, type System } from './release';
 import { isLoud, listen, play, setLoud } from './sound';
 
 const SOURCE = 'https://github.com/ramazandogna/boncuk';
@@ -62,7 +62,7 @@ const useHere = () => useSyncExternalStore(never, () => true, () => false);
 /** Version, date and what is new, in one line. */
 function Version({ t, lang }: { t: Words; lang: Tongue }) {
   const day = new Date(`${DATE}T00:00`).toLocaleDateString(lang === 'ar' ? 'ar-u-nu-latn' : lang === 'en' ? 'en-US' : lang, { day: 'numeric', month: 'long', year: 'numeric' });
-  return <p className="ver"><b>{NAME}</b><span>{t.fresh} · {day}</span><a href={NOTES} target="_blank" rel="noreferrer">{t.notes} ↗</a></p>;
+  return <p className="ver"><b>{NAME} <small>Beta</small></b><span>{t.fresh} · {day}</span><a href={NOTES} target="_blank" rel="noreferrer">{t.notes} ↗</a></p>;
 }
 
 function Get({ os, mine, t, lang }: { os: System; mine: boolean; t: Words; lang: Tongue }) {
@@ -70,10 +70,10 @@ function Get({ os, mine, t, lang }: { os: System; mine: boolean; t: Words; lang:
   return (
     <article className={`get${mine ? ' is-mine' : ''}`}>
       <header><span className="get__os"><Icon d={os === 'mac' ? MAC : WIN} /></span><div><h3>{name}</h3><p>{needs}</p></div></header>
-      {!READY.includes(os) ? <><p className="ver"><b>{t.soon[0]}</b></p><p className="get__soon">{t.soon[1]}</p></> : <>
       <Version t={t} lang={lang} />
-      <a className={`btn${mine ? ' btn--blue' : ''}`} href={`/${file}`} download><Icon d={DOWN} />{t.get.replace('{0}', NAME)}{size && <small dir="ltr">{size}</small>}</a>
-      <details className="first-open"><summary>{first[0]}<i aria-hidden /></summary><p>{first[1]}</p></details></>}
+      <a className={`btn${mine ? ' btn--blue' : ''}`} href={`/${file}`} download><Icon d={DOWN} />{t.get.replace('{0}', NAME)}<small dir="ltr">{size}</small></a>
+      <details className="first-open"><summary>{first[0]}<i aria-hidden /></summary><p>{first[1]}</p></details>
+      {os === 'win' && <p className="get__note">{t.beta[0]} <a href={`${SOURCE}/issues/new/choose`} target="_blank" rel="noreferrer">{t.beta[1]} ↗</a></p>}
     </article>
   );
 }
@@ -112,7 +112,7 @@ export default function Boncuk({ lang, t }: { lang: Tongue; t: Words }) {
   const here = useHere(), [chosen, toggleTheme] = useTheme();
   const theme = here ? chosen : 'light', system = here ? SYSTEM : 'mac';
   const systems: System[] = system === 'win' ? ['win', 'mac'] : ['mac', 'win'];
-  const size = FILES[system].size ?? FILES.mac.size;
+  const size = FILES[system].size;
   const choose = (l: Tongue) => { localStorage.setItem('boncuk-lang', l); location.assign(linkTo(l)); };
   useReveal(lang);
   const [sounds, setSound] = useState(() => import.meta.env.SSR || isLoud()), loud = !here || sounds;

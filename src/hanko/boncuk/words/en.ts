@@ -80,7 +80,7 @@ export const en = {
   mac: ['Mac', 'macOS 14 or later, Apple silicon and Intel'],
   win: ['Windows', 'Windows 10 and 11, 64-bit'],
   get: 'Download {0}',
-  soon: ['Coming soon', 'The Windows version is still being tested. It will be here when it has passed.'],
+  beta: ['The Windows version is brand new and less tested than the one for the Mac.', 'Report a problem'],
   fresh: 'Newest version', notes: 'What is in it',
   firstOpen: ['macOS will stop the first start', 'This version is not registered with Apple yet, so macOS says that it cannot check it. Press Done, open System Settings, Privacy & Security, scroll down and choose Open Anyway. You do this once.'],
   firstOpenWin: ['Windows may stop the first start', 'This version is not signed yet, so Windows says that it does not know it. Choose More info, then Run anyway. You do this once.'],

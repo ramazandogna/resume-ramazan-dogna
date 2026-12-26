@@ -5,13 +5,12 @@ import { SITE, pathOf } from './address';
 import Boncuk from './Boncuk';
 import { LANGUAGES, type Tongue, type Words } from './copy';
 import { FILM } from './reel';
-import { DATE, FILES, READY, VERSION } from './release';
+import { DATE, FILES, VERSION } from './release';
 
 const ALL = import.meta.glob<Record<string, Words>>('./words/*.ts', { eager: true });
 const wordsOf = (lang: Tongue) => ALL[`./words/${lang}.ts`][lang];
 const REGION: Record<Tongue, string> = { tr: 'tr_TR', en: 'en_US', de: 'de_DE', es: 'es_ES', fr: 'fr_FR', pt: 'pt_BR', ru: 'ru_RU', ar: 'ar_AR', hi: 'hi_IN', zh: 'zh_CN', ja: 'ja_JP', ko: 'ko_KR' };
-/** Only what can be downloaded today is promised to somebody who searches. */
-const SYSTEMS = READY.map(os => os === 'mac' ? 'Mac' : 'Windows').join(' & ');
+const SYSTEMS = 'Mac & Windows';
 const safe = (text: string) => text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 export const languages = LANGUAGES.map(([lang]) => lang);
@@ -27,8 +26,8 @@ export function page(lang: Tongue) {
       { '@type': 'WebSite', '@id': `${SITE}/#site`, name: 'Boncuk', url: `${SITE}/`, inLanguage: languages, author },
       {
         '@type': 'SoftwareApplication', '@id': `${SITE}/#app`, name: 'Boncuk', url, description: about, inLanguage: lang,
-        applicationCategory: 'MultimediaApplication', operatingSystem: READY.map(os => os === 'mac' ? 'macOS 14' : 'Windows 10, Windows 11').join(', '),
-        softwareVersion: VERSION, datePublished: DATE, downloadUrl: READY.map(os => `${SITE}/${FILES[os].file}`),
+        applicationCategory: 'MultimediaApplication', operatingSystem: 'macOS 14, Windows 10, Windows 11',
+        softwareVersion: VERSION, datePublished: DATE, downloadUrl: Object.values(FILES).map(({ file }) => `${SITE}/${file}`),
         featureList: t.jobs.map(([name, what]) => `${name}: ${what}`), image: `${SITE}/og.png`,
         isAccessibleForFree: true, license: 'https://opensource.org/license/mit', sameAs: 'https://github.com/ramazandogna/boncuk',
         offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' }, author,

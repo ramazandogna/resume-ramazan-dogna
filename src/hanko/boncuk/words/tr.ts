@@ -82,7 +82,7 @@ export const tr: Words = {
   mac: ['Mac', 'macOS 14 ve sonrası, Apple silicon ve Intel'],
   win: ['Windows', 'Windows 10 ve 11, 64 bit'],
   get: '{0} sürümünü indir',
-  soon: ['Çok yakında', 'Windows sürümü hâlâ deneniyor. Denemeleri geçince burada olacak.'],
+  beta: ['Windows sürümü çok yeni; Mac sürümü kadar denenmedi.', 'Sorun bildirin'],
   fresh: 'En yeni sürüm', notes: 'İçinde neler var',
   firstOpen: ['İlk açılışı macOS durdurur', 'Bu sürüm henüz Apple’a kayıtlı değil, o yüzden macOS onu denetleyemediğini söyler. Bitti’ye basın; Sistem Ayarları, Gizlilik ve Güvenlik bölümünde aşağı inip Yine de Aç’ı seçin. Bunu yalnız bir kez yaparsınız.'],
   firstOpenWin: ['İlk açılışı Windows durdurabilir', 'Bu sürüm henüz imzalı değil, o yüzden Windows onu tanımadığını söyler. Ek bilgi’ye, sonra Yine de çalıştır’a basın. Bunu yalnız bir kez yaparsınız.'],

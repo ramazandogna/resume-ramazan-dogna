@@ -24,3 +24,4 @@ dist-ssr
 *.sln
 *.sw?
 boncuk/public/*.dmg
+boncuk/public/*.exe

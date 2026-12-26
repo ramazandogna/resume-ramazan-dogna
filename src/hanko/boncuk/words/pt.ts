@@ -82,7 +82,7 @@ export const pt: Words = {
   mac: ['Mac', 'macOS 14 ou posterior, Apple silicon e Intel'],
   win: ['Windows', 'Windows 10 e 11, 64 bits'],
   get: 'Baixar {0}',
-  soon: ['Em breve', 'A versão para Windows ainda está em testes. Ela chega aqui assim que passar.'],
+  beta: ['A versão para Windows é novíssima e foi menos testada que a do Mac.', 'Relatar um problema'],
   fresh: 'Versão mais recente', notes: 'O que há nela',
   firstOpen: ['O macOS vai barrar a primeira abertura', 'Esta versão ainda não está registrada na Apple, por isso o macOS diz que não pode verificá-la. Feche o aviso, abra Ajustes do Sistema, Privacidade e Segurança, role para baixo e escolha “Abrir Mesmo Assim”. É só uma vez.'],
   firstOpenWin: ['O Windows pode barrar a primeira abertura', 'Esta versão ainda não é assinada, então o Windows diz que não a conhece. Escolha Mais informações e depois Executar assim mesmo. É só uma vez.'],

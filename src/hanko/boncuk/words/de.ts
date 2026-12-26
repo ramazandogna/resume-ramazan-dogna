@@ -82,7 +82,7 @@ export const de: Words = {
   mac: ['Mac', 'Ab macOS 14, Apple silicon und Intel'],
   win: ['Windows', 'Windows 10 und 11, 64 Bit'],
   get: '{0} laden',
-  soon: ['Demnächst', 'Die Windows-Version wird noch getestet. Sobald sie besteht, steht sie hier.'],
+  beta: ['Die Windows-Version ist ganz neu und weniger getestet als die für den Mac.', 'Problem melden'],
   fresh: 'Neueste Version', notes: 'Was drin ist',
   firstOpen: ['macOS hält den ersten Start an', 'Diese Version ist noch nicht bei Apple registriert, deshalb meldet macOS, dass es sie nicht prüfen kann. Klicken Sie auf „Fertig“, öffnen Sie Systemeinstellungen, „Datenschutz & Sicherheit“, und wählen Sie unten „Dennoch öffnen“. Das ist nur einmal nötig.'],
   firstOpenWin: ['Windows hält den ersten Start vielleicht an', 'Diese Version ist noch nicht signiert, deshalb kennt Windows sie nicht. Wählen Sie „Weitere Informationen“ und dann „Trotzdem ausführen“. Das ist nur einmal nötig.'],

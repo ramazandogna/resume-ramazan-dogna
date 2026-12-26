@@ -82,7 +82,7 @@ export const ko: Words = {
   mac: ['Mac', 'macOS 14 이상, Apple silicon 및 Intel'],
   win: ['Windows', 'Windows 10 및 11, 64비트'],
   get: '{0} 다운로드',
-  soon: ['곧 공개', 'Windows 버전은 아직 테스트 중입니다. 통과하면 여기에 올라옵니다.'],
+  beta: ['Windows 버전은 이제 막 나왔고 Mac 버전만큼 테스트되지 않았습니다.', '문제 알리기'],
   fresh: '최신 버전', notes: '무엇이 들어 있나',
   firstOpen: ['처음 열 때 macOS가 막습니다', '이 버전은 아직 Apple에 등록되지 않아 macOS가 확인할 수 없다고 합니다. ‘완료’를 누르고 시스템 설정의 ‘개인정보 보호 및 보안’에서 아래로 내려가 ‘그래도 열기’를 선택하세요. 한 번만 하면 됩니다.'],
   firstOpenWin: ['Windows가 첫 실행을 막을 수 있습니다', '이 버전은 아직 서명되지 않아 Windows가 모르는 앱이라고 알립니다. 추가 정보를 누른 뒤 실행을 누르세요. 한 번만 하면 됩니다.'],

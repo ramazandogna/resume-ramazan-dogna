@@ -82,7 +82,7 @@ export const zh: Words = {
   mac: ['Mac', 'macOS 14 或更高版本，Apple silicon 和 Intel'],
   win: ['Windows', 'Windows 10 和 11，64 位'],
   get: '下载 {0}',
-  soon: ['即将推出', 'Windows 版本仍在测试，通过后就会放在这里。'],
+  beta: ['Windows 版本刚刚推出，测试得没有 Mac 版本多。', '报告问题'],
   fresh: '最新版本', notes: '包含什么',
   firstOpen: ['首次打开会被 macOS 拦下', '这个版本还没有在 Apple 登记，所以 macOS 会说无法检查它。点按“完成”，打开“系统设置”的“隐私与安全性”，向下滚动并选择“仍要打开”。只需要做一次。'],
   firstOpenWin: ['Windows 可能会拦下第一次启动', '这个版本还没有签名，所以 Windows 会说不认识它。点“更多信息”，再点“仍要运行”。只需要做一次。'],
