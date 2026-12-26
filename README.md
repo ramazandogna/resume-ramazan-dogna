@@ -32,6 +32,17 @@ pnpm install
 pnpm dev
 ```
 
+## Build & Publish
+
+Two sites come from this repository. Upload what is inside each folder to the root of its address.
+
+| Address | Command | Folder |
+| --- | --- | --- |
+| ramazandogna.com | `pnpm build` | `dist` |
+| boncuk.ramazandogna.com | `pnpm build:boncuk` | `dist-boncuk` |
+
+The Boncuk site carries the app itself. For a new version, run `scripts/release.sh` in the boncuk project, copy `target/release-files/Boncuk_<version>_universal.dmg` to `boncuk/public`, and change `src/hanko/boncuk/release.ts`. The build stops when the file is missing.
+
 ## Folder Structure (src/)
 
 - **components/**: UI and layout components

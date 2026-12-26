@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { play } from './sound';
 
 const SIZE = 230; // the drawing, before it is scaled
 const NAIL = 400; // the cord is held this far above the screen, so the bead can leave it
@@ -56,6 +57,12 @@ export default function Bead({ label }: { label: string }) {
         vx += (-dx / length * pull - vx * 1.9) * dt;
         vy += (1500 - down / length * pull - vy * (length > reach ? 7 : 1)) * dt;
         x += vx * dt; y += vy * dt;
+        // It knocks on the sides of the window, as it does on the sides of the screen.
+        const side = now.size * .45, most = document.documentElement.clientWidth - side;
+        if ((x < side && vx < 0) || (x > most && vx > 0 && now.x < most)) {
+          if (Math.abs(vx) > 240) play('carp', Math.min(.7, Math.abs(vx) / 1900));
+          x = Math.max(side, Math.min(most, x)); vx *= -.45;
+        }
       }
       place();
       const there = Math.abs(to.x - now.x) + Math.abs(to.length - now.length) + Math.abs(to.size - now.size) < .4;
@@ -73,7 +80,7 @@ export default function Bead({ label }: { label: string }) {
       if (happy) { vy -= 240; wake(); }
     };
     let grip = { x: 0, y: 0 };
-    const down = (e: PointerEvent) => { grip = { x: e.clientX - x, y: e.clientY - y }; held = { x, y }; svg.setPointerCapture(e.pointerId); wake(); };
+    const down = (e: PointerEvent) => { from = { x: e.clientX, y: e.clientY }; grip = { x: e.clientX - x, y: e.clientY - y }; held = { x, y }; svg.setPointerCapture(e.pointerId); wake(); };
     const move = (e: PointerEvent) => {
       look = { x: e.clientX, y: e.clientY };
       cheer();
@@ -83,7 +90,9 @@ export default function Bead({ label }: { label: string }) {
         held = { x: now.x + px * k, y: Math.max(10, py * k) };
       } else if (!frame) place();
     };
-    const up = () => { held = null; };
+    let from = { x: 0, y: 0 };
+    // A click without a pull opens the panel in the app, and sounds like it here.
+    const up = (e: PointerEvent) => { if (held && e.type === 'pointerup' && Math.hypot(e.clientX - from.x, e.clientY - from.y) < 4) play('ac'); held = null; };
     const scroll = () => { vx += Math.max(-26, Math.min(26, (scrollY - before) * .25)); before = scrollY; wake(); };
     place(); wake();
     svg.addEventListener('pointerdown', down);

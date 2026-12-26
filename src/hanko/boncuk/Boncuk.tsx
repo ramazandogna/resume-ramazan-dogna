@@ -4,14 +4,12 @@ import { useReveal, useTheme } from '../page';
 import logo from '../../assets/boncuk/logo.svg';
 import Bead from './Bead';
 import { COPY, HELLO } from './copy';
+import { DATE, DOWNLOAD, FILE, NAME, SIZE } from './release';
+import { isLoud, listen, play, setLoud } from './sound';
 
 const SOURCE = 'https://github.com/ramazandogna/boncuk';
 const HOME = 'https://ramazandogna.com/';
-/** Of the app and of its .dmg, as `scripts/release.sh` made them. */
-const SIZE = '11 MB', DOWNLOAD = '6 MB';
-/** Fill these in when a release is out: the buttons then become real links. */
-const DOWNLOADS: Record<'mac' | 'win', string | null> = { mac: null, win: null };
-const COMMANDS = { mac: ['Homebrew', 'brew install --cask ramazandogna/tap/boncuk'], win: ['winget', 'winget install RamazanDogna.Boncuk'] } as const;
+const NOTES = `${SOURCE}/blob/main/CHANGELOG.md`;
 /** The address of the film, when there is one. The button shows up by itself. */
 const FILM: string | null = null;
 const SHOTS = import.meta.glob<string>('../../assets/boncuk/*-*-*.webp', { eager: true, query: '?url', import: 'default' });
@@ -32,7 +30,8 @@ function useText(): [L, (l: L) => void] {
 const Icon = ({ d }: { d: string }) => <svg className="ico" viewBox="0 0 24 24" aria-hidden><path d={d} /></svg>;
 const DOWN = 'M12 4v11M7.500 11 12 15.500 16.500 11M5 20h14';
 const BELOW = 'M12 5v14M6 13l6 6 6-6', ABOVE = 'M12 19V5M6 11l6-6 6 6';
-const JOBS = ['M5 5h14a1.500 1.500 0 0 1 1.500 1.500v8A1.500 1.500 0 0 1 19 16H5a1.500 1.500 0 0 1-1.500-1.500v-8A1.500 1.500 0 0 1 5 5zM9 20h6', 'M12 3.500a3 3 0 0 1 3 3V11a3 3 0 0 1-6 0V6.500a3 3 0 0 1 3-3zM5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21', 'M8.500 5H7a1.500 1.500 0 0 0-1.500 1.500v12A1.500 1.500 0 0 0 7 20h10a1.500 1.500 0 0 0 1.500-1.500v-12A1.500 1.500 0 0 0 17 5h-1.500M9 3.500h6V7H9zM9 11.500h6M9 15h4'];
+const JOBS = ['M5 5h14a1.500 1.500 0 0 1 1.500 1.500v8A1.500 1.500 0 0 1 19 16H5a1.500 1.500 0 0 1-1.500-1.500v-8A1.500 1.500 0 0 1 5 5zM9 20h6', 'M12 3.500a3 3 0 0 1 3 3V11a3 3 0 0 1-6 0V6.500a3 3 0 0 1 3-3zM5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21', 'M4 4l6 6M10 5v5H5M20 20l-6-6M14 19v-5h5', 'M8.500 5H7a1.500 1.500 0 0 0-1.500 1.500v12A1.500 1.500 0 0 0 7 20h10a1.500 1.500 0 0 0 1.500-1.500v-12A1.500 1.500 0 0 0 17 5h-1.500M9 3.500h6V7H9zM9 11.500h6M9 15h4'];
+const LOUD = 'M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11', MUTE = 'M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM16 9.500l5 5M21 9.500l-5 5';
 const MAC = 'M5.500 5h13a1.500 1.500 0 0 1 1.500 1.500V16H4V6.500A1.500 1.500 0 0 1 5.500 5zM2.500 19h19M10 5v1.500h4V5';
 const WIN = 'M4 6l7-1v6.500H4zM13 4.700 20 3.700v7.800h-7zM4 13.500h7V20l-7-1zM13 13.500h7v7.800l-7-1z';
 
@@ -69,27 +68,20 @@ function Tour({ t, lang, theme }: { t: Words; lang: L; theme: string }) {
   );
 }
 
-function Command({ os, t }: { os: 'mac' | 'win'; t: Words }) {
-  const [done, setDone] = useState(false);
-  const [name, text] = COMMANDS[os];
-  const copy = async () => { await navigator.clipboard.writeText(text); setDone(true); setTimeout(() => setDone(false), 1600); };
-  return (
-    <div className="cmd"><small>{t.orWith} {name}</small>
-      <button onClick={() => void copy()} aria-label={`${t.copy}: ${text}`}><code><i>{os === 'mac' ? '$' : '>'}</i>{text}</code><span role="status">{done ? t.copied : t.copy}</span></button>
-    </div>
-  );
+/** Version, date and what is new, in one line. */
+function Version({ t, lang }: { t: Words; lang: L }) {
+  const day = new Date(`${DATE}T00:00`).toLocaleDateString(lang === 'tr' ? 'tr-TR' : 'en-US', { day: 'numeric', month: 'long', year: 'numeric' });
+  return <p className="ver"><b>{NAME}</b><span>{t.fresh} · {day}</span><a href={NOTES} target="_blank" rel="noreferrer">{t.notes} ↗</a></p>;
 }
 
-function Get({ os, t }: { os: 'mac' | 'win'; t: Words }) {
-  const [asked, setAsked] = useState(false);
-  const [name, needs] = t[os], url = DOWNLOADS[os], label = os === 'mac' ? t.getMac : t.getWin;
+function Get({ os, t, lang }: { os: 'mac' | 'win'; t: Words; lang: L }) {
+  const [name, needs] = t[os], mac = os === 'mac';
   return (
     <article className={`get get--${os}`}>
-      <header><span className="get__os"><Icon d={os === 'mac' ? MAC : WIN} /></span><div><h3>{name}</h3><p>{needs}</p></div>{!url && <em>{t.soon}</em>}</header>
-      {url ? <a className="btn btn--blue" href={url}><Icon d={DOWN} />{label}</a>
-        : <button className={`btn ${os === 'mac' ? 'btn--blue' : ''}`} onClick={() => setAsked(true)}><Icon d={DOWN} />{label}</button>}
-      <p className="get__note" role="status">{asked && t.soonNote}</p>
-      <Command os={os} t={t} />
+      <header><span className="get__os"><Icon d={mac ? MAC : WIN} /></span><div><h3>{name}</h3><p>{needs}</p></div>{!mac && <em>{t.soon}</em>}</header>
+      {mac ? <><Version t={t} lang={lang} /><a className="btn btn--blue" href={`/${FILE}`} download><Icon d={DOWN} />{t.getMac.replace('{0}', NAME)}<small>{DOWNLOAD}</small></a>
+        <details className="first-open"><summary>{t.firstOpen[0]}<i aria-hidden /></summary><p>{t.firstOpen[1]}</p></details></>
+        : <><p className="get__note">{t.soonNote}</p><a className="btn" href={SOURCE} target="_blank" rel="noreferrer">{t.getWin} ↗</a></>}
     </article>
   );
 }
@@ -129,6 +121,9 @@ export default function Boncuk() {
   const [theme, toggleTheme] = useTheme();
   const t = COPY[lang];
   useReveal(lang);
+  const [loud, setSound] = useState(isLoud);
+  const soundName = loud ? t.sound.off : t.sound.on;
+  useEffect(listen, []);
   const themeName = theme === 'dark' ? t.theme.light : t.theme.dark;
   const home = `${HOME}?lang=${lang}&theme=${theme}`;
   const lines = ([a, b]: string[]) => <>{a}<br /><span>{b}</span></>;
@@ -138,10 +133,11 @@ export default function Boncuk() {
       <div className="air" aria-hidden />
       <header className="top">
         <a className="from" href={home} title={t.back}><Icon d="M14.500 6 8.500 12l6 6" /><span>Ramazan Doğan</span></a>
-        <a className="brand" href="#top" aria-label="Boncuk"><img src={logo} alt="" width="26" height="30" /><Word /></a>
+        <a className="brand" href="#top" aria-label="Boncuk"><img src={logo} alt="" width="26" height="30" /><Word /><small>{NAME}</small></a>
         <nav aria-label="Boncuk"><a href="#tour">{t.nav.tour}</a><a href="#features">{t.nav.features}</a><a href="#safe">{t.nav.safe}</a><a href="#faq">{t.nav.faq}</a></nav>
         <div className="top__end">
           <div className="lang" role="group" aria-label="Language">{(['tr', 'en'] as L[]).map(l => <button key={l} aria-pressed={lang === l} onClick={() => setLang(l)} lang={l}>{l.toUpperCase()}</button>)}</div>
+          <button className="mode" data-quiet onClick={() => { setLoud(!loud); setSound(!loud); play('sec'); }} aria-label={soundName} title={soundName}><Icon d={loud ? LOUD : MUTE} /></button>
           <button className="mode" onClick={toggleTheme} aria-label={themeName} title={themeName}><Icon d={theme === 'dark' ? 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400' : 'M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z'} /></button>
           <a className="btn btn--blue btn--small" href="#install"><Icon d={BELOW} /><span>{t.download}</span></a>
         </div>
@@ -151,7 +147,7 @@ export default function Boncuk() {
       <main id="top">
         <section className="first">
           <div className="first__text">
-            <p className="tag rv">{t.kicker}</p>
+            <p className="tag rv">{NAME} · {t.kicker}</p>
             <h1 className="rv">{lines(t.title)}</h1>
             <p className="say rv">{t.lead}</p>
             <div className="row rv"><a className="btn btn--blue btn--big" href="#tour"><Icon d={BELOW} />{t.meet}</a><a className="btn btn--big" href={SOURCE} target="_blank" rel="noreferrer">GitHub ↗</a></div>
@@ -205,7 +201,7 @@ export default function Boncuk() {
         <section className="sec sec--mid" id="install">
           <h2 className="rv">{t.installTitle}</h2><p className="say rv">{t.installSub}</p>
           <ol className="three rv">{t.steps3.map(([k, v], i) => <li key={k}><i>{i + 1}</i><b>{k}</b><span>{v}</span></li>)}</ol>
-          <div className="gets rv"><Get os="mac" t={t} /><Get os="win" t={t} /></div>
+          <div className="gets rv"><Get os="mac" t={t} lang={lang} /><Get os="win" t={t} lang={lang} /></div>
         </section>
 
         <section className="sec faq" id="faq">
@@ -219,7 +215,7 @@ export default function Boncuk() {
           <div className="row rv"><a className="btn btn--blue btn--big" href="#install"><Icon d={ABOVE} />{t.toInstall}</a><a className="btn btn--big" href={SOURCE} target="_blank" rel="noreferrer">{t.source} ↗</a></div>
         </section>
       </main>
-      <footer className="low"><Word /><span>{t.footer}</span><a href={home}>{t.madeBy} Ramazan Doğan →</a></footer>
+      <footer className="low"><Word /><span>{NAME} · {t.footer}</span><a href={home}>{t.madeBy} Ramazan Doğan →</a></footer>
       <Up name={t.up} />
     </div>
   );

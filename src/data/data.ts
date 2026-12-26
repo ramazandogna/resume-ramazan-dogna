@@ -196,7 +196,7 @@ export const projectsData: Project[] = [
     title: 'Boncuk — Screen & Voice Recorder for the Mac',
     image: boncukShot,
     description:
-      'An open-source recorder shaped like a nazar boncuğu, a glass eye that hangs from the notch on a red cord. The eye is the record button. It records a display, a window or an area at up to 120 frames a second, writes to disk as it goes so a crash loses seconds and not the recording, and never changes the raw take: saying a sentence again, throwing a part away and undo only edit a list. Rust and Tauri 2, with ScreenCaptureKit and AVFoundation underneath and no ffmpeg.',
+      'An open-source recorder shaped like a nazar boncuğu, a glass eye that hangs from the notch on a red cord. The eye is the record button. Version 0.1 is out for Apple silicon and Intel. It records a display, a window or an area at up to 120 frames a second, writes to disk as it goes so a crash loses seconds and not the recording, and never changes the raw take: saying a sentence again, throwing a part away and undo only edit a list. A render tab brings large videos down to the size you name. Rust and Tauri 2, with ScreenCaptureKit and AVFoundation underneath and no ffmpeg.',
     linkText: 'See the page',
     linkUrl: 'https://boncuk.ramazandogna.com/',
     demoText: 'GitHub',
