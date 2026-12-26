@@ -75,7 +75,7 @@ export const pt: Words = {
   mac: ['Mac', 'macOS 14 ou posterior, Apple silicon e Intel'],
   win: ['Windows', 'Windows 10 e 11, 64 bits'],
   get: 'Baixar {0}',
-  fresh: 'Primeira versão pública', notes: 'O que há nela',
+  fresh: 'Versão mais recente', notes: 'O que há nela',
   firstOpen: ['O macOS vai barrar a primeira abertura', 'Esta versão ainda não está registrada na Apple, por isso o macOS diz que não pode verificá-la. Feche o aviso, abra Ajustes do Sistema, Privacidade e Segurança, role para baixo e escolha “Abrir Mesmo Assim”. É só uma vez.'],
   firstOpenWin: ['O Windows pode barrar a primeira abertura', 'Esta versão ainda não é assinada, então o Windows diz que não a conhece. Escolha Mais informações e depois Executar assim mesmo. É só uma vez.'],
   faqTitle: 'Bom saber',
@@ -84,7 +84,7 @@ export const pt: Words = {
     ['Ele pode gravar sem eu perceber?', 'Não. Só começa quando você inicia, faz a contagem antes, e o olho fica vermelho até você parar.'],
     ['Para onde vão minhas gravações?', 'Para Documentos, em uma pasta Boncuk. Ele também pode perguntar após cada gravação, e você pode escolher outras pastas.'],
     ['Meu Mac não tem notch.', 'Então a conta fica na barra de menus, à esquerda ou à direita. Você também pode escondê-la e usar o ícone.'],
-    ['É igual no Windows?', 'A mesma conta, o mesmo painel e o mesmo player, com Ctrl no lugar de ⌘. As legendas, por enquanto, só no Mac, e a janela gravada deve ficar na frente.'],
+    ['É igual no Windows?', 'A mesma conta, o mesmo painel e o mesmo player, com Ctrl no lugar de ⌘. As legendas, por enquanto, só no Mac, e com a câmera ligada a janela gravada deve ficar na frente.'],
     ['Com o que é feito?', 'Rust e Tauri 2, com o gravador e os codificadores que o macOS e o Windows já têm. Por isso é tão pequeno.'],
     ['Como recebo novas versões?', 'O Boncuk olha uma vez ao dia e avisa. Um clique baixa, confere a assinatura e abre a nova versão. Nunca durante uma gravação.'],
     ['O que a conta significa?', 'O nazar boncuğu é um olho de vidro contra o mau-olhado. Perto de İzmir, mestres ainda o fazem à mão junto ao forno. Se racha, dizem que segurou um olhar pesado.']

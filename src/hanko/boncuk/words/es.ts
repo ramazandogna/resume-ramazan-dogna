@@ -75,7 +75,7 @@ export const es: Words = {
   mac: ['Mac', 'macOS 14 o posterior, Apple silicon e Intel'],
   win: ['Windows', 'Windows 10 y 11, 64 bits'],
   get: 'Descargar {0}',
-  fresh: 'Primera versión pública', notes: 'Qué incluye',
+  fresh: 'Última versión', notes: 'Qué incluye',
   firstOpen: ['macOS detendrá el primer inicio', 'Esta versión aún no está registrada en Apple, así que macOS dice que no puede comprobarla. Cierra el aviso, abre Ajustes del Sistema, Privacidad y seguridad, baja y elige «Abrir igualmente». Solo se hace una vez.'],
   firstOpenWin: ['Windows puede detener el primer inicio', 'Esta versión aún no está firmada, así que Windows dice que no la conoce. Elige Más información y luego Ejecutar de todas formas. Solo se hace una vez.'],
   faqTitle: 'Conviene saberlo',
@@ -84,7 +84,7 @@ export const es: Words = {
     ['¿Puede grabar sin que me entere?', 'No. Solo empieza cuando tú lo inicias, antes cuenta hacia atrás y su ojo sigue rojo hasta que paras.'],
     ['¿Adónde van mis grabaciones?', 'A Documentos, en una carpeta Boncuk. También puede preguntarte tras cada grabación, y puedes elegir otras carpetas.'],
     ['Mi Mac no tiene notch.', 'Entonces la cuenta cuelga de la barra de menús, a la izquierda o a la derecha. También puedes ocultarla y usar el icono.'],
-    ['¿Es igual en Windows?', 'La misma cuenta, el mismo panel y el mismo reproductor, con Ctrl en vez de ⌘. Los subtítulos, por ahora, solo están en el Mac, y la ventana que grabes debe quedarse delante.'],
+    ['¿Es igual en Windows?', 'La misma cuenta, el mismo panel y el mismo reproductor, con Ctrl en vez de ⌘. Los subtítulos, por ahora, solo están en el Mac, y con la cámara encendida la ventana que grabes debe quedarse delante.'],
     ['¿Con qué está hecho?', 'Con Rust y Tauri 2, y con la grabadora y los codificadores que macOS y Windows ya tienen. Por eso es tan pequeño.'],
     ['¿Cómo recibo versiones nuevas?', 'Boncuk mira una vez al día y te avisa. Un clic la descarga, comprueba su firma y la abre. Nunca lo hace mientras grabas.'],
     ['¿Qué significa la cuenta?', 'El nazar boncuğu es un ojo de cristal contra el mal de ojo. Cerca de İzmir aún hay maestros que lo hacen a mano junto al horno. Si se rompe, se dice que paró una mirada pesada.']

@@ -75,7 +75,7 @@ export const fr: Words = {
   mac: ['Mac', 'macOS 14 ou ultérieur, Apple silicon et Intel'],
   win: ['Windows', 'Windows 10 et 11, 64 bits'],
   get: 'Télécharger {0}',
-  fresh: 'Première version publique', notes: 'Ce qu’elle contient',
+  fresh: 'Dernière version', notes: 'Ce qu’elle contient',
   firstOpen: ['macOS bloquera le premier lancement', 'Cette version n’est pas encore enregistrée auprès d’Apple, macOS dit donc ne pas pouvoir la vérifier. Cliquez sur Terminé, ouvrez Réglages Système, Confidentialité et sécurité, descendez et choisissez « Ouvrir quand même ». Une seule fois suffit.'],
   firstOpenWin: ['Windows peut bloquer la première ouverture', 'Cette version n’est pas encore signée, Windows dit donc ne pas la connaître. Choisissez Informations complémentaires, puis Exécuter quand même. Une seule fois suffit.'],
   faqTitle: 'Bon à savoir',
@@ -84,7 +84,7 @@ export const fr: Words = {
     ['Peut-il enregistrer à mon insu ?', 'Non. Il ne démarre que si vous le lancez, décompte d’abord, et son œil reste rouge jusqu’à l’arrêt.'],
     ['Où vont mes enregistrements ?', 'Dans Documents, dans un dossier Boncuk. Il peut aussi vous demander après chacun, et vous pouvez choisir d’autres dossiers.'],
     ['Mon Mac n’a pas d’encoche.', 'La perle pend alors de la barre des menus, à gauche ou à droite. Vous pouvez aussi la cacher et utiliser l’icône.'],
-    ['Est-ce pareil sur Windows ?', 'La même perle, le même panneau, le même lecteur, avec Ctrl à la place de ⌘. Les sous-titres restent pour l’instant sur Mac, et une fenêtre enregistrée doit rester devant.'],
+    ['Est-ce pareil sur Windows ?', 'La même perle, le même panneau, le même lecteur, avec Ctrl à la place de ⌘. Les sous-titres restent pour l’instant sur Mac, et avec la caméra, une fenêtre enregistrée doit rester devant.'],
     ['Avec quoi est-il fait ?', 'Rust et Tauri 2, avec l’enregistreur et les encodeurs que macOS et Windows possèdent déjà. C’est pour cela qu’il est si petit.'],
     ['Comment recevoir les nouvelles versions ?', 'Boncuk regarde une fois par jour et vous prévient. Un clic la télécharge, vérifie sa signature et l’ouvre. Jamais pendant un enregistrement.'],
     ['Que signifie la perle ?', 'Le nazar boncuğu est un œil de verre contre le mauvais œil. Près d’İzmir, des maîtres le font encore à la main devant le four. S’il se fend, on dit qu’il a arrêté un regard lourd.']

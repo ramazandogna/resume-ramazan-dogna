@@ -75,7 +75,7 @@ export const de: Words = {
   mac: ['Mac', 'Ab macOS 14, Apple silicon und Intel'],
   win: ['Windows', 'Windows 10 und 11, 64 Bit'],
   get: '{0} laden',
-  fresh: 'Erste öffentliche Version', notes: 'Was drin ist',
+  fresh: 'Neueste Version', notes: 'Was drin ist',
   firstOpen: ['macOS hält den ersten Start an', 'Diese Version ist noch nicht bei Apple registriert, deshalb meldet macOS, dass es sie nicht prüfen kann. Klicken Sie auf „Fertig“, öffnen Sie Systemeinstellungen, „Datenschutz & Sicherheit“, und wählen Sie unten „Dennoch öffnen“. Das ist nur einmal nötig.'],
   firstOpenWin: ['Windows hält den ersten Start vielleicht an', 'Diese Version ist noch nicht signiert, deshalb kennt Windows sie nicht. Wählen Sie „Weitere Informationen“ und dann „Trotzdem ausführen“. Das ist nur einmal nötig.'],
   faqTitle: 'Gut zu wissen',
@@ -84,7 +84,7 @@ export const de: Words = {
     ['Kann es unbemerkt aufnehmen?', 'Nein. Es startet nur, wenn Sie es starten, zählt vorher herunter, und das Auge bleibt rot, bis Sie stoppen.'],
     ['Wohin kommen meine Aufnahmen?', 'In den Ordner Boncuk in „Dokumente“. Es kann auch nach jeder Aufnahme fragen, und andere Ordner sind möglich.'],
     ['Mein Mac hat keine Notch.', 'Dann hängt die Perle links oder rechts an der Menüleiste. Sie können sie auch ausblenden und das Symbol nutzen.'],
-    ['Ist es unter Windows gleich?', 'Dieselbe Perle, dasselbe Fenster, derselbe Player, mit Strg statt ⌘. Untertitel gibt es vorerst nur auf dem Mac, und ein aufgenommenes Fenster sollte vorn bleiben.'],
+    ['Ist es unter Windows gleich?', 'Dieselbe Perle, dasselbe Fenster, derselbe Player, mit Strg statt ⌘. Untertitel gibt es vorerst nur auf dem Mac, und mit Kamera sollte ein aufgenommenes Fenster vorn bleiben.'],
     ['Womit ist es gebaut?', 'Mit Rust und Tauri 2 und dem Rekorder und den Encodern, die macOS und Windows schon haben. Deshalb ist es so klein.'],
     ['Wie bekomme ich neue Versionen?', 'Boncuk sieht einmal am Tag nach und sagt Bescheid. Ein Klick lädt sie, prüft die Signatur und öffnet sie. Nie während einer Aufnahme.'],
     ['Was bedeutet die Perle?', 'Ein Nazar Boncuğu ist ein Glasauge gegen den bösen Blick. Meister bei İzmir fertigen es noch von Hand am Ofen. Zerspringt es, soll es einen schweren Blick abgefangen haben.']
