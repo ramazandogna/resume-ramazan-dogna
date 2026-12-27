@@ -4,6 +4,7 @@ import { aiProjectsData, projectsData, type Project } from '../data/data';
 import { COPY, EMAIL, SEAL, draftMail, type Copy, type Intent, type L, type MailLang, type Rich } from './copy';
 import { useReveal, useTheme } from './page';
 import reiLogo from '../assets/apps/rei-kit.svg';
+import nihongoIcon from '../assets/apps/reinihongo-icon.svg';
 import nihongoLogo from '../assets/apps/reinihongo.svg';
 import boncukLogo from '../assets/boncuk/logo.svg';
 import Dots from './Dots';
@@ -80,6 +81,8 @@ const LAYERS: Record<LiveId, ReactNode> = {
   boncuk: <span className="pitch__bead"><img src={boncukLogo} alt="" /></span>,
   'nihongo-grammar': <><Dots /><span className="pitch__mark"><img src={nihongoLogo} alt="" /></span></>
 };
+/** The products in the menu, in the order of their cards after Boncuk. */
+const MENU: [LiveId, string][] = [['boncuk', boncukLogo], ['rei-kit', reiLogo], ['nihongo-grammar', nihongoIcon]];
 const isLive = (id: string): id is LiveId => id in LAYERS;
 
 /** A product with a site of its own, so its card behaves like one: when the red thread ties
@@ -276,7 +279,10 @@ export default function Hanko() {
           {(['story', 'japan', 'products'] as const).map(k => (
             <a key={k} href={`#${k}`} onClick={toSection(k)} aria-current={active === k ? 'true' : undefined}>{t.nav[k]}</a>
           ))}
-          <a className="to-boncuk" href={`${byId('boncuk').linkUrl}?${look}`}><img src={boncukLogo} alt="" width="17" height="20" /><span>Boncuk</span></a>
+          {MENU.map(([id, icon]) => {
+            const p = byId(id), name = p.title.split(' — ')[0];
+            return <a key={id} className={`app app--${id}`} href={id === 'boncuk' ? `${p.linkUrl}?${look}` : p.linkUrl} target="_blank" rel="noreferrer" aria-label={name} title={name}><img src={icon} alt="" height="20" /><span>{name}</span></a>;
+          })}
           <a href="#contact" onClick={toSection('contact')} className="accent" aria-current={active === 'contact' ? 'true' : undefined}>{t.nav.contact}</a>
         </nav>
         {/* On phones this strip folds into one button; its items open round it in an arc. */}

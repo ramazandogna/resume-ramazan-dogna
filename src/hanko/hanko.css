@@ -76,7 +76,7 @@ a { color: inherit; }
 .logo::after { top: -7px; width: 13px; height: 11px; }
 .logo img { display: block; transition: rotate .4s cubic-bezier(.3, 1.6, .5, 1); }
 .logo:hover img { rotate: -12deg; }
-.strip .to-boncuk { gap: 7px; padding-left: 11px; } .to-boncuk img { transform-origin: 50% 0; transition: rotate .5s cubic-bezier(.3, 1.6, .5, 1); } .to-boncuk:hover img { rotate: 16deg; }
+.strip .app { gap: 7px; padding: 0 11px; } .app img { transition: rotate .5s cubic-bezier(.3, 1.6, .5, 1); } .app:hover img { rotate: -10deg; } .app--boncuk img { transform-origin: 50% 0; } .app--boncuk:hover img { rotate: 16deg; }
 .langs { display: flex; align-items: center; gap: 2px; }
 .langs button { padding: 0 11px; }
 .strip .theme { width: 40px; padding: 0; font-size: 17px; }
@@ -353,13 +353,15 @@ h3 { margin: 0; }
   .more { grid-template-columns: 1fr 1fr; }
   .intents { grid-template-columns: 1fr; }
 }
-/* The two strips would meet in the middle: side by side, and the bead without its name */
-@media (max-width: 1130px) { .bar { justify-content: space-between; } .strip--nav { position: static; translate: none; } .to-boncuk span { display: none; } .strip .to-boncuk { padding: 0 9px; } }
-@media (max-width: 840px) { .strip a, .strip button { padding: 0 10px; } }
+/* Where the two strips would meet in the middle they stand side by side; then the apps
+   keep only their icons */
+@media (max-width: 1360px) { .bar { justify-content: space-between; } .strip--nav { position: static; translate: none; } }
+@media (max-width: 1130px) { .app span { display: none; } .strip .app { padding: 0; min-width: 38px; } }
+@media (max-width: 860px) { .strip a, .strip button { padding: 0 8px; } .strip .app { min-width: 34px; } }
 @media (max-width: 760px) {
   body { font-size: 16px; }
   .bar { inset: 10px 10px auto; }
-  .strip--nav a:not(.logo, .accent, .to-boncuk) { display: none; }
+  .strip--nav a:not(.logo, .accent, .app) { display: none; }
   .bar { justify-content: space-between; }
   .strip--nav { position: static; translate: none; }
   .seal { width: 42px; height: 42px; }
