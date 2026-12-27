@@ -252,7 +252,7 @@ html[data-theme='dark']:has(.bk) { --paper: #0d1220; }
 .topic__parts { padding-top: 30px; } .topic .safe { margin-top: 0; } .topic .cell h2 { font-size: 24px; line-height: 1.15; letter-spacing: -.03em; }
 .topic__more { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 40px; margin-bottom: 80px; } .topic__more h2 { font-size: 24px; } .topic__more p { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
 .topic__more a, .low__more a { color: var(--blue-2); font-weight: 560; } .topic__more a { padding: 11px 18px; border-radius: 99px; background: var(--card); box-shadow: var(--lift); font-size: 15px; }
-.low__more { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.cell .cell__more a, .census__how a { color: var(--blue-2); font-weight: 560; } .low__more { display: flex; flex-wrap: wrap; gap: 8px 20px; }
 .jobs a { color: inherit; } .jobs li:has(a) { transition: background .2s; } .jobs a::after { content: ''; position: absolute; inset: 0; } .jobs li:has(a) { position: relative; } .jobs li:has(a):hover b { color: var(--blue-2); }
 @media (max-width: 700px) { .topic .first { grid-template-columns: minmax(0, 1fr); padding-top: 104px; align-content: start; } .topic .first__text { grid-row: 1; } .hung__shot { width: min(100%, 340px); } .hung { margin-top: 24px; transform-origin: 50% -40px; } .hung::before { height: 46px; } .topic .top .btn--blue { display: none; } .topic .cell { min-height: 0; } }
 /* The page with the numbers */
@@ -267,3 +267,14 @@ html[data-theme='dark']:has(.bk) { --paper: #0d1220; }
 .census__lands { display: flex; flex-wrap: wrap; gap: 6px 22px; } .census__lists .census__lands li { display: flex; gap: 7px; padding: 0; } .census__lands li i { display: none; }
 .census__how { width: min(720px, 100% - 48px); margin: 60px auto 0; color: var(--muted); } .census__how h2 { color: var(--ink); margin-bottom: 12px; } .census__how p { margin: 0 0 10px; line-height: 1.6; }
 @media (max-width: 700px) { .is-full .census__lists { grid-template-columns: minmax(0, 1fr); } .census__first { padding-top: 130px; } }
+/* Privacy and the terms */
+.law { padding-bottom: 60px; } .law h1 span { color: var(--blue-2); } .law .say { max-width: 620px; margin: 22px auto 0; } .law__day { margin: 22px 0 0; font-size: 14px; color: var(--muted); }
+.law__short { list-style: none; width: min(1080px, 100% - 48px); margin: 40px auto 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); border-radius: 28px; background: var(--card); box-shadow: var(--lift); }
+.law__short li { display: grid; align-content: start; gap: 8px; padding: 28px 28px 30px; } .law__short li + li { border-inline-start: 1px solid var(--line); } .law__short b { font-size: 20px; letter-spacing: -.02em; line-height: 1.2; } .law__short span { color: var(--muted); line-height: 1.5; }
+.law__table, .law__parts { width: min(1024px, 100% - 48px); margin: 84px auto 0; } .law h2 { font-size: 26px; letter-spacing: -.03em; line-height: 1.15; }
+.law table { width: 100%; margin-top: 22px; border-collapse: collapse; table-layout: fixed; line-height: 1.5; } .law thead th { font-size: 14px; font-weight: 520; color: var(--muted); } .law th, .law td { padding: 18px 28px 18px 0; text-align: start; vertical-align: top; border-bottom: 1px solid var(--line); }
+.law tbody th { font-weight: 600; } .law td { color: var(--muted); } .law tbody td:nth-child(2) { color: var(--ink); } .law__table > p { margin: 18px 0 0; color: var(--muted); }
+.law__parts section { display: grid; grid-template-columns: 1fr 2fr; gap: 12px 40px; padding: 34px 0; } .law__parts section + section { border-top: 1px solid var(--line); } .law__parts p { margin: 0 0 14px; line-height: 1.65; } .law__parts p:last-child { margin: 0; }
+.law__ask { width: min(1024px, 100% - 48px); margin: 50px auto 0; }
+@media (max-width: 700px) { .law__short { grid-template-columns: 1fr; } .law__short li { padding: 22px 24px; } .law__short li + li { border-inline-start: 0; border-top: 1px solid var(--line); } .law__parts section { grid-template-columns: 1fr; padding: 28px 0; } .law__table, .law__parts { margin-top: 56px; }
+  .law thead { position: absolute; clip-path: inset(50%); } .law tr, .law tbody th, .law td { display: block; } .law tr { padding: 18px 0; border-bottom: 1px solid var(--line); } .law tbody th, .law td { padding: 0 0 10px; border: 0; } .law td::before { content: attr(data-head); display: block; font-size: 13px; color: var(--muted); } }

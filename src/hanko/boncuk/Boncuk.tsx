@@ -1,3 +1,4 @@
+import { NAMES, paperOf } from './papers';
 import { useEffect, useRef, useState } from 'react';
 import { useHere, useReveal, useTheme } from '../page';
 import logo from '../../assets/boncuk/logo.svg';
@@ -123,6 +124,7 @@ export default function Boncuk({ lang, t }: { lang: Tongue; t: Words }) {
   const home = `${HOME}${lang === 'tr' ? 'tr/?' : lang === 'ja' ? '?lang=ja&' : '?lang=en&'}theme=${theme}`;
   const lines = ([a, b]: string[]) => <>{a}<br /><span>{b}</span></>;
 
+  const papers = (['privacy', 'terms'] as const).map(p => <a key={p} href={paperOf(lang, p)}>{NAMES[lang][p]}</a>);
   return (
     <div className="hk bk">
       <div className="air" aria-hidden />
@@ -196,7 +198,7 @@ export default function Boncuk({ lang, t }: { lang: Tongue; t: Words }) {
           <div className="safe">
             <article className="cell cell--open rv"><h3>{t.open[0]}</h3><p>{t.open[1]}</p><a className="btn" href={SOURCE} target="_blank" rel="noreferrer">{t.open[2]} ↗</a></article>
             <article className="cell cell--ask rv"><h3>{t.permitTitle}</h3><ul>{t.permits.map(([k, v]) => <li key={k}><b>{k}</b><span>{v}</span><i aria-hidden /></li>)}</ul></article>
-            <article className="cell rv"><h3>{t.local[0]}</h3><p>{t.local[1]}</p></article>
+            <article className="cell rv"><h3>{t.local[0]}</h3><p>{t.local[1]}</p><p className="cell__more"><a href={paperOf(lang, 'privacy')}>{NAMES[lang].privacy}</a></p></article>
             <article className="cell rv"><h3>{t.net[0]}</h3><p>{t.net[1]}</p></article>
           </div>
           <div className="hello rv"><div><h3>{t.langTitle}</h3><p>{t.langSub}</p></div>
@@ -220,7 +222,7 @@ export default function Boncuk({ lang, t }: { lang: Tongue; t: Words }) {
           <div className="row rv"><a className="btn btn--blue btn--big" href="#install"><Icon d={ABOVE} />{t.toInstall}</a><a className="btn btn--big" href={SOURCE} target="_blank" rel="noreferrer">{t.source} ↗</a></div>
         </section>
       </main>
-      <footer className="low"><Word />{topics ? <span className="low__more">{TOPIC_IDS.map(id => <a key={id} href={topics[id].path}>{topics[id].name}</a>)}<a href={NUMBERS[lang]!.path}>{NUMBERS[lang]!.name}</a></span> : <span>{NAME} · {t.footer}</span>}<a href={home}>{t.madeBy} Ramazan Doğan →</a></footer>
+      <footer className="low"><Word />{topics ? <span className="low__more">{TOPIC_IDS.map(id => <a key={id} href={topics[id].path}>{topics[id].name}</a>)}<a href={NUMBERS[lang]!.path}>{NUMBERS[lang]!.name}</a>{papers}</span> : <span className="low__more">{papers}</span>}<a href={home}>{t.madeBy} Ramazan Doğan →</a></footer>
       <Up name={t.up} />
     </div>
   );

@@ -6,6 +6,8 @@ import Boncuk from './Boncuk';
 import { LANGUAGES, type Tongue, type Words } from './copy';
 import { FILM } from './reel';
 import { DATE, FILES, VERSION } from './release';
+import Legal from './Legal';
+import { CHANGED, PAPERS, type Paper } from './papers';
 import Numbers, { NUMBERS } from './Numbers';
 import Topic from './Topic';
 import { TOPICS, TOPIC_IDS, type TopicId } from './topics';
@@ -73,7 +75,17 @@ function numbers(lang: Tongue) {
   return { path: w.path, lang, head, still: true, body: renderToStaticMarkup(<Numbers lang={lang} />) };
 }
 
-export const pages = () => [...languages.map(home), ...written.flatMap(l => TOPIC_IDS.map(id => topic(l, id))), ...counted.map(numbers)];
+const PAPER_IDS: Paper[] = ['privacy', 'terms'], BOTH = ['en', 'tr'] as const;
+const papers = (id: Paper): [string, string][] => [...BOTH.map((l): [string, string] => [l, SITE + PAPERS[l][id].path]), ['x-default', SITE + PAPERS.en[id].path]];
+
+function legal(lang: 'tr' | 'en', id: Paper) {
+  const p = PAPERS[lang][id], url = SITE + p.path;
+  const data = { '@context': 'https://schema.org', '@type': 'WebPage', '@id': url, url, name: p.title, description: p.about, inLanguage: lang, dateModified: CHANGED, about: { '@id': `${SITE}/#app` }, author };
+  const head = headOf({ site: SITE, name: 'Boncuk', url, title: p.title, about: p.about, image: `${SITE}/og.png`, imageAlt: 'Boncuk', locale: REGION[lang], otherLocales: BOTH.filter(l => l !== lang).map(l => REGION[l]), others: papers(id), data });
+  return { path: p.path, lang, head, still: true, body: renderToStaticMarkup(<Legal lang={lang} paper={id} />) };
+}
+
+export const pages = () => [...languages.map(home), ...written.flatMap(l => TOPIC_IDS.map(id => topic(l, id))), ...counted.map(numbers), ...BOTH.flatMap(l => PAPER_IDS.map(id => legal(l, id)))];
 
 export const sitemap = () => sitemapOf([
   ...languages.map(lang => {
@@ -90,4 +102,5 @@ export const sitemap = () => sitemapOf([
   }),
   ...written.flatMap(l => TOPIC_IDS.map(id => ({ url: SITE + TOPICS[l]![id].path, day: DATE, others: same(id) }))),
   ...counted.map(l => ({ url: SITE + NUMBERS[l]!.path, day: DATE, others: everywhere })),
+  ...BOTH.flatMap(l => PAPER_IDS.map(id => ({ url: SITE + PAPERS[l][id].path, day: CHANGED, others: papers(id) }))),
 ]);

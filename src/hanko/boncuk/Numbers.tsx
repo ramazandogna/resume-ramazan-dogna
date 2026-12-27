@@ -1,6 +1,7 @@
 import logo from '../../assets/boncuk/logo.svg';
 import { pathOf } from './address';
 import type { Tongue } from './copy';
+import { paperOf } from './papers';
 
 /** The page with the numbers: how many people use Boncuk, and where. */
 export const NUMBERS: Partial<Record<Tongue, Record<'path' | 'title' | 'about' | 'name' | 'head' | 'lead' | 'people' | 'month' | 'today' | 'downloads' | 'where' | 'systems' | 'versions' | 'week' | 'none' | 'failed' | 'other' | 'howTitle' | 'how' | 'off' | 'get', string>>> = {
@@ -10,7 +11,7 @@ export const NUMBERS: Partial<Record<Tongue, Record<'path' | 'title' | 'about' |
     people: 'people have hung a Boncuk', month: 'this month', today: 'today', downloads: 'downloads here', where: 'Countries', systems: 'Computers', versions: 'Versions', week: 'the last seven days',
     none: 'The first bead has not been counted yet.', failed: 'The numbers cannot be reached now. Try again in a while.', other: 'Somewhere else',
     howTitle: 'How we count without knowing you', how: 'Once a day Boncuk sends its version, the kind of computer, the country and how many days ago it was last counted. No name, no number that belongs to you, and nothing about what you record. Only sums are kept.',
-    off: 'You can turn it off in Settings, About. Then nothing is sent.', get: 'See Boncuk',
+    off: 'Privacy and security', get: 'See Boncuk',
   },
   tr: {
     path: '/tr/sayilar/', title: 'Sayılarla Boncuk: kullananlar, ülkeler, indirmeler', about: 'Boncuk’u kaç kişi, hangi ülkelerde kullanıyor, kaç kez indirildi? Herkes aynı sayıları görür.',
@@ -18,7 +19,7 @@ export const NUMBERS: Partial<Record<Tongue, Record<'path' | 'title' | 'about' |
     people: 'kişi Boncuk astı', month: 'bu ay', today: 'bugün', downloads: 'indirme, bu siteden', where: 'Ülkeler', systems: 'Bilgisayarlar', versions: 'Sürümler', week: 'son yedi gün',
     none: 'Henüz sayılan bir boncuk yok.', failed: 'Sayılara şu an ulaşılamıyor. Biraz sonra yeniden deneyin.', other: 'Başka bir yer',
     howTitle: 'Sizi tanımadan nasıl sayıyoruz?', how: 'Boncuk günde bir kez sürümünü, bilgisayarın türünü, ülkeyi ve en son kaç gün önce sayıldığını gönderir. Adınız, size ait bir numara ya da kaydettikleriniz gönderilmez. Yalnız toplamlar saklanır.',
-    off: 'Ayarlar, Hakkında bölümünden kapatabilirsiniz. O zaman hiçbir şey gönderilmez.', get: 'Boncuk’u görün',
+    off: 'Gizlilik ve güvenlik', get: 'Boncuk’u görün',
   },
 };
 
@@ -78,7 +79,7 @@ export default function Numbers({ lang }: { lang: Tongue }) {
           <div><h2>{w.where}</h2><ol id="lands" className="census__lands" /><ol id="where" /></div>
           <div><h2>{w.systems}</h2><small>{w.week}</small><ol id="systems" /><h2>{w.versions}</h2><small>{w.week}</small><ol id="versions" /></div>
         </section>
-        <section className="census__how"><h2>{w.howTitle}</h2><p>{w.how}</p><p>{w.off}</p></section>
+        <section className="census__how"><h2>{w.howTitle}</h2><p>{w.how}</p><p><a href={paperOf(lang, 'privacy')}>{w.off} →</a></p></section>
       </main>
       <footer className="low"><span className="word">BONCUK</span><a href="https://github.com/ramazandogna/boncuk">GitHub ↗</a></footer>
       <script dangerouslySetInnerHTML={{ __html: FILL }} />
