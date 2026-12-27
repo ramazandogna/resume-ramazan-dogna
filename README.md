@@ -41,7 +41,9 @@ Two sites come from this repository. Upload what is inside each folder to the ro
 | ramazandogna.com | `pnpm build` | `dist` |
 | boncuk.ramazandogna.com | `pnpm build:boncuk` | `dist-boncuk` |
 
-The Boncuk site carries the app itself. For a new version, run `scripts/release.sh` in the boncuk project, copy `target/release-files/Boncuk_<version>_universal.dmg` to `boncuk/public`, and change `src/hanko/boncuk/release.ts`. Do the same with `Boncuk_<version>_x64-setup.exe` for Windows. The build stops when one of them is missing.
+The Boncuk site carries the app itself. For a new version, run `scripts/release.sh` in the boncuk project, copy `target/release-files/Boncuk_<version>_universal.dmg` to `boncuk/public`, and change `src/hanko/boncuk/release.ts`. Do the same with `Boncuk_<version>_x64-setup.exe` for Windows. The build stops when one of them is missing. `Boncuk_<version>_universal.app.tar.gz` and `latest.json` go there too: copies of Boncuk that cannot reach GitHub update from them. In this copy of `latest.json` the addresses are those of the site.
+
+`boncuk/public/api/count.php` counts people and downloads for `/stats/` and `/tr/sayilar/`. It needs PHP 7.4 or newer and keeps its numbers in `boncuk-numbers`, next to `public_html`. Never delete that folder when you upload the site.
 
 The build writes a finished page for each of the twelve languages (`/`, `/tr/`, `/de/` …) with its own title, description, links to the other languages and structured data, and the sitemap (`pages.ts`, `src/hanko/boncuk/render.tsx`). The words are in `src/hanko/boncuk/words`. Pages about one job, such as `/tr/video-boyutu-kucultme/`, are in `topics.ts` and run no script. The main site is written the same way, in English and Turkish (`src/hanko/render.tsx`). The film is in `src/assets/boncuk/film` and is loaded only after a click.
 
