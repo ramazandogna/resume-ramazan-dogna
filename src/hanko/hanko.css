@@ -317,18 +317,18 @@ h3 { margin: 0; }
 .card--live.is-passed .card__shot { box-shadow: 0 0 0 1px rgb(var(--lit) / .45), 0 30px 70px -30px rgb(var(--lit) / .8); }
 .pitch__mark { position: relative; } .card .pitch__mark img { width: clamp(70px, 8vw, 116px); height: auto; scale: 1 !important; }
 
-/* rei-kit: the frosted tiles and the blur of its hero, with the same steps */
+/* rei-kit: the frosted tiles of its hero, with the same steps. The frost is painted and not
+   blurred: thirty live blurs under a thread that moves in every frame made the page stutter. */
 .card--rei-kit { --lit: 38 102 127; }
 .card--rei-kit .tag--product { background: linear-gradient(120deg, #26667f, #124170); }
-.card--rei-kit .pitch { color: #10303d; background: linear-gradient(102deg, transparent 62%, rgb(126 184 160 / .42) 62% 72%, rgb(255 255 255 / .5) 72% 80%, rgb(18 65 112 / .3) 80% 89%, transparent 89%), linear-gradient(120deg, rgb(236 245 244 / .93), rgb(214 228 234 / .9)); }
+.card--rei-kit .pitch { color: #10303d; -webkit-backdrop-filter: none; backdrop-filter: none; background: linear-gradient(102deg, transparent 62%, rgb(126 184 160 / .42) 62% 72%, rgb(255 255 255 / .5) 72% 80%, rgb(18 65 112 / .3) 80% 89%, transparent 89%), linear-gradient(120deg, #ecf5f4, #d6e4ea); }
 .card--rei-kit .pitch__say b { color: transparent; background: linear-gradient(100deg, #10303d 20%, #26667f 60%, #2f7fa8); -webkit-background-clip: text; background-clip: text; padding-bottom: .1em; }
 .card--rei-kit .pitch__say i { background: rgb(255 255 255 / .72); box-shadow: inset 0 0 0 .5px rgb(16 48 61 / .2); }
-.card--rei-kit .pitch > :not(.pitch__tiles) { filter: blur(18px) saturate(1.3); transition: filter .5s; }
 .card--rei-kit .pitch__say > * { opacity: 1; transform: none; }
 .pitch__tiles { position: absolute; inset: 0; display: grid; grid-template: repeat(5, 1fr) / repeat(6, 1fr); }
-.pitch__tiles i { background: rgb(255 255 255 / .55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 0 0 .5px rgb(16 48 61 / .1); transition: opacity .4s, scale .4s; }
-.card--rei-kit:is(.is-passed, :hover, :focus-within) .pitch > :not(.pitch__tiles) { filter: blur(0); transition: filter 1.8s .6s cubic-bezier(.2, .7, .2, 1); }
-.card--rei-kit:is(.is-passed, :hover, :focus-within) .pitch__tiles i { opacity: 0; scale: .85; transition: opacity .7s var(--d) ease-out, scale .7s var(--d) ease-out; }
+.pitch__tiles i { background: radial-gradient(34% 30% at 17% 50%, rgb(38 102 127 / .5), transparent), radial-gradient(40% 24% at 62% 44%, rgb(38 102 127 / .36), transparent), radial-gradient(34% 16% at 60% 64%, rgb(255 255 255 / .8), transparent), linear-gradient(102deg, #e6efef 58%, #b9d3c8 68%, #eef4f3 77%, #a3b6c8 86%, #dfe8ec 94%);
+  background-size: 600% 500%; background-position: calc(var(--x) * 20%) calc(var(--y) * 25%); box-shadow: inset 0 0 0 .5px rgb(255 255 255 / .55); transition: opacity .4s, transform .4s; }
+.card--rei-kit:is(.is-passed, :hover, :focus-within) .pitch__tiles i { opacity: 0; transform: scale(.85); transition: opacity .7s var(--d) ease-out, transform .7s var(--d) ease-out; }
 
 /* reinihongo: the picture turns into the dots of its tiles (Dots.tsx) */
 .card--nihongo-grammar { --lit: 100 74 201; }

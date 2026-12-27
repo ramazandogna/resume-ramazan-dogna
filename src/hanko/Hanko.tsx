@@ -81,7 +81,7 @@ function Stat({ item, lang }: { item: Copy['impact']['stats'][number] & { prefix
 
 type LiveId = keyof Copy['products']['live'];
 /** 6 by 5 tiles of frosted glass, as over the hero of rei-kit. They leave in a fixed scatter. */
-const TILES = Array.from({ length: 30 }, (_, i) => ({ '--d': `${.75 + ((i * 7) % 30) * .04}s` }) as CSSProperties);
+const TILES = Array.from({ length: 30 }, (_, i) => ({ '--d': `${.75 + ((i * 7) % 30) * .04}s`, '--x': i % 6, '--y': Math.floor(i / 6) }) as CSSProperties);
 const LAYERS: Record<LiveId, ReactNode> = {
   'rei-kit': <span className="pitch__mark"><img src={reiLogo} alt="" /></span>,
   boncuk: <span className="pitch__bead"><img src={boncukLogo} alt="" /></span>,

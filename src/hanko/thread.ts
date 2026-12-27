@@ -290,15 +290,17 @@ export function startThread(o: { back: SVGPathElement; front: SVGPathElement; sv
     let dB = '', dF = '', open: number = -1, prev = '';
     for (let i = 0; i <= tip.i + 1 && i < pts.length; i++) {
       const p = i <= tip.i ? pts[i] : null;
-      const k = p ? pull(p.s) : 1, x = (p ? p.x : tip.x) + ox * k, y = (p ? p.y : tip.y) + oy * k;
-      const pt = `${x.toFixed(1)},${y.toFixed(1)}`;
       const seg = p ?? { layer: tip.layer, gap: false, y: tip.y };
       const visible = seg.y > top && seg.y < bot;
-      if (i > 0 && visible && !seg.gap && prev) {
+      // Far down the page most of the thread is out of sight: nothing is worked out for it.
+      if (!visible) { open = -1; prev = ''; continue; }
+      const k = p ? pull(p.s) : 1, x = (p ? p.x : tip.x) + ox * k, y = (p ? p.y : tip.y) + oy * k;
+      const pt = `${x.toFixed(1)},${y.toFixed(1)}`;
+      if (i > 0 && !seg.gap && prev) {
         if (open !== seg.layer) { if (seg.layer) dF += `M${prev}`; else dB += `M${prev}`; open = seg.layer; }
         if (seg.layer) dF += `L${pt}`; else dB += `L${pt}`;
       } else open = -1;
-      prev = visible ? pt : '';
+      prev = pt;
     }
     o.back.setAttribute('d', dB);
     o.front.setAttribute('d', dF);
