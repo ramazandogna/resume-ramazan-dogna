@@ -20,7 +20,7 @@ export const appShotPlaceholders: Record<string, string> = {
   'cv-lugu-learn':
     'data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAABQAwCdASoUAA0APtFUo0uoJKMhsAgBABoJZwAASmfTAHvlAAD+9N/XUNhDNl2o7dC9RO1iD553P0GM/ciiU2L2LSnMPIAA',
   'cv-nihongo-grammar':
-    'data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAABQAwCdASoUAA0APtFUo0uoJKMhsAgBABoJZwAAW4M5sGbgAAD+8c+kgKG/S91QjR+52qfYW96XP8AA',
+    'data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAACQAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JZQCAAAhP55n08EwAAP7tYXesJf67dJQJ0xrLuKsY8K7YexBSNKQAAAA=',
   'cv-pixel-powerpoint':
     'data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAADQAwCdASoUAA0APtFWpEuoJKOhsAgBABoJZwDKABbweh9GDeNheXAA/u6huRW8HZNRkpCCw3sprTstzi1eSfwwwg/8STVX9PO+acHjFNXPiets0T2O/+RuYE4cLNIF7AeXGn2TiZHk43kcVXDq+3vAAAA=',
   'cv-tech-handbook':

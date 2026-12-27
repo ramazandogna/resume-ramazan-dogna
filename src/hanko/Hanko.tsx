@@ -3,7 +3,10 @@ import cvPdf from '../assets/001_Ramazan_Dogan_Software_Engineer.pdf?url';
 import { aiProjectsData, projectsData, type Project } from '../data/data';
 import { COPY, EMAIL, SEAL, draftMail, type Copy, type Intent, type L, type MailLang, type Rich } from './copy';
 import { useReveal, useTheme } from './page';
+import reiLogo from '../assets/apps/rei-kit.svg';
+import nihongoLogo from '../assets/apps/reinihongo.svg';
 import boncukLogo from '../assets/boncuk/logo.svg';
+import Dots from './Dots';
 import Rirekisho from './Rirekisho';
 import { startThread } from './thread';
 
@@ -11,7 +14,7 @@ const ALL = [...projectsData, ...aiProjectsData];
 const byId = (id: string) => ALL.find(p => p.id === id)!;
 const MAIN = ['rei-kit', 'boncuk', 'nihongo-grammar', 'kakehashi', 'ethicall', 'lugu', 'rirekisho-maker', 'around-the-table', 'around-the-table-site'];
 const MORE = ['hibi', 'kakei', 'interview-os', 'pixel-powerpoint', 'rakun-medya', 'sonic-sculpt', 'local-sales-system', 'scrape-and-compare', 'marketplace'];
-const ON_REI = new Set(['kakehashi', 'rirekisho-maker', 'around-the-table-site', 'hibi', 'kakei']);
+const ON_REI = new Set(['nihongo-grammar', 'kakehashi', 'rirekisho-maker', 'around-the-table-site', 'hibi', 'kakei']);
 const AI = new Set(aiProjectsData.map(p => p.id));
 
 // en / tr show the site; ja shows the 履歴書 and 職務経歴書 inside the same
@@ -69,26 +72,40 @@ function Stat({ item, lang }: { item: Copy['impact']['stats'][number] & { prefix
   );
 }
 
-/** Boncuk is a product with a site of its own, so its card behaves like one: when the red
- *  thread ties its knot, the glass comes down over the picture and the bead lights up. */
-function Boncuk({ p, t, look }: { p: Project; t: Copy; look: string }) {
-  const b = t.products.boncuk, href = `${p.linkUrl}?${look}`;
+type LiveId = keyof Copy['products']['live'];
+/** 6 by 5 tiles of frosted glass, as over the hero of rei-kit. They leave in a fixed scatter. */
+const TILES = Array.from({ length: 30 }, (_, i) => ({ '--d': `${.75 + ((i * 7) % 30) * .04}s` }) as CSSProperties);
+const LAYERS: Record<LiveId, ReactNode> = {
+  'rei-kit': <span className="pitch__mark"><img src={reiLogo} alt="" /></span>,
+  boncuk: <span className="pitch__bead"><img src={boncukLogo} alt="" /></span>,
+  'nihongo-grammar': <><Dots /><span className="pitch__mark"><img src={nihongoLogo} alt="" /></span></>
+};
+const isLive = (id: string): id is LiveId => id in LAYERS;
+
+/** A product with a site of its own, so its card behaves like one: when the red thread ties
+ *  its knot, something of the product comes over the picture. The bead drops on its cord,
+ *  the frosted tiles of rei-kit clear, the picture of reinihongo turns into its dots. */
+function Live({ id, t, look }: { id: LiveId; t: Copy; look: string }) {
+  const p = byId(id), b = t.products.live[id], [name, sub] = p.title.split(' — ');
+  // Boncuk belongs to this site and opens in its place, in the same language and theme.
+  const own = id === 'boncuk', to = own ? { href: `${p.linkUrl}?${look}` } : { href: p.linkUrl, target: '_blank', rel: 'noreferrer' };
   return (
-    <article className="card card--boncuk rv" data-r="card">
-      <a className="card__shot" href={href} aria-label={`Boncuk. ${b.line} ${b.visit}`}>
+    <article className={`card card--live card--${id} rv${id === 'rei-kit' ? ' card--root' : ''}`} data-r="card">
+      <a className="card__shot" {...to} aria-label={`${name}. ${b.line} ${b.visit}`}>
         <img src={p.image} alt="" loading="lazy" decoding="async" />
         <span className="pitch" aria-hidden>
-          <span className="pitch__bead"><img src={boncukLogo} alt="" /></span>
+          {LAYERS[id]}
           <span className="pitch__say"><b>{b.line}</b><small>{b.facts.map(f => <i key={f}>{f}</i>)}</small></span>
+          {id === 'rei-kit' && <span className="pitch__tiles">{TILES.map((d, i) => <i key={i} style={d} />)}</span>}
         </span>
       </a>
       <div className="card__body">
-        <div className="card__tags"><span className="tag tag--product">{b.tag}</span><span className="tag">{b.home}</span></div>
-        <h3>Boncuk</h3>
-        <p className="card__sub">{p.title.split(' — ')[1]}</p>
-        <p>{t.products.blurbs[p.id]}</p>
+        <div className="card__tags"><span className="tag tag--product">{b.tag}</span>{ON_REI.has(id) && <span className="tag tag--rei">{t.products.onRei}</span>}<span className="tag tag--home">{b.home}</span></div>
+        <h3>{name}</h3>
+        <p className="card__sub">{sub}</p>
+        <p>{t.products.blurbs[id]}</p>
         <div className="card__links">
-          <a className="pill pill--ink" href={href}>{b.visit} →</a>
+          <a className="pill pill--ink" {...to}>{b.visit} {own ? '→' : '↗'}</a>
           {p.demoUrl && <a className="pill" href={p.demoUrl} target="_blank" rel="noreferrer">{t.products.source} ↗</a>}
         </div>
       </div>
@@ -99,7 +116,7 @@ function Boncuk({ p, t, look }: { p: Project; t: Copy; look: string }) {
 function Card({ p, t }: { p: Project; t: Copy }) {
   const secondary = p.demoUrl ? (/github/i.test(p.demoUrl) ? t.products.source : t.products.beta) : null;
   return (
-    <article className={`card rv${p.id === 'rei-kit' ? ' card--root' : ''}`} data-r="card">
+    <article className={"card rv"} data-r="card">
       <div className="card__shot" style={{ backgroundImage: p.imageBlur ? `url(${p.imageBlur})` : undefined }}>
         {p.image && <img src={p.image} alt="" loading="lazy" decoding="async" />}
       </div>
@@ -175,7 +192,7 @@ function Popover({ open, onClose, children, className }: { open: boolean; onClos
 export default function Hanko() {
   const [lang, text, setLang] = useLang();
   const [theme, toggleTheme] = useTheme();
-  const ja = lang === 'ja', t = COPY[text];
+  const ja = lang === 'ja', t = COPY[text], look = `lang=${lang}&theme=${theme}`;
   // From the Japanese CV, a section link returns to the site and scrolls there.
   const toSection = (k: string) => (e: ReactMouseEvent) => {
     if (!ja) return;
@@ -259,6 +276,7 @@ export default function Hanko() {
           {(['story', 'japan', 'products'] as const).map(k => (
             <a key={k} href={`#${k}`} onClick={toSection(k)} aria-current={active === k ? 'true' : undefined}>{t.nav[k]}</a>
           ))}
+          <a className="to-boncuk" href={`${byId('boncuk').linkUrl}?${look}`}><img src={boncukLogo} alt="" width="17" height="20" /><span>Boncuk</span></a>
           <a href="#contact" onClick={toSection('contact')} className="accent" aria-current={active === 'contact' ? 'true' : undefined}>{t.nav.contact}</a>
         </nav>
         {/* On phones this strip folds into one button; its items open round it in an arc. */}
@@ -394,7 +412,7 @@ export default function Hanko() {
         <section className="scene products" id="products">
           <h2 className="rv" data-r="products-title">{rich(t.products.title)}</h2>
           <p className="sub rv">{t.products.sub}</p>
-          <div className="grid">{MAIN.map(id => id === 'boncuk' ? <Boncuk key={id} p={byId(id)} t={t} look={`lang=${text}&theme=${theme}`} /> : <Card key={id} p={byId(id)} t={t} />)}</div>
+          <div className="grid">{MAIN.map(id => isLive(id) ? <Live key={id} id={id} t={t} look={look} /> : <Card key={id} p={byId(id)} t={t} />)}</div>
           <h3 className="more__title rv">{t.products.moreTitle}</h3>
           <ul className="more rv">
             {MORE.map(id => {

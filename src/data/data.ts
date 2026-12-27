@@ -193,7 +193,7 @@ export interface Project {
 export const projectsData: Project[] = [
   {
     id: 'boncuk',
-    title: 'Boncuk — Screen & Voice Recorder for the Mac',
+    title: 'Boncuk — Screen & Voice Recorder for Mac and Windows',
     image: boncukShot,
     description:
       'An open-source recorder shaped like a nazar boncuğu, a glass eye that hangs from the notch on a red cord. The eye is the record button. Version 0.1 is out for Apple silicon and Intel. It records a display, a window or an area at up to 120 frames a second, writes to disk as it goes so a crash loses seconds and not the recording, and never changes the raw take: saying a sentence again, throwing a part away and undo only edit a list. A render tab brings large videos down to the size you name. Rust and Tauri 2, with ScreenCaptureKit and AVFoundation underneath and no ffmpeg.',
@@ -215,11 +215,11 @@ export const projectsData: Project[] = [
     image: reiKitShot,
     imageBlur: appShotPlaceholders['cv-rei-kit-ss'],
     description:
-      '零 — "one kit, every look": 106 accessible Vue 3 and Tailwind 4 components that started as the shared layer extracted out of Hibi. The look is switched with one attribute for the material (quiet, glass, brutal, soft) and another for the palette (ten of them, each checked against WCAG AA), so every component follows and none of them knows your brand. Ships composables, a motion entry point, RTL and SSR support and a generic i18n runtime, with Supabase behind its own entry point so apps that skip it never download it. Published to npm with provenance and guarded by a release job that runs a real consumer app\'s checks before anything ships.',
+      '零 — "one kit, every look": 123 accessible Vue 3 and Tailwind 4 components that started as the shared layer extracted out of Hibi. The look is switched with one attribute for the material (quiet, glass, brutal, soft) and another for the palette (ten of them, each checked against WCAG AA), so every component follows and none of them knows your brand. Ships composables, a motion entry point, RTL and SSR support and a generic i18n runtime, with Supabase behind its own entry point so apps that skip it never download it. Published to npm with provenance and guarded by a release job that runs a real consumer app\'s checks before anything ships.',
     linkText: 'Open the site',
-    linkUrl: 'https://ramazandogna.github.io/rei-kit/',
-    demoText: 'Try the beta',
-    demoUrl: 'https://ramazandogna.github.io/rei-kit/beta/',
+    linkUrl: 'https://rei-kit.vercel.app/',
+    demoText: 'View on GitHub',
+    demoUrl: 'https://github.com/ramazandogna/rei-kit',
     technologies: [
       { name: 'Vue 3', variant: 'lite-green' },
       { name: 'TypeScript', variant: 'blue' },
@@ -374,13 +374,13 @@ export const projectsData: Project[] = [
   },
   {
     id: 'nihongo-grammar',
-    title: 'Nihongo — Japanese Study Site (JLPT N5–N3)',
+    title: 'reinihongo — Japanese Learning App (JLPT N5–N3)',
     image: nihongoShot,
     imageBlur: appShotPlaceholders['cv-nihongo-grammar'],
     description:
-      'The site I study Japanese with every day — for class, for workplace Japanese and for JLPT N5 to N3. Every page is prerendered, furigana can be toggled on every kanji, translations stay hidden until tapped so you read before you check, and quizzes keep bringing an item back until it is answered correctly twice, resume where you left off and keep a score history.',
+      'The app I study Japanese with every day — for class, for workplace Japanese and for JLPT N5 to N3. Every page is prerendered, furigana can be toggled on every kanji, translations stay hidden until tapped so you read before you check, and quizzes keep bringing an item back until it is answered correctly twice, resume where you left off and keep a score history.',
     linkText: 'Open the site',
-    linkUrl: 'https://ramazandogna.github.io/nihongo-grammar-n5/',
+    linkUrl: 'https://reinihongo.vercel.app/',
     demoText: 'View on GitHub',
     demoUrl: 'https://github.com/ramazandogna/nihongo-grammar-n5',
     technologies: [

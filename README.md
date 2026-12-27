@@ -23,7 +23,7 @@ This project is a modern and functional portfolio website published at [ramazand
 - **[Local Sales System](https://github.com/ramazandogna/local-sales-system):** Offline-first POS & digital ordering for restaurants (React, Fastify, SQLite, Electron, Socket.IO).
 - **[Japanese C2C Marketplace](https://github.com/ramazandogna/online-2nd-hand):** SEO-first second-hand marketplace (Next.js, Prisma, PostgreSQL, Cloudflare R2, Docker).
 - **[Full-Stack Interview Prep](https://github.com/ramazandogna/computer-science/tree/main/fullstack-interview-prep):** Seven read-every-line projects spanning HTML, JS, Vue, React, Next.js, Express, and NestJS.
-- **[Nihongo Grammar](https://github.com/ramazandogna/nihongo-grammar-n5):** Single-file JLPT N5 & N4 study guide with an interactive quiz engine (vanilla HTML/CSS/JS).
+- **[reinihongo](https://reinihongo.vercel.app/):** Free app for learning Japanese, JLPT N5 to N3 (Vue 3, rei-kit). [Source](https://github.com/ramazandogna/nihongo-grammar-n5)
 
 ## Installation & Run
 

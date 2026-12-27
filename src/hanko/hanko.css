@@ -76,6 +76,7 @@ a { color: inherit; }
 .logo::after { top: -7px; width: 13px; height: 11px; }
 .logo img { display: block; transition: rotate .4s cubic-bezier(.3, 1.6, .5, 1); }
 .logo:hover img { rotate: -12deg; }
+.strip .to-boncuk { gap: 7px; padding-left: 11px; } .to-boncuk img { transform-origin: 50% 0; transition: rotate .5s cubic-bezier(.3, 1.6, .5, 1); } .to-boncuk:hover img { rotate: 16deg; }
 .langs { display: flex; align-items: center; gap: 2px; }
 .langs button { padding: 0 11px; }
 .strip .theme { width: 40px; padding: 0; font-size: 17px; }
@@ -282,10 +283,10 @@ h3 { margin: 0; }
 .sealcard__tabs button[aria-pressed='true'] { color: var(--shu); border-color: var(--shu); }
 .sealcard__line { margin: 12px 0 0; font-size: 15.5px; line-height: 1.6; animation: pop .25s ease-out; }
 
-/* The product: glass comes down over its picture when the thread is tied to it */
-.card--boncuk .card__shot { display: block; color: #fff; text-decoration: none; transition: translate .4s, box-shadow .8s .2s; }
+/* Products with a site of their own: a layer comes over the picture when the thread is tied to it */
+.card--live .card__shot { display: block; color: #fff; text-decoration: none; transition: translate .4s, box-shadow .8s .2s; }
 .tag--product { border-color: transparent; color: #fff; background: radial-gradient(130% 190% at 24% -40%, #6f9bff, #2450d6 38%, #1238b0 72%); }
-.card--boncuk .card__tags { margin-bottom: 10px; } .card--boncuk .tag + .tag { text-transform: none; letter-spacing: 0; font-size: 12px; }
+.card--live .card__tags { margin-bottom: 10px; } .card--live .card__tags { flex-wrap: wrap; } .tag--home { text-transform: none; letter-spacing: 0; font-size: 12px; }
 .pitch { position: absolute; inset: 0; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 7%; padding: 0 9%; background: radial-gradient(60% 90% at 24% 46%, rgb(47 99 230 / .5), transparent 70%), rgb(5 8 20 / .74);
   -webkit-backdrop-filter: blur(9px) saturate(1.3); backdrop-filter: blur(9px) saturate(1.3); opacity: 0; transition: opacity .7s .15s; }
 .pitch__bead { --w: clamp(74px, 8vw, 118px); position: relative; align-self: start; padding-top: 74%; transform-origin: 50% -30%; }
@@ -294,11 +295,39 @@ h3 { margin: 0; }
 .pitch__say b { display: block; font-size: clamp(21px, 2.300vw, 33px); line-height: 1.08; letter-spacing: -.035em; font-weight: 640; text-wrap: balance; }
 .pitch__say small { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; } .pitch__say i { font: 500 12.500px/1 var(--sans); padding: 7px 11px; border-radius: 99px; background: rgb(255 255 255 / .13); box-shadow: inset 0 1px 0 rgb(255 255 255 / .22); }
 .pitch__say > * { opacity: 0; transform: translateY(12px); transition: opacity .5s, transform .6s cubic-bezier(.2, .7, .2, 1); }
-.card--boncuk:is(.is-passed, :hover, :focus-within) .pitch, .card--boncuk:is(.is-passed, :hover, :focus-within) .pitch__say > * { opacity: 1; transform: none; }
-.card--boncuk:is(.is-passed, :hover, :focus-within) .pitch__say b { transition-delay: .5s; } .card--boncuk:is(.is-passed, :hover, :focus-within) .pitch__say small { transition-delay: .65s; }
+.card--live:is(.is-passed, :hover, :focus-within) .pitch, .card--live:is(.is-passed, :hover, :focus-within) .pitch__say > * { opacity: 1; transform: none; }
+.card--live:is(.is-passed, :hover, :focus-within) .pitch__say b { transition-delay: .5s; } .card--live:is(.is-passed, :hover, :focus-within) .pitch__say small { transition-delay: .65s; }
 .card--boncuk:is(.is-passed, :hover, :focus-within) .pitch__bead img { translate: 0; animation: glow 3.600s 1s ease-in-out infinite; }
 .card--boncuk.is-passed .pitch__bead { animation: hang 4s .4s ease-out both; }
-.card--boncuk.is-passed .card__shot { box-shadow: 0 0 0 1px rgb(74 169 228 / .5), 0 30px 70px -30px rgb(47 99 230 / .85); }
+.card--boncuk { --lit: 47 99 230; }
+.card--live.is-passed .card__shot { box-shadow: 0 0 0 1px rgb(var(--lit) / .45), 0 30px 70px -30px rgb(var(--lit) / .8); }
+.pitch__mark { position: relative; } .card .pitch__mark img { width: clamp(70px, 8vw, 116px); height: auto; scale: 1 !important; }
+
+/* rei-kit: the frosted tiles and the blur of its hero, with the same steps */
+.card--rei-kit { --lit: 38 102 127; }
+.card--rei-kit .tag--product { background: linear-gradient(120deg, #26667f, #124170); }
+.card--rei-kit .pitch { color: #10303d; background: linear-gradient(102deg, transparent 62%, rgb(126 184 160 / .42) 62% 72%, rgb(255 255 255 / .5) 72% 80%, rgb(18 65 112 / .3) 80% 89%, transparent 89%), linear-gradient(120deg, rgb(236 245 244 / .93), rgb(214 228 234 / .9)); }
+.card--rei-kit .pitch__say b { color: transparent; background: linear-gradient(100deg, #10303d 20%, #26667f 60%, #2f7fa8); -webkit-background-clip: text; background-clip: text; padding-bottom: .1em; }
+.card--rei-kit .pitch__say i { background: rgb(255 255 255 / .72); box-shadow: inset 0 0 0 .5px rgb(16 48 61 / .2); }
+.card--rei-kit .pitch > :not(.pitch__tiles) { filter: blur(18px) saturate(1.3); transition: filter .5s; }
+.card--rei-kit .pitch__say > * { opacity: 1; transform: none; }
+.pitch__tiles { position: absolute; inset: 0; display: grid; grid-template: repeat(5, 1fr) / repeat(6, 1fr); }
+.pitch__tiles i { background: rgb(255 255 255 / .55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 0 0 .5px rgb(16 48 61 / .1); transition: opacity .4s, scale .4s; }
+.card--rei-kit:is(.is-passed, :hover, :focus-within) .pitch > :not(.pitch__tiles) { filter: blur(0); transition: filter 1.8s .6s cubic-bezier(.2, .7, .2, 1); }
+.card--rei-kit:is(.is-passed, :hover, :focus-within) .pitch__tiles i { opacity: 0; scale: .85; transition: opacity .7s var(--d) ease-out, scale .7s var(--d) ease-out; }
+
+/* reinihongo: the picture turns into the dots of its tiles (Dots.tsx) */
+.card--nihongo-grammar { --lit: 100 74 201; }
+.card--nihongo-grammar .tag--product { background: linear-gradient(120deg, #7a61dc, #5238b4); }
+.card--nihongo-grammar .pitch { color: #1f1f1f; background: #f6f3fb; -webkit-backdrop-filter: none; backdrop-filter: none; transition: opacity .25s; }
+.pitch__dots { position: absolute; inset: 0; width: 100%; height: 100%; }
+.card--nihongo-grammar .pitch__mark img { width: clamp(96px, 10.5vw, 150px); }
+.card--nihongo-grammar .pitch__mark, .card--nihongo-grammar .pitch__say { position: relative; }
+.card--nihongo-grammar .pitch__mark { opacity: 0; scale: .9; transition: opacity .3s, scale .3s; }
+.card--nihongo-grammar:is(.is-passed, :hover, :focus-within) .pitch__mark { opacity: 1; scale: 1; transition: opacity .6s .75s, scale .8s .75s cubic-bezier(.3, 1.5, .5, 1); }
+.card--nihongo-grammar .pitch__say b { text-shadow: 0 0 3px #f6f3fb, 0 0 10px #f6f3fb, 0 0 18px #f6f3fb; }
+.card--nihongo-grammar .pitch__say i { background: rgb(255 255 255 / .86); box-shadow: inset 0 0 0 1px rgb(100 74 201 / .2); }
+.card--nihongo-grammar:is(.is-passed, :hover, :focus-within) .pitch__say b { transition-delay: .9s; } .card--nihongo-grammar:is(.is-passed, :hover, :focus-within) .pitch__say small { transition-delay: 1.05s; }
 @keyframes glow { 0%, 100% { filter: drop-shadow(0 0 10px rgb(74 169 228 / .45)); } 50% { filter: drop-shadow(0 0 26px rgb(120 190 255 / .95)); } }
 @keyframes hang { 0% { rotate: 0deg; } 15% { rotate: 9deg; } 35% { rotate: -6deg; } 55% { rotate: 3deg; } 78% { rotate: -1deg; } 100% { rotate: 0deg; } }
 @media (prefers-reduced-motion: reduce) { .pitch__bead, .card .pitch__bead img { animation: none !important; transition: none; } }
@@ -324,10 +353,13 @@ h3 { margin: 0; }
   .more { grid-template-columns: 1fr 1fr; }
   .intents { grid-template-columns: 1fr; }
 }
+/* The two strips would meet in the middle: side by side, and the bead without its name */
+@media (max-width: 1130px) { .bar { justify-content: space-between; } .strip--nav { position: static; translate: none; } .to-boncuk span { display: none; } .strip .to-boncuk { padding: 0 9px; } }
+@media (max-width: 840px) { .strip a, .strip button { padding: 0 10px; } }
 @media (max-width: 760px) {
   body { font-size: 16px; }
   .bar { inset: 10px 10px auto; }
-  .strip--nav a:not(.logo):not(.accent) { display: none; }
+  .strip--nav a:not(.logo, .accent, .to-boncuk) { display: none; }
   .bar { justify-content: space-between; }
   .strip--nav { position: static; translate: none; }
   .seal { width: 42px; height: 42px; }
