@@ -89,6 +89,8 @@ const en = {
     open: 'Open',
     beta: 'Beta',
     source: 'Source',
+    menu: { boncuk: 'Screen and voice recorder', 'rei-kit': 'Vue design system', 'nihongo-grammar': 'Learn Japanese' },
+    all: 'All products',
     live: {
       'rei-kit': { tag: 'Design system', home: 'rei-kit.vercel.app', line: 'Change one attribute. Every surface follows.', facts: ['123 components', '4 materials', '10 palettes'], visit: 'Visit rei-kit' },
       boncuk: { tag: 'Product', home: 'boncuk.ramazandogna.com', line: 'One click, and it is recording.', facts: ['Screen', 'Voice', 'Render', 'v0.2'], visit: 'Visit Boncuk' },
@@ -216,6 +218,8 @@ const tr: typeof en = {
     open: 'Aç',
     beta: 'Beta',
     source: 'Kaynak',
+    menu: { boncuk: 'Ekran ve ses kaydedici', 'rei-kit': 'Vue tasarım sistemi', 'nihongo-grammar': 'Japonca öğrenme uygulaması' },
+    all: 'Tüm ürünler',
     live: {
       'rei-kit': { tag: 'Tasarım sistemi', home: 'rei-kit.vercel.app', line: 'Tek özniteliği değiştir, bütün yüzeyler uysun.', facts: ['123 bileşen', '4 malzeme', '10 palet'], visit: 'rei-kit’e git' },
       boncuk: { tag: 'Ürün', home: 'boncuk.ramazandogna.com', line: 'Tek dokunuş, kayıtta.', facts: ['Ekran', 'Ses', 'Render', 'v0.2'], visit: 'Boncuk’a git' },

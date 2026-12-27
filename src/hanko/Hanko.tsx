@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useRef, useState, type CSSProperties, type MouseEvent as ReactMouseEvent, type ReactNode } from 'react';
+import { Fragment, useCallback, useEffect, useRef, useState, type CSSProperties, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
 import cvPdf from '../assets/001_Ramazan_Dogan_Software_Engineer.pdf?url';
 import { aiProjectsData, projectsData, type Project } from '../data/data';
 import { COPY, EMAIL, SEAL, draftMail, type Copy, type Intent, type L, type MailLang, type Rich } from './copy';
@@ -81,7 +81,7 @@ const LAYERS: Record<LiveId, ReactNode> = {
   boncuk: <span className="pitch__bead"><img src={boncukLogo} alt="" /></span>,
   'nihongo-grammar': <><Dots /><span className="pitch__mark"><img src={nihongoLogo} alt="" /></span></>
 };
-/** The products in the menu, in the order of their cards after Boncuk. */
+/** The products with a site of their own, as the menu shows them. */
 const MENU: [LiveId, string][] = [['boncuk', boncukLogo], ['rei-kit', reiLogo], ['nihongo-grammar', nihongoIcon]];
 const isLive = (id: string): id is LiveId => id in LAYERS;
 
@@ -192,6 +192,36 @@ function Popover({ open, onClose, children, className }: { open: boolean; onClos
   return <div ref={ref} className={`${className}${open ? ' is-open' : ''}`} hidden={!open}>{children}</div>;
 }
 
+/** "Products" in the menu. A mouse over it opens a small panel with the apps, and a click
+ *  goes to the section. A finger or a key opens the panel first. */
+function Products({ t, look, here, toSection }: { t: Copy; look: string; here: boolean; toSection: (e: ReactMouseEvent) => void }) {
+  const [open, setOpen] = useState(false), wait = useRef(0), byMouse = useRef(false);
+  const close = useCallback(() => setOpen(false), []);
+  const hover = (on: boolean) => (e: ReactPointerEvent) => {
+    if (e.pointerType !== 'mouse') return;
+    clearTimeout(wait.current);
+    wait.current = window.setTimeout(() => setOpen(on), on ? 60 : 180);
+  };
+  useEffect(() => () => clearTimeout(wait.current), []);
+  const go = (e: ReactMouseEvent) => { close(); toSection(e); };
+  return (
+    <div className="apps" onPointerEnter={hover(true)} onPointerLeave={hover(false)} onBlur={e => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) close(); }}>
+      <a href="#products" aria-haspopup="true" aria-expanded={open} aria-current={here ? 'true' : undefined}
+        onPointerDown={e => { byMouse.current = e.pointerType === 'mouse'; }}
+        onClick={e => { if (byMouse.current) { byMouse.current = false; clearTimeout(wait.current); go(e); } else { e.preventDefault(); setOpen(o => !o); } }}>
+        {t.nav.products}<svg className="apps__caret" viewBox="0 0 10 6" aria-hidden><path d="M1 1l4 4 4-4" /></svg>
+      </a>
+      <Popover open={open} onClose={close} className="apps__menu">
+        {MENU.map(([id, icon], i) => {
+          const p = byId(id), name = p.title.split(' — ')[0];
+          return <a key={id} style={{ '--i': i } as CSSProperties} href={id === 'boncuk' ? `${p.linkUrl}?${look}` : p.linkUrl} target="_blank" rel="noreferrer" onClick={close}><img src={icon} alt="" /><strong>{name}</strong><span>{t.products.menu[id]}</span><i aria-hidden>↗</i></a>;
+        })}
+        <a className="apps__all" style={{ '--i': 3 } as CSSProperties} href="#products" onClick={go}>{t.products.all} ↓</a>
+      </Popover>
+    </div>
+  );
+}
+
 export default function Hanko() {
   const [lang, text, setLang] = useLang();
   const [theme, toggleTheme] = useTheme();
@@ -276,13 +306,10 @@ export default function Hanko() {
       <header className="bar">
         <nav className="strip strip--nav" aria-label="Sections">
           <a className="logo" href="#top" onClick={toSection('top')} aria-label="Ramazan Doğan, top"><img src="/seal.svg" alt="" width="26" height="26" /></a>
-          {(['story', 'japan', 'products'] as const).map(k => (
+          {(['story', 'japan'] as const).map(k => (
             <a key={k} href={`#${k}`} onClick={toSection(k)} aria-current={active === k ? 'true' : undefined}>{t.nav[k]}</a>
           ))}
-          {MENU.map(([id, icon]) => {
-            const p = byId(id), name = p.title.split(' — ')[0];
-            return <a key={id} className={`app app--${id}`} href={id === 'boncuk' ? `${p.linkUrl}?${look}` : p.linkUrl} target="_blank" rel="noreferrer" aria-label={name} title={name}><img src={icon} alt="" height="20" /><span>{name}</span></a>;
-          })}
+          <Products t={t} look={look} here={active === 'products'} toSection={toSection('products')} />
           <a href="#contact" onClick={toSection('contact')} className="accent" aria-current={active === 'contact' ? 'true' : undefined}>{t.nav.contact}</a>
         </nav>
         {/* On phones this strip folds into one button; its items open round it in an arc. */}
