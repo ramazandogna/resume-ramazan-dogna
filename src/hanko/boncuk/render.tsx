@@ -1,25 +1,28 @@
 // What the build writes into the page of each language: the page itself, so that it can be
 // read before any script runs, and all that search engines and link previews ask for.
-import { renderToString } from 'react-dom/server';
+import { renderToStaticMarkup, renderToString } from 'react-dom/server';
 import { SITE, pathOf } from './address';
 import Boncuk from './Boncuk';
 import { LANGUAGES, type Tongue, type Words } from './copy';
 import { FILM } from './reel';
 import { DATE, FILES, VERSION } from './release';
+import Topic from './Topic';
+import { TOPICS, TOPIC_IDS, type TopicId } from './topics';
+import { headOf, safe, sitemapOf } from '../seo';
 
 const ALL = import.meta.glob<Record<string, Words>>('./words/*.ts', { eager: true });
 const wordsOf = (lang: Tongue) => ALL[`./words/${lang}.ts`][lang];
 const REGION: Record<Tongue, string> = { tr: 'tr_TR', en: 'en_US', de: 'de_DE', es: 'es_ES', fr: 'fr_FR', pt: 'pt_BR', ru: 'ru_RU', ar: 'ar_AR', hi: 'hi_IN', zh: 'zh_CN', ja: 'ja_JP', ko: 'ko_KR' };
 const SYSTEMS = 'Mac & Windows';
-const safe = (text: string) => text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
-export const languages = LANGUAGES.map(([lang]) => lang);
+const languages = LANGUAGES.map(([lang]) => lang);
 
-export function page(lang: Tongue) {
+const homes: [string, string][] = [...languages.map((l): [string, string] => [l, SITE + pathOf(l)]), ['x-default', `${SITE}/`]];
+const author = { '@type': 'Person', name: 'Ramazan Doğan', url: 'https://ramazandogna.com/' };
+
+function home(lang: Tongue) {
   const t = wordsOf(lang), url = SITE + pathOf(lang);
   const title = t.seo.title.replace('{0}', SYSTEMS), about = t.seo.about.replace('{0}', SYSTEMS);
-  const meta = (key: string, name: string, value: string) => `<meta ${key}="${name}" content="${safe(value)}" />`;
-  const author = { '@type': 'Person', name: 'Ramazan Doğan', url: 'https://ramazandogna.com/' };
   const data = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -39,30 +42,32 @@ export function page(lang: Tongue) {
       },
     ],
   };
-  const head = [
-    `<title>${safe(title)}</title>`,
-    meta('name', 'description', about),
-    `<link rel="canonical" href="${url}" />`,
-    ...languages.map(l => `<link rel="alternate" hreflang="${l}" href="${SITE}${pathOf(l)}" />`),
-    `<link rel="alternate" hreflang="x-default" href="${SITE}/" />`,
-    meta('property', 'og:type', 'website'), meta('property', 'og:site_name', 'Boncuk'), meta('property', 'og:url', url),
-    meta('property', 'og:title', title), meta('property', 'og:description', about),
-    meta('property', 'og:image', `${SITE}/og.png`), meta('property', 'og:image:alt', 'Boncuk'),
-    meta('property', 'og:locale', REGION[lang]), ...languages.filter(l => l !== lang).map(l => meta('property', 'og:locale:alternate', REGION[l])),
-    meta('name', 'twitter:card', 'summary_large_image'),
-    `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`,
-  ].join('\n    ');
-  return { head, body: renderToString(<Boncuk lang={lang} t={t} />) };
+  const head = headOf({ site: SITE, name: 'Boncuk', url, title, about, image: `${SITE}/og.png`, imageAlt: 'Boncuk', locale: REGION[lang], otherLocales: languages.filter(l => l !== lang).map(l => REGION[l]), others: homes, data });
+  return { path: pathOf(lang), lang, head, body: renderToString(<Boncuk lang={lang} t={t} />) };
 }
 
-export function sitemap() {
-  const others = [...languages.map(l => [l, pathOf(l)]), ['x-default', '/']].map(([l, path]) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${SITE}${path}" />`).join('\n');
-  const pages = languages.map(lang => {
+const written = Object.keys(TOPICS) as Tongue[];
+const same = (id: TopicId): [string, string][] => [...written.map((l): [string, string] => [l, SITE + TOPICS[l]![id].path]), ['x-default', SITE + TOPICS.en![id].path]];
+
+function topic(lang: Tongue, id: TopicId) {
+  const w = TOPICS[lang]![id], url = SITE + w.path;
+  const data = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'WebPage', '@id': url, url, name: w.seo.title, description: w.seo.about, inLanguage: lang, isPartOf: { '@id': `${SITE}/#site` }, about: { '@id': `${SITE}/#app` }, author },
+      { '@type': 'BreadcrumbList', itemListElement: [['Boncuk', SITE + pathOf(lang)], [w.name, url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
+    ],
+  };
+  const head = headOf({ site: SITE, name: 'Boncuk', url, title: w.seo.title, about: w.seo.about, image: `${SITE}/og.png`, imageAlt: 'Boncuk', locale: REGION[lang], otherLocales: written.filter(l => l !== lang).map(l => REGION[l]), others: same(id), data });
+  return { path: w.path, lang, head, still: true, body: renderToStaticMarkup(<Topic id={id} lang={lang} t={wordsOf(lang)} />) };
+}
+
+export const pages = () => [...languages.map(home), ...written.flatMap(l => TOPIC_IDS.map(id => topic(l, id)))];
+
+export const sitemap = () => sitemapOf([
+  ...languages.map(lang => {
     const t = wordsOf(lang);
-    return `  <url>
-    <loc>${SITE}${pathOf(lang)}</loc>
-    <lastmod>${DATE}</lastmod>
-${others}
+    return { url: SITE + pathOf(lang), day: DATE, others: homes, extra: `
     <video:video>
       <video:thumbnail_loc>${SITE}${FILM.poster}</video:thumbnail_loc>
       <video:title>Boncuk: ${safe(t.filmTitle.join(' '))}</video:title>
@@ -70,12 +75,7 @@ ${others}
       <video:content_loc>${SITE}${FILM.main}</video:content_loc>
       <video:duration>${Math.round(FILM.seconds)}</video:duration>
       <video:publication_date>${FILM.day}</video:publication_date>
-    </video:video>
-  </url>`;
-  });
-  return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
-${pages.join('\n')}
-</urlset>
-`;
-}
+    </video:video>` };
+  }),
+  ...written.flatMap(l => TOPIC_IDS.map(id => ({ url: SITE + TOPICS[l]![id].path, day: DATE, others: same(id) }))),
+]);

@@ -1,6 +1,7 @@
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { signatureComment } from './src/signature';
+import { pages } from './pages';
 
 // Writes the source signature right under <!DOCTYPE html> in every page, in
 // dev and in the build, so "View Page Source" opens on it.
@@ -18,7 +19,7 @@ export function sourceSignature(): Plugin {
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), sourceSignature()],
+  plugins: [react(), sourceSignature(), pages({ root: '.', render: 'src/hanko/render.tsx', out: 'dist' })],
   build: {
     // One HTML file per route, so a static host can serve /freelance directly
     // instead of needing a rewrite rule. The router takes over from there.

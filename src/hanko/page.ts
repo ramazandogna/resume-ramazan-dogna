@@ -1,5 +1,5 @@
 // What every page in this theme shares: light or dark, and text that appears on scroll.
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 
 // Light or dark: the saved choice, else the system's.
 export type Theme = 'light' | 'dark';
@@ -23,6 +23,11 @@ export function useTheme(): [Theme, () => void] {
   }, [theme]);
   return [theme, () => setTheme(th => { const n = th === 'dark' ? 'light' : 'dark'; localStorage.setItem('hk-theme', n); return n; })];
 }
+
+const never = () => () => {};
+/** False in the page that the build wrote and while React takes it over: until then nobody
+ *  knows the visitor's computer, theme or sound. */
+export const useHere = () => useSyncExternalStore(never, () => true, () => false);
 
 export function useReveal(dep: unknown) {
   useEffect(() => {

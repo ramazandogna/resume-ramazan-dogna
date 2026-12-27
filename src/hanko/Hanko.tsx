@@ -2,7 +2,7 @@ import { Fragment, useCallback, useEffect, useRef, useState, type CSSProperties,
 import cvPdf from '../assets/001_Ramazan_Dogan_Software_Engineer.pdf?url';
 import { aiProjectsData, projectsData, type Project } from '../data/data';
 import { COPY, EMAIL, SEAL, draftMail, type Copy, type Intent, type L, type MailLang, type Rich } from './copy';
-import { useReveal, useTheme } from './page';
+import { useHere, useReveal, useTheme } from './page';
 import reiLogo from '../assets/apps/rei-kit.svg';
 import nihongoIcon from '../assets/apps/reinihongo-icon.svg';
 import nihongoLogo from '../assets/apps/reinihongo.svg';
@@ -22,21 +22,27 @@ const AI = new Set(aiProjectsData.map(p => p.id));
 // page, with the same bar and footer. ?lang= wins, then the saved choice.
 type PageLang = L | 'ja';
 const PAGE_LANGS: PageLang[] = ['en', 'tr', 'ja'];
-function useLang(): [PageLang, L, (l: PageLang) => void] {
+const browserLang = (): L => (navigator.language.toLowerCase().startsWith('tr') ? 'tr' : 'en');
+export const askedLang = () => {
   const pick = (v: string | null) => (PAGE_LANGS.includes(v as PageLang) ? (v as PageLang) : null);
-  const [lang, setLang] = useState<PageLang>(() =>
-    pick(new URLSearchParams(location.search).get('lang')) ?? pick(localStorage.getItem('lang')) ??
-    (navigator.language.toLowerCase().startsWith('tr') ? 'tr' : 'en'));
+  return pick(new URLSearchParams(location.search).get('lang')) ?? pick(localStorage.getItem('lang')) ?? browserLang();
+};
+function useLang(start: PageLang): [PageLang, L, (l: PageLang) => void] {
+  const [lang, setLang] = useState(start);
   // The language the site text falls back to while the Japanese CV is open.
-  const [text, setText] = useState<L>(() => (lang === 'ja' ? (navigator.language.toLowerCase().startsWith('tr') ? 'tr' : 'en') : lang));
+  const [text, setText] = useState<L>(() => (start === 'ja' ? browserLang() : start));
   useEffect(() => {
     document.documentElement.lang = lang;
     const url = new URL(location.href);
-    if (lang === 'en') url.searchParams.delete('lang'); else url.searchParams.set('lang', lang);
+    // The build has a page for Turkish. The dev server has one page only.
+    if (import.meta.env.PROD) url.pathname = lang === 'tr' ? '/tr/' : '/';
+    if (lang === 'ja' || (lang === 'tr' && import.meta.env.DEV)) url.searchParams.set('lang', lang); else url.searchParams.delete('lang');
     history.replaceState(null, '', url);
   }, [lang]);
   return [lang, text, l => { localStorage.setItem('lang', l); if (l !== 'ja') setText(l); setLang(l); }];
 }
+/** Boncuk has a page for each language, so a link goes straight to the right one. */
+const boncukUrl = (lang: PageLang, theme: string) => `${byId('boncuk').linkUrl!.replace(/\/$/, '')}/${lang === 'en' ? '?lang=en&' : `${lang}/?`}theme=${theme}`;
 
 type SealLang = (typeof SEAL.lines)[number]['lang'];
 const SEAL_TABS: Record<SealLang, string> = { TR: 'Türkçe', EN: 'English', JA: '日本語' };
@@ -88,10 +94,10 @@ const isLive = (id: string): id is LiveId => id in LAYERS;
 /** A product with a site of its own, so its card behaves like one: when the red thread ties
  *  its knot, something of the product comes over the picture. The bead drops on its cord,
  *  the frosted tiles of rei-kit clear, the picture of reinihongo turns into its dots. */
-function Live({ id, t, look }: { id: LiveId; t: Copy; look: string }) {
+function Live({ id, t, boncuk }: { id: LiveId; t: Copy; boncuk: string }) {
   const p = byId(id), b = t.products.live[id], [name, sub] = p.title.split(' — ');
   // Boncuk belongs to this site and opens in its place, in the same language and theme.
-  const own = id === 'boncuk', to = own ? { href: `${p.linkUrl}?${look}` } : { href: p.linkUrl, target: '_blank', rel: 'noreferrer' };
+  const own = id === 'boncuk', to = own ? { href: boncuk } : { href: p.linkUrl, target: '_blank', rel: 'noreferrer' };
   return (
     <article className={`card card--live card--${id} rv${id === 'rei-kit' ? ' card--root' : ''}`} data-r="card">
       <a className="card__shot" {...to} aria-label={`${name}. ${b.line} ${b.visit}`}>
@@ -141,7 +147,8 @@ function Card({ p, t }: { p: Project; t: Copy }) {
 }
 
 function Contact({ t, lang }: { t: Copy; lang: L }) {
-  const [intent, setIntent] = useState<Intent>(() => (new URLSearchParams(location.search).get('intent') as Intent) || 'hire');
+  const [intent, setIntent] = useState<Intent>('hire');
+  useEffect(() => { const asked = new URLSearchParams(location.search).get('intent'); if (asked) setIntent(asked as Intent); }, []);
   const [mailLang, setMailLang] = useState<MailLang>(lang);
   const [f, setF] = useState({ name: '', company: '', message: '' });
   const [copied, setCopied] = useState(false);
@@ -194,7 +201,7 @@ function Popover({ open, onClose, children, className }: { open: boolean; onClos
 
 /** "Products" in the menu. A mouse over it opens a small panel with the apps, and a click
  *  goes to the section. A finger or a key opens the panel first. */
-function Products({ t, look, here, toSection }: { t: Copy; look: string; here: boolean; toSection: (e: ReactMouseEvent) => void }) {
+function Products({ t, boncuk, here, toSection }: { t: Copy; boncuk: string; here: boolean; toSection: (e: ReactMouseEvent) => void }) {
   const [open, setOpen] = useState(false), wait = useRef(0), byMouse = useRef(false);
   const close = useCallback(() => setOpen(false), []);
   const hover = (on: boolean) => (e: ReactPointerEvent) => {
@@ -214,7 +221,7 @@ function Products({ t, look, here, toSection }: { t: Copy; look: string; here: b
       <Popover open={open} onClose={close} className="apps__menu">
         {MENU.map(([id, icon], i) => {
           const p = byId(id), name = p.title.split(' — ')[0];
-          return <a key={id} style={{ '--i': i } as CSSProperties} href={id === 'boncuk' ? `${p.linkUrl}?${look}` : p.linkUrl} target="_blank" rel="noreferrer" onClick={close}><img src={icon} alt="" /><strong>{name}</strong><span>{t.products.menu[id]}</span><i aria-hidden>↗</i></a>;
+          return <a key={id} style={{ '--i': i } as CSSProperties} href={id === 'boncuk' ? boncuk : p.linkUrl} target="_blank" rel="noreferrer" onClick={close}><img src={icon} alt="" /><strong>{name}</strong><span>{t.products.menu[id]}</span><i aria-hidden>↗</i></a>;
         })}
         <a className="apps__all" style={{ '--i': 3 } as CSSProperties} href="#products" onClick={go}>{t.products.all} ↓</a>
       </Popover>
@@ -222,10 +229,10 @@ function Products({ t, look, here, toSection }: { t: Copy; look: string; here: b
   );
 }
 
-export default function Hanko() {
-  const [lang, text, setLang] = useLang();
-  const [theme, toggleTheme] = useTheme();
-  const ja = lang === 'ja', t = COPY[text], look = `lang=${lang}&theme=${theme}`;
+export default function Hanko({ start }: { start: PageLang }) {
+  const [lang, text, setLang] = useLang(start);
+  const here = useHere(), [chosen, toggleTheme] = useTheme(), theme = here ? chosen : 'light';
+  const ja = lang === 'ja', t = COPY[text], boncuk = boncukUrl(lang, theme);
   // From the Japanese CV, a section link returns to the site and scrolls there.
   const toSection = (k: string) => (e: ReactMouseEvent) => {
     if (!ja) return;
@@ -309,7 +316,7 @@ export default function Hanko() {
           {(['story', 'japan'] as const).map(k => (
             <a key={k} href={`#${k}`} onClick={toSection(k)} aria-current={active === k ? 'true' : undefined}>{t.nav[k]}</a>
           ))}
-          <Products t={t} look={look} here={active === 'products'} toSection={toSection('products')} />
+          <Products t={t} boncuk={boncuk} here={active === 'products'} toSection={toSection('products')} />
           <a href="#contact" onClick={toSection('contact')} className="accent" aria-current={active === 'contact' ? 'true' : undefined}>{t.nav.contact}</a>
         </nav>
         {/* On phones this strip folds into one button; its items open round it in an arc. */}
@@ -445,7 +452,7 @@ export default function Hanko() {
         <section className="scene products" id="products">
           <h2 className="rv" data-r="products-title">{rich(t.products.title)}</h2>
           <p className="sub rv">{t.products.sub}</p>
-          <div className="grid">{MAIN.map(id => isLive(id) ? <Live key={id} id={id} t={t} look={look} /> : <Card key={id} p={byId(id)} t={t} />)}</div>
+          <div className="grid">{MAIN.map(id => isLive(id) ? <Live key={id} id={id} t={t} boncuk={boncuk} /> : <Card key={id} p={byId(id)} t={t} />)}</div>
           <h3 className="more__title rv">{t.products.moreTitle}</h3>
           <ul className="more rv">
             {MORE.map(id => {

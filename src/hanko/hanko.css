@@ -132,6 +132,8 @@ h3 { margin: 0; }
 .smile { color: var(--shu); font-weight: 600; }
 .rv { opacity: 0; filter: blur(6px); transition: opacity .9s ease, filter .9s ease; }
 .rv.in { opacity: 1; filter: none; }
+/* The first screen needs no script to appear. */
+.hero .rv { opacity: 1; filter: none; animation: clear .4s ease both; } @keyframes clear { from { opacity: 0; filter: blur(4px); } }
 
 /* Rings: the thread circles these; the words warm up once it has passed */
 .ring { background: none; color: inherit; transition: color .5s; white-space: nowrap; }

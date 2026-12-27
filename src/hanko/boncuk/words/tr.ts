@@ -7,7 +7,7 @@ export const tr: Words = {
   up: 'Yukarı çık',
   theme: { light: 'Açık', dark: 'Koyu' },
   sound: { on: 'Sesleri aç', off: 'Sesleri kapat' },
-  seo: { title: 'Boncuk: {0} için ücretsiz ekran kaydı programı', about: 'Ekranınızı ve sesinizi kaydedin, koca videoları istediğiniz boyuta küçültün, kopyaladığınız her şeyi saklayın. {0} için ücretsiz, açık kaynak, hesap istemez.' },
+  seo: { title: 'Boncuk: ücretsiz ekran ve ses kaydedici, {0} için', about: 'Ücretsiz ekran, video ve ses kaydedici. Filigran yok, hesap yok. Video boyutunu da istediğiniz MB’a düşürür. {0} için açık kaynak.' },
   kicker: 'Ücretsiz ekran ve ses kaydedici · Mac ve Windows için',
   title: ['Tek dokunuş.', 'Gerisi boncukta.'],
   lead: 'Boncuk, ekranınızın tepesinden sarkan minik bir cam göz. Dokunun; ekranınızı ya da sesinizi kaydetsin, koca videoları küçültsün, kopyaladığınız her şeyi saklasın.',
@@ -89,6 +89,7 @@ export const tr: Words = {
   faqTitle: 'Aklınıza takılırsa',
   faq: [
     ['Gerçekten ücretsiz mi?', 'Evet. Boncuk, MIT lisansıyla açık kaynak. İndirebilir, okuyabilir, kendiniz derleyebilirsiniz.'],
+    ['Filigran ya da süre sınırı var mı?', 'İkisi de yok. Ekran ya da ses kaydınızın uzunluğunu yalnız diskinizdeki boş yer belirler; yer azalınca Boncuk uyarır.'],
     ['Haberim olmadan kayıt alabilir mi?', 'Hayır. Yalnız siz başlatınca başlar, önce geri sayar ve siz durdurana kadar gözü kırmızı kalır.'],
     ['Kayıtlarım nereye gidiyor?', 'Belgeler’deki Boncuk klasörüne. İsterseniz her kayıttan sonra size sorar, isterseniz başka klasör seçersiniz.'],
     ['Mac’imde çentik yok.', 'O zaman boncuk menü çubuğunun soluna ya da sağına asılır. Gizleyip yalnız simgesini de kullanabilirsiniz.'],

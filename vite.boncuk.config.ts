@@ -2,7 +2,7 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { existsSync } from 'node:fs';
 import { sourceSignature } from './vite.config';
-import { pages } from './boncuk/pages';
+import { pages } from './pages';
 import { FILES } from './src/hanko/boncuk/release';
 
 // boncuk.ramazandogna.com: a site of its own, so its page is at the root. In dev it is at
@@ -13,6 +13,6 @@ for (const { file } of Object.values(FILES))
 
 export default defineConfig({
   root: 'boncuk',
-  plugins: [react(), sourceSignature(), pages('dist-boncuk')],
+  plugins: [react(), sourceSignature(), pages({ root: 'boncuk', render: '../src/hanko/boncuk/render.tsx', out: 'dist-boncuk' })],
   build: { outDir: '../dist-boncuk', emptyOutDir: true, assetsInlineLimit: 0 }
 });

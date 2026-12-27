@@ -11,6 +11,10 @@
     <link rel="icon" type="image/svg+xml" href="../src/assets/boncuk/logo.svg" />
     <meta name="theme-color" content="#eef2f9" />
     <noscript><style>.rv { opacity: 1 !important; filter: none !important; }</style></noscript>
+    <script>
+      // The host also answers without https. Nobody should stay there.
+      if (location.protocol === 'http:' && /(^|\.)ramazandogna\.com$/.test(location.hostname)) location.replace('https:' + location.href.slice(5));
+    </script>
     <!--choose--><script>
       // The first page is in English. Whoever asks for another language goes on to it.
       (function () {
@@ -23,7 +27,7 @@
     </script><!--/choose-->
     <script>
       (function () {
-        var t = localStorage.getItem('hk-theme');
+        var t = new URLSearchParams(location.search).get('theme') || localStorage.getItem('hk-theme');
         if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         document.documentElement.dataset.theme = t;
       })();

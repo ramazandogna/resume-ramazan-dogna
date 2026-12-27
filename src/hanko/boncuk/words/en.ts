@@ -5,7 +5,7 @@ export const en = {
   up: 'Back to the top',
   theme: { light: 'Light', dark: 'Dark' },
   sound: { on: 'Turn the sounds on', off: 'Turn the sounds off' },
-  seo: { title: 'Boncuk: free, open-source screen recorder for {0}', about: 'Record your screen and voice, shrink huge videos to the size you name, and keep everything you copy. Free and open source for {0}, no account.' },
+  seo: { title: 'Boncuk: free screen and voice recorder for {0}', about: 'Free screen, video and voice recorder with no watermark and no account. It also shrinks videos to the size you name. Open source, for {0}.' },
   kicker: 'Free screen and voice recorder · for Mac and Windows',
   title: ['One click.', 'Consider it done.'],
   lead: 'Boncuk is a tiny glass eye that hangs from the top of your screen. Click it, and it records your screen or your voice, shrinks huge videos, and keeps everything you copy.',
@@ -87,6 +87,7 @@ export const en = {
   faqTitle: 'Good to know',
   faq: [
     ['Is it really free?', 'Yes. Boncuk is open source under the MIT licence. You can download it, read it and build it yourself.'],
+    ['Is there a watermark or a time limit?', 'Neither. Only the free space on your disk limits a screen or voice recording, and Boncuk warns you when it runs low.'],
     ['Can it record without me noticing?', 'No. It starts only when you start it, counts down first, and its eye is red until you stop.'],
     ['Where do my recordings go?', 'Into Documents, in a Boncuk folder. It can also ask you after each recording, and you can choose other folders.'],
     ['My Mac has no notch.', 'Then the bead hangs from the menu bar, on the left or on the right. You can also hide it and use the icon.'],

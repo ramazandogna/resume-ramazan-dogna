@@ -61,7 +61,7 @@ html[data-theme='dark']:has(.bk) { --paper: #0d1220; }
 .dock--first { width: min(23vw, 300px); justify-self: end; margin: 8vh 1vw 0 0; }
 
 /* The first screen needs no script to appear. */
-.first .rv { opacity: 1; filter: none; animation: clear .8s ease both; } @keyframes clear { from { opacity: 0; filter: blur(6px); } }
+.first .rv { opacity: 1; filter: none; animation: clear .4s ease both; }
 
 /* What it is, in three */
 .jobs { list-style: none; max-width: 1060px; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-radius: 28px; background: var(--card); box-shadow: var(--lift); position: relative; }
@@ -240,3 +240,18 @@ html[data-theme='dark']:has(.bk) { --paper: #0d1220; }
 @media (max-width: 379px) { .brand .word { display: none; } }
 [dir=rtl] .tabs::before { translate: calc(-100% * var(--at)) 0; } [dir=rtl] .from .ico { scale: -1 1; } [dir=rtl] .steps span::after { transform-origin: right; }
 @media (prefers-reduced-motion: reduce) { .bk *, .bk *::before, .bk *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+
+/* A page about one job. The panel hangs on the cord, and all of it sways a little at first. */
+.topic .first { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 50px; } .topic h1 { font-size: clamp(38px, 4.900vw, 70px); line-height: 1.03; }
+.topic .btn small { font-size: 13px; font-weight: 500; opacity: .75; } .topic .top__end { margin-inline-start: auto; }
+.hung { position: relative; display: grid; justify-items: center; transform-origin: 50% -30vh; animation: sway 3.200s ease-out both; }
+.hung::before { content: ''; position: absolute; bottom: calc(100% - 14px); left: calc(50% - 1px); width: 3px; height: 60vh; border-radius: 9px; background: repeating-linear-gradient(#e5604d 0 5px, #a5241a 5px 8px); }
+.hung__bead { position: relative; z-index: 1; filter: drop-shadow(0 18px 18px rgb(7 28 112 / .34)); } .hung__shot { width: min(100%, 400px); height: auto; margin-top: -4px; filter: drop-shadow(0 30px 40px rgb(11 30 90 / .2)); }
+:root:not([data-theme='dark']) .hung__shot--dark, :root[data-theme='dark'] .hung__shot--light { display: none; }
+@keyframes sway { 0% { rotate: 2.400deg; } 28% { rotate: -1.600deg; } 54% { rotate: .9deg; } 78% { rotate: -.4deg; } 100% { rotate: 0deg; } }
+.topic__parts { padding-top: 30px; } .topic .safe { margin-top: 0; } .topic .cell h2 { font-size: 24px; line-height: 1.15; letter-spacing: -.03em; }
+.topic__more { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 40px; margin-bottom: 80px; } .topic__more h2 { font-size: 24px; } .topic__more p { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.topic__more a, .low__more a { color: var(--blue-2); font-weight: 560; } .topic__more a { padding: 11px 18px; border-radius: 99px; background: var(--card); box-shadow: var(--lift); font-size: 15px; }
+.low__more { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.jobs a { color: inherit; } .jobs li:has(a) { transition: background .2s; } .jobs a::after { content: ''; position: absolute; inset: 0; } .jobs li:has(a) { position: relative; } .jobs li:has(a):hover b { color: var(--blue-2); }
+@media (max-width: 700px) { .topic .first { grid-template-columns: minmax(0, 1fr); padding-top: 104px; align-content: start; } .topic .first__text { grid-row: 1; } .hung__shot { width: min(100%, 340px); } .hung { margin-top: 24px; transform-origin: 50% -40px; } .hung::before { height: 46px; } .topic .top .btn--blue { display: none; } .topic .cell { min-height: 0; } }

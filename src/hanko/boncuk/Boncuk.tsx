@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { useReveal, useTheme } from '../page';
+import { useEffect, useRef, useState } from 'react';
+import { useHere, useReveal, useTheme } from '../page';
 import logo from '../../assets/boncuk/logo.svg';
 import Bead from './Bead';
 import Desks from './Desks';
@@ -8,6 +8,7 @@ import Icon from './Icon';
 import { linkTo } from './address';
 import { HELLO, LANGUAGES, type Tongue, type Words } from './copy';
 import { DATE, FILES, NAME, SIZE, type System } from './release';
+import { TOPICS, TOPIC_IDS } from './topics';
 import { isLoud, listen, play, setLoud } from './sound';
 
 const SOURCE = 'https://github.com/ramazandogna/boncuk';
@@ -22,6 +23,8 @@ const LOUD = 'M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4.200 4.200 0
 const MAC = 'M5.500 5h13a1.500 1.500 0 0 1 1.500 1.500V16H4V6.500A1.500 1.500 0 0 1 5.500 5zM2.500 19h19M10 5v1.500h4V5';
 const WIN = 'M4 6l7-1v6.500H4zM13 4.700 20 3.700v7.800h-7zM4 13.500h7V20l-7-1zM13 13.500h7v7.800l-7-1z';
 
+/** A link where the page behind it exists in this language. */
+const Lead = ({ to, children }: { to?: string; children: string }) => to ? <a href={to}>{children}</a> : <>{children}</>;
 const Word = () => <span className="word">BONCUK</span>;
 
 /** A Mac with its notch, and Boncuk at work in it. */
@@ -54,10 +57,6 @@ function Tour({ t, lang, theme }: { t: Words; lang: Tongue; theme: string }) {
 
 /** The computer in front of the visitor. Its download comes first. */
 const SYSTEM: System = /Windows/.test(navigator.userAgent) ? 'win' : 'mac';
-const never = () => () => {};
-/** False in the page that the build wrote and while React takes it over: until then nobody
- *  knows the visitor's computer, theme or sound. */
-const useHere = () => useSyncExternalStore(never, () => true, () => false);
 
 /** Version, date and what is new, in one line. */
 function Version({ t, lang }: { t: Words; lang: Tongue }) {
@@ -112,7 +111,7 @@ export default function Boncuk({ lang, t }: { lang: Tongue; t: Words }) {
   const here = useHere(), [chosen, toggleTheme] = useTheme();
   const theme = here ? chosen : 'light', system = here ? SYSTEM : 'mac';
   const systems: System[] = system === 'win' ? ['win', 'mac'] : ['mac', 'win'];
-  const size = FILES[system].size;
+  const size = FILES[system].size, topics = TOPICS[lang];
   const choose = (l: Tongue) => { localStorage.setItem('boncuk-lang', l); location.assign(linkTo(l)); };
   useReveal(lang);
   const [sounds, setSound] = useState(() => import.meta.env.SSR || isLoud()), loud = !here || sounds;
@@ -120,7 +119,7 @@ export default function Boncuk({ lang, t }: { lang: Tongue; t: Words }) {
   useEffect(listen, []);
   const themeName = theme === 'dark' ? t.theme.light : t.theme.dark;
   // The home page speaks Turkish, English and Japanese.
-  const home = `${HOME}?lang=${['tr', 'ja'].includes(lang) ? lang : 'en'}&theme=${theme}`;
+  const home = `${HOME}${lang === 'tr' ? 'tr/?' : lang === 'ja' ? '?lang=ja&' : '?lang=en&'}theme=${theme}`;
   const lines = ([a, b]: string[]) => <>{a}<br /><span>{b}</span></>;
 
   return (
@@ -151,7 +150,7 @@ export default function Boncuk({ lang, t }: { lang: Tongue; t: Words }) {
           <div className="dock dock--first" data-dock="first" aria-hidden />
         </section>
 
-        <ul className="jobs" aria-label="Boncuk">{t.jobs.map(([name, what], i) => <li key={name} className="rv" style={{ '--i': i } as React.CSSProperties}><i><Icon d={JOBS[i]} /></i><div><b>{name}</b><span>{what}</span></div></li>)}</ul>
+        <ul className="jobs" aria-label="Boncuk">{t.jobs.map(([name, what], i) => <li key={name} className="rv" style={{ '--i': i } as React.CSSProperties}><i><Icon d={JOBS[i]} /></i><div><b>{i === 1 || i === 2 ? <Lead to={topics?.[TOPIC_IDS[i - 1]].path}>{name}</Lead> : name}</b><span>{what}</span></div></li>)}</ul>
 
         <section className="sec sec--mid sec--film" id="film">
           <h2 className="rv">{lines(t.filmTitle)}</h2><p className="say rv">{t.filmSub}</p>
@@ -220,7 +219,7 @@ export default function Boncuk({ lang, t }: { lang: Tongue; t: Words }) {
           <div className="row rv"><a className="btn btn--blue btn--big" href="#install"><Icon d={ABOVE} />{t.toInstall}</a><a className="btn btn--big" href={SOURCE} target="_blank" rel="noreferrer">{t.source} ↗</a></div>
         </section>
       </main>
-      <footer className="low"><Word /><span>{NAME} · {t.footer}</span><a href={home}>{t.madeBy} Ramazan Doğan →</a></footer>
+      <footer className="low"><Word />{topics ? <span className="low__more">{TOPIC_IDS.map(id => <a key={id} href={topics[id].path}>{topics[id].name}</a>)}</span> : <span>{NAME} · {t.footer}</span>}<a href={home}>{t.madeBy} Ramazan Doğan →</a></footer>
       <Up name={t.up} />
     </div>
   );
