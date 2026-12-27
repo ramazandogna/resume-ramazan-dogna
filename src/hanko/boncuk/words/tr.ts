@@ -72,7 +72,7 @@ export const tr: Words = {
   open: ['Her satırı açık kaynak', 'MIT lisansı. Okuyun, kendiniz derleyin ya da değiştirin.', 'Kodu okuyun'],
   permitTitle: 'Önce sorar, nedenini söyler',
   permits: [['Ekran', 'başta, kaydetmek için'], ['Mikrofon', 'başta, sizi duymak için'], ['Kamera', 'yalnız kullanırsanız'], ['Belgeler', 'yalnız oraya kaydederken']],
-  local: ['Bilgisayarınızdan çıkmaz', 'Hesap yok, bulut yok, izleme yok. Parola yöneticilerinin gizli dediklerini hiç saklamaz.'],
+  local: ['Kayıtlarınız bilgisayarınızdan çıkmaz', 'Hesap yok, bulut yok. Boncuk günde bir kez isimsiz sayılır, kapatabilirsiniz. Parola yöneticilerinin gizli dediklerini hiç saklamaz.'],
   net: ['Günde bir kez internete çıkar', 'Yeni sürüm var mı diye bakar, küçük bir duyuru dosyası okur. Siz istemeden hiçbir şey kurmaz; ikisini de kapatabilirsiniz.'],
   langTitle: 'Sizin dilinizi konuşur',
   langSub: 'On iki dilin hepsi uygulamada. Kendi dilinizde kulağınızı tırmalayan bir söz varsa, düzeltmeniz için açık.',

@@ -72,7 +72,7 @@ export const es: Words = {
   open: ['Código abierto, línea a línea', 'Licencia MIT. Léelo, compílalo o cámbialo.', 'Leer el código'],
   permitTitle: 'Pregunta antes y dice por qué',
   permits: [['Pantalla', 'al principio, para grabarla'], ['Micrófono', 'al principio, para oírte'], ['Cámara', 'solo cuando la usas'], ['Documentos', 'solo cuando guardas ahí']],
-  local: ['Se queda en tu ordenador', 'Sin cuenta, sin nube, sin analíticas. Lo que un gestor de contraseñas marca como secreto nunca se guarda.'],
+  local: ['Tus grabaciones se quedan en tu ordenador', 'Sin cuenta, sin nube. Boncuk se cuenta una vez al día de forma anónima, y puedes desactivarlo. Lo que un gestor de contraseñas marca como secreto nunca se guarda.'],
   net: ['Se conecta una vez al día', 'Para ver si hay una versión nueva y leer un pequeño archivo de noticias. No instala nada si no lo pides, y ambas cosas se pueden apagar.'],
   langTitle: 'Habla tu idioma',
   langSub: 'Doce idiomas, todos en la app. Si una palabra suena mal en el tuyo, puedes corregirla.',

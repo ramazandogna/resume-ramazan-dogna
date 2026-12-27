@@ -72,7 +72,7 @@ export const de: Words = {
   open: ['Jede Zeile quelloffen', 'MIT-Lizenz. Lesen, selbst bauen oder ändern.', 'Code lesen'],
   permitTitle: 'Fragt zuerst und sagt, warum',
   permits: [['Bildschirm', 'am Anfang, für die Aufnahme'], ['Mikrofon', 'am Anfang, um Sie zu hören'], ['Kamera', 'nur wenn Sie sie nutzen'], ['Dokumente', 'nur wenn Sie dort sichern']],
-  local: ['Bleibt auf Ihrem Computer', 'Kein Konto, keine Cloud, keine Analyse. Was ein Passwortmanager als geheim markiert, wird nie behalten.'],
+  local: ['Aufnahmen bleiben auf Ihrem Computer', 'Kein Konto, keine Cloud. Boncuk wird einmal am Tag anonym gezählt, und Sie können das abschalten. Was ein Passwortmanager als geheim markiert, wird nie behalten.'],
   net: ['Einmal am Tag online', 'Um nach einer neuen Version zu sehen und eine kleine Nachrichtendatei zu lesen. Installiert wird nur, wenn Sie es sagen; beides lässt sich abschalten.'],
   langTitle: 'Spricht Ihre Sprache',
   langSub: 'Zwölf Sprachen, alle in der App. Klingt ein Wort in Ihrer falsch, können Sie es verbessern.',

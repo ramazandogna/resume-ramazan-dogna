@@ -15,6 +15,13 @@
       // The host also answers without https. Nobody should stay there.
       if (location.protocol === 'http:' && /(^|\.)ramazandogna\.com$/.test(location.hostname)) location.replace('https:' + location.href.slice(5));
     </script>
+    <script>
+      // Counts a download, and nothing about who it was.
+      addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href$=".dmg"], a[href$=".exe"]');
+        if (a && navigator.sendBeacon) navigator.sendBeacon('/api/count.php', JSON.stringify({ download: /dmg$/.test(a.href) ? 'mac' : 'win' }));
+      });
+    </script>
     <!--choose--><script>
       // The first page is in English. Whoever asks for another language goes on to it.
       (function () {

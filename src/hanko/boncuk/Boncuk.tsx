@@ -8,6 +8,7 @@ import Icon from './Icon';
 import { linkTo } from './address';
 import { HELLO, LANGUAGES, type Tongue, type Words } from './copy';
 import { DATE, FILES, NAME, SIZE, type System } from './release';
+import { NUMBERS } from './Numbers';
 import { TOPICS, TOPIC_IDS } from './topics';
 import { isLoud, listen, play, setLoud } from './sound';
 
@@ -219,7 +220,7 @@ export default function Boncuk({ lang, t }: { lang: Tongue; t: Words }) {
           <div className="row rv"><a className="btn btn--blue btn--big" href="#install"><Icon d={ABOVE} />{t.toInstall}</a><a className="btn btn--big" href={SOURCE} target="_blank" rel="noreferrer">{t.source} ↗</a></div>
         </section>
       </main>
-      <footer className="low"><Word />{topics ? <span className="low__more">{TOPIC_IDS.map(id => <a key={id} href={topics[id].path}>{topics[id].name}</a>)}</span> : <span>{NAME} · {t.footer}</span>}<a href={home}>{t.madeBy} Ramazan Doğan →</a></footer>
+      <footer className="low"><Word />{topics ? <span className="low__more">{TOPIC_IDS.map(id => <a key={id} href={topics[id].path}>{topics[id].name}</a>)}<a href={NUMBERS[lang]!.path}>{NUMBERS[lang]!.name}</a></span> : <span>{NAME} · {t.footer}</span>}<a href={home}>{t.madeBy} Ramazan Doğan →</a></footer>
       <Up name={t.up} />
     </div>
   );

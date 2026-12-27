@@ -6,6 +6,7 @@ import Boncuk from './Boncuk';
 import { LANGUAGES, type Tongue, type Words } from './copy';
 import { FILM } from './reel';
 import { DATE, FILES, VERSION } from './release';
+import Numbers, { NUMBERS } from './Numbers';
 import Topic from './Topic';
 import { TOPICS, TOPIC_IDS, type TopicId } from './topics';
 import { headOf, safe, sitemapOf } from '../seo';
@@ -62,7 +63,17 @@ function topic(lang: Tongue, id: TopicId) {
   return { path: w.path, lang, head, still: true, body: renderToStaticMarkup(<Topic id={id} lang={lang} t={wordsOf(lang)} />) };
 }
 
-export const pages = () => [...languages.map(home), ...written.flatMap(l => TOPIC_IDS.map(id => topic(l, id)))];
+const counted = Object.keys(NUMBERS) as Tongue[];
+const everywhere: [string, string][] = [...counted.map((l): [string, string] => [l, SITE + NUMBERS[l]!.path]), ['x-default', SITE + NUMBERS.en!.path]];
+
+function numbers(lang: Tongue) {
+  const w = NUMBERS[lang]!, url = SITE + w.path;
+  const data = { '@context': 'https://schema.org', '@type': 'WebPage', '@id': url, url, name: w.title, description: w.about, inLanguage: lang, about: { '@id': `${SITE}/#app` } };
+  const head = headOf({ site: SITE, name: 'Boncuk', url, title: w.title, about: w.about, image: `${SITE}/og.png`, imageAlt: 'Boncuk', locale: REGION[lang], otherLocales: counted.filter(l => l !== lang).map(l => REGION[l]), others: everywhere, data });
+  return { path: w.path, lang, head, still: true, body: renderToStaticMarkup(<Numbers lang={lang} />) };
+}
+
+export const pages = () => [...languages.map(home), ...written.flatMap(l => TOPIC_IDS.map(id => topic(l, id))), ...counted.map(numbers)];
 
 export const sitemap = () => sitemapOf([
   ...languages.map(lang => {
@@ -78,4 +89,5 @@ export const sitemap = () => sitemapOf([
     </video:video>` };
   }),
   ...written.flatMap(l => TOPIC_IDS.map(id => ({ url: SITE + TOPICS[l]![id].path, day: DATE, others: same(id) }))),
+  ...counted.map(l => ({ url: SITE + NUMBERS[l]!.path, day: DATE, others: everywhere })),
 ]);

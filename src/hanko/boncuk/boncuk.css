@@ -176,7 +176,7 @@ html[data-theme='dark']:has(.bk) { --paper: #0d1220; }
 .night__in { max-width: 1060px; margin: 0 auto; padding: 60px 0; display: grid; grid-template-columns: 1.500fr 1fr; column-gap: 40px; }
 .night__part { grid-column: 1; padding: 80px 0; min-height: 88svh; display: grid; align-content: center; scroll-margin-top: 20px; }
 .made { display: flex; align-items: center; gap: 10px; margin: 0 0 22px; font-size: 14.500px; color: var(--muted); } .made b { padding: 7px 13px; border-radius: 99px; font-size: 14px; font-weight: 640; color: #fff; background: rgb(229 96 77 / .22); box-shadow: inset 0 0 0 1px rgb(229 96 77 / .7), 0 0 26px rgb(229 96 77 / .35); }
-.nums { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, auto); gap: 14px 30px; justify-content: space-between; } .nums b { display: block; font-size: clamp(34px, 3.700vw, 50px); line-height: 1; font-weight: 680; letter-spacing: -.05em; white-space: nowrap; font-variant-numeric: tabular-nums; } .nums small { font-size: .46em; font-weight: 600; letter-spacing: -.02em; color: #9cc2ff; } .nums span { display: block; margin-top: 9px; max-width: 9.500em; font-size: 14px; line-height: 1.35; color: var(--muted); }
+.tally { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, auto); gap: 14px 30px; justify-content: space-between; } .tally b { display: block; font-size: clamp(34px, 3.700vw, 50px); line-height: 1; font-weight: 680; letter-spacing: -.05em; white-space: nowrap; font-variant-numeric: tabular-nums; } .tally small { font-size: .46em; font-weight: 600; letter-spacing: -.02em; color: #9cc2ff; } .tally span { display: block; margin-top: 9px; max-width: 9.500em; font-size: 14px; line-height: 1.35; color: var(--muted); }
 .fine { margin: 26px 0 0; font-size: 13px; color: #91a1d3; max-width: 46em; }
 .bk .night h2 span { background-image: linear-gradient(96deg, #9cc2ff, #fff 60%, #8fd4ff); }
 .night dl { margin: 46px 0 0; display: grid; gap: 22px; } .night dl > div { padding-inline-start: 20px; border-inline-start: 2px solid rgb(229 96 77 / .75); } .night dt { font-weight: 620; font-size: 18px; letter-spacing: -.02em; } .night dd { margin: 4px 0 0; color: var(--muted); max-width: 32em; }
@@ -218,7 +218,7 @@ html[data-theme='dark']:has(.bk) { --paper: #0d1220; }
 @media (max-width: 960px) {
   .cells { grid-template-columns: 1fr 1fr; } .cell, .cell--fps, .cell--voice { grid-column: auto; }
   .why, .faq, .hello { grid-template-columns: 1fr; gap: 36px; }
-  .nums { grid-template-columns: repeat(2, 1fr); }
+  .tally { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 1179px) { .jobs { margin: 0 28px; grid-template-columns: 1fr 1fr; } .jobs li:nth-child(3) { border-inline-start: 0; } .jobs li:nth-child(n+3) { border-top: 1px solid var(--line); } }
 @media (max-width: 700px) {
@@ -255,3 +255,15 @@ html[data-theme='dark']:has(.bk) { --paper: #0d1220; }
 .low__more { display: flex; flex-wrap: wrap; gap: 8px 20px; }
 .jobs a { color: inherit; } .jobs li:has(a) { transition: background .2s; } .jobs a::after { content: ''; position: absolute; inset: 0; } .jobs li:has(a) { position: relative; } .jobs li:has(a):hover b { color: var(--blue-2); }
 @media (max-width: 700px) { .topic .first { grid-template-columns: minmax(0, 1fr); padding-top: 104px; align-content: start; } .topic .first__text { grid-row: 1; } .hung__shot { width: min(100%, 340px); } .hung { margin-top: 24px; transform-origin: 50% -40px; } .hung::before { height: 46px; } .topic .top .btn--blue { display: none; } .topic .cell { min-height: 0; } }
+/* The page with the numbers */
+.census { padding-bottom: 80px; } .census__first { display: grid; justify-items: center; text-align: center; padding: 150px 24px 30px; } .census__first .hung::before { height: 90vh; }
+.census__first h1 { margin-top: 26px; font-size: clamp(34px, 4.400vw, 58px); } .census__big { display: grid; margin: 34px 0 0; font-size: 19px; color: var(--muted); }
+.census__big b { font-size: clamp(96px, 17vw, 220px); line-height: .9; letter-spacing: -.06em; font-weight: 650; color: var(--blue-2); font-variant-numeric: tabular-nums; }
+.census__small { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 30px; margin: 26px 0 0; color: var(--muted); } .census__small b { color: var(--ink); font-variant-numeric: tabular-nums; } .census__first .say { margin-top: 26px; }
+.census__lists { display: none; } .is-full .census__lists { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px 80px; width: min(1080px, 100% - 48px); margin: 50px auto 0; }
+.census__lists h2, .census__how h2 { font-size: 26px; letter-spacing: -.03em; } .census__lists small { color: var(--muted); } .census__lists ol { list-style: none; margin: 14px 0 34px; padding: 0; }
+.census__lists li { display: grid; grid-template-columns: 1fr auto; gap: 7px 16px; padding: 9px 0; } .census__lists li b { font-weight: 560; } .census__lists li span { color: var(--muted); font-variant-numeric: tabular-nums; }
+.census__lists li i { grid-column: 1 / -1; height: 5px; border-radius: 9px; width: calc(max(.012, var(--w)) * 100%); background: var(--blue-2); }
+.census__lands { display: flex; flex-wrap: wrap; gap: 6px 22px; } .census__lists .census__lands li { display: flex; gap: 7px; padding: 0; } .census__lands li i { display: none; }
+.census__how { width: min(720px, 100% - 48px); margin: 60px auto 0; color: var(--muted); } .census__how h2 { color: var(--ink); margin-bottom: 12px; } .census__how p { margin: 0 0 10px; line-height: 1.6; }
+@media (max-width: 700px) { .is-full .census__lists { grid-template-columns: minmax(0, 1fr); } .census__first { padding-top: 130px; } }

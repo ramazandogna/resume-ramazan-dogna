@@ -70,7 +70,7 @@ export const en = {
   open: ['Open source, every line', 'MIT licence. Read it, build it yourself, or change it.', 'Read the code'],
   permitTitle: 'Asks first, says why',
   permits: [['Screen', 'at the start, to record it'], ['Microphone', 'at the start, to hear you'], ['Camera', 'only when you use it'], ['Documents', 'only when you save there']],
-  local: ['Stays on your computer', 'No account, no cloud, no analytics. What a password manager marks as secret is never kept.'],
+  local: ['Recordings stay on your computer', 'No account, no cloud. Boncuk is counted once a day without your name, and you can turn that off. What a password manager marks as secret is never kept.'],
   net: ['Goes online once a day', 'To see whether there is a new version, and to read a small news file. Nothing is installed unless you say so, and both can be turned off.'],
   langTitle: 'Speaks your language',
   langSub: 'Twelve languages, all in the app. If a word sounds wrong in yours, it is open for you to correct.',
