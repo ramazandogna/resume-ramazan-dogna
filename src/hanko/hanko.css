@@ -317,6 +317,15 @@ h3 { margin: 0; }
 .card--live.is-passed .card__shot { box-shadow: 0 0 0 1px rgb(var(--lit) / .45), 0 30px 70px -30px rgb(var(--lit) / .8); }
 .pitch__mark { position: relative; } .card .pitch__mark img { width: clamp(70px, 8vw, 116px); height: auto; scale: 1 !important; }
 
+/* Vokalit: the slices of a measured voice stand up one by one */
+.card--vokalit { --lit: 226 60 34; }
+.card--vokalit .tag--product { background: linear-gradient(120deg, #ee5a3f, #c22d16); }
+.card--vokalit .pitch { background: radial-gradient(60% 90% at 24% 50%, rgb(74 86 96 / .6), transparent 70%), rgb(16 19 22 / .84); }
+.pitch__slices { width: clamp(130px, 16vw, 230px); height: auto; overflow: visible; }
+.slice { transform: scaleY(0); transform-origin: 0 0; transition: transform .3s; }
+.card--vokalit:is(.is-passed, :hover, :focus-within) .slice { transform: none; transition: transform .7s calc(.35s + var(--i) * 80ms) cubic-bezier(.2, .8, .2, 1); }
+@media (prefers-reduced-motion: reduce) { .card--vokalit .slice { transition: none !important; } }
+
 /* rei-kit: the frosted tiles of its hero, with the same steps. The frost is painted and not
    blurred: thirty live blurs under a thread that moves in every frame made the page stutter. */
 .card--rei-kit { --lit: 38 102 127; }

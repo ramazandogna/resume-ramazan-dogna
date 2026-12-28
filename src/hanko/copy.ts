@@ -89,16 +89,18 @@ const en = {
     open: 'Open',
     beta: 'Beta',
     source: 'Source',
-    menu: { boncuk: 'Screen and voice recorder', 'rei-kit': 'Vue design system', 'nihongo-grammar': 'Learn Japanese' },
+    menu: { boncuk: 'Screen and voice recorder', vokalit: 'A voice as a 3D form', 'rei-kit': 'Vue design system', 'nihongo-grammar': 'Learn Japanese' },
     all: 'All products',
     live: {
       'rei-kit': { tag: 'Design system', home: 'rei-kit.vercel.app', line: 'Change one attribute. Every surface follows.', facts: ['123 components', '4 materials', '10 palettes'], visit: 'Visit rei-kit' },
       boncuk: { tag: 'Product', home: 'boncuk.ramazandogna.com', line: 'One click, and it is recording.', facts: ['Screen', 'Voice', 'Render', 'v0.2'], visit: 'Visit Boncuk' },
+      vokalit: { tag: 'Research & art', home: 'vokalit.ramazandogna.com', line: 'Sound passes. Its form stays.', facts: ['Duration', 'Frequency', 'Level', 'Rust'], visit: 'Visit Vokalit' },
       'nihongo-grammar': { tag: 'App', home: 'reinihongo.vercel.app', line: 'Ten minutes, one section. The rest follows.', facts: ['Grammar', 'Kanji', 'JLPT N5–N3'], visit: 'Open reinihongo' }
     },
     blurbs: {
       'rei-kit': '123 accessible Vue 3 components. One attribute switches the material, another the palette, and every palette passes WCAG AA. Published to npm.',
       boncuk: 'A screen and voice recorder that hangs from the top of your screen as a glass eye. It also makes huge videos small. For Mac and Windows, open source, Rust and Tauri; v0.2 is out.',
+      vokalit: 'Measures the duration, frequency and level of a voice and gathers them in one 3D form, to edit, turn and print. Built on the sound sculpture research of Prof. Dr. Yusuf Kemal Kemaloğlu. A Rust engine that runs in the browser; the site is in Turkish.',
       'nihongo-grammar': 'The app I study Japanese with every day, JLPT N5 to N3. Furigana on every kanji, quizzes that bring a miss back until it sticks.',
       kakehashi: 'A Japanese course for Turkish speakers, in the order a school in Japan teaches: 86 days, 2,205 exam questions, access enforced in Postgres.',
       ethicall: 'Technical lead. Anonymous misconduct reports through a web form, AI chat, e-mail, an AI voice line and WhatsApp, under KVKK and the EU directive.',
@@ -218,16 +220,18 @@ const tr: typeof en = {
     open: 'Aç',
     beta: 'Beta',
     source: 'Kaynak',
-    menu: { boncuk: 'Ekran ve ses kaydedici', 'rei-kit': 'Vue tasarım sistemi', 'nihongo-grammar': 'Japonca öğrenme uygulaması' },
+    menu: { boncuk: 'Ekran ve ses kaydedici', vokalit: 'Sesten üç boyutlu biçim', 'rei-kit': 'Vue tasarım sistemi', 'nihongo-grammar': 'Japonca öğrenme uygulaması' },
     all: 'Tüm ürünler',
     live: {
       'rei-kit': { tag: 'Tasarım sistemi', home: 'rei-kit.vercel.app', line: 'Tek özniteliği değiştir, bütün yüzeyler uysun.', facts: ['123 bileşen', '4 malzeme', '10 palet'], visit: 'rei-kit’e git' },
       boncuk: { tag: 'Ürün', home: 'boncuk.ramazandogna.com', line: 'Tek dokunuş, kayıtta.', facts: ['Ekran', 'Ses', 'Render', 'v0.2'], visit: 'Boncuk’a git' },
+      vokalit: { tag: 'Araştırma ve sanat', home: 'vokalit.ramazandogna.com', line: 'Ses geçer. Biçimi kalır.', facts: ['Süre', 'Frekans', 'Şiddet', 'Rust'], visit: 'Vokalit’e git' },
       'nihongo-grammar': { tag: 'Uygulama', home: 'reinihongo.vercel.app', line: 'On dakika, bir bölüm. Gerisi gelir.', facts: ['Gramer', 'Kanji', 'JLPT N5–N3'], visit: 'reinihongo’yu aç' }
     },
     blurbs: {
       'rei-kit': '123 erişilebilir Vue 3 bileşeni. Bir öznitelik malzemeyi, diğeri paleti değiştiriyor; her palet WCAG AA’dan geçiyor. npm’de yayında.',
       boncuk: 'Ekranın tepesinden cam bir göz gibi sarkan ekran ve ses kaydedici. Koca videoları da küçültür. Mac ve Windows için, açık kaynak, Rust ve Tauri; v0.2 yayında.',
+      vokalit: 'Bir sesin süresini, frekansını ve şiddetini ölçer, üç boyutlu tek bir biçimde toplar; düzenlenir, çevrilir, basılır. Prof. Dr. Yusuf Kemal Kemaloğlu’nun ses heykeli araştırmasına dayanır. Rust motoru tarayıcıda çalışır.',
       'nihongo-grammar': 'Her gün Japonca çalıştığım uygulama, JLPT N5’ten N3’e. Her kanjide furigana; yanlışı oturana kadar geri getiren testler.',
       kakehashi: 'Türkçe konuşanlar için, Japonya’daki bir okulun öğrettiği sırayla ilerleyen Japonca kursu: 86 gün, 2.205 sınav sorusu, erişim kontrolü Postgres’te.',
       ethicall: 'Teknik lider. Web formu, AI sohbet, e-posta, AI sesli hat ve WhatsApp üzerinden anonim etik ihlal bildirimi; KVKK ve AB direktifine uygun.',

@@ -7,13 +7,15 @@ import reiLogo from '../assets/apps/rei-kit.svg';
 import nihongoIcon from '../assets/apps/reinihongo-icon.svg';
 import nihongoLogo from '../assets/apps/reinihongo.svg';
 import boncukLogo from '../assets/boncuk/logo.svg';
+import vokalitLogo from '../assets/vokalit/logo.svg';
 import Dots from './Dots';
 import Rirekisho from './Rirekisho';
+import Slices from './Slices';
 import { startThread } from './thread';
 
 const ALL = [...projectsData, ...aiProjectsData];
 const byId = (id: string) => ALL.find(p => p.id === id)!;
-const MAIN = ['rei-kit', 'boncuk', 'nihongo-grammar', 'kakehashi', 'ethicall', 'lugu', 'rirekisho-maker', 'around-the-table', 'around-the-table-site'];
+const MAIN = ['rei-kit', 'boncuk', 'vokalit', 'nihongo-grammar', 'kakehashi', 'ethicall', 'lugu', 'rirekisho-maker', 'around-the-table', 'around-the-table-site'];
 const MORE = ['hibi', 'kakei', 'interview-os', 'pixel-powerpoint', 'rakun-medya', 'sonic-sculpt', 'local-sales-system', 'scrape-and-compare', 'marketplace'];
 const ON_REI = new Set(['nihongo-grammar', 'kakehashi', 'rirekisho-maker', 'around-the-table-site', 'hibi', 'kakei']);
 const AI = new Set(aiProjectsData.map(p => p.id));
@@ -85,15 +87,16 @@ const TILES = Array.from({ length: 30 }, (_, i) => ({ '--d': `${.75 + ((i * 7) %
 const LAYERS: Record<LiveId, ReactNode> = {
   'rei-kit': <span className="pitch__mark"><img src={reiLogo} alt="" /></span>,
   boncuk: <span className="pitch__bead"><img src={boncukLogo} alt="" /></span>,
+  vokalit: <Slices />,
   'nihongo-grammar': <><Dots /><span className="pitch__mark"><img src={nihongoLogo} alt="" /></span></>
 };
 /** The products with a site of their own, as the menu shows them. */
-const MENU: [LiveId, string][] = [['boncuk', boncukLogo], ['rei-kit', reiLogo], ['nihongo-grammar', nihongoIcon]];
+const MENU: [LiveId, string][] = [['boncuk', boncukLogo], ['vokalit', vokalitLogo], ['rei-kit', reiLogo], ['nihongo-grammar', nihongoIcon]];
 const isLive = (id: string): id is LiveId => id in LAYERS;
 
 /** A product with a site of its own, so its card behaves like one: when the red thread ties
  *  its knot, something of the product comes over the picture. The bead drops on its cord,
- *  the frosted tiles of rei-kit clear, the picture of reinihongo turns into its dots. */
+ *  the frosted tiles of rei-kit clear, the slices of Vokalit stand up, the picture of reinihongo turns into its dots. */
 function Live({ id, t, boncuk }: { id: LiveId; t: Copy; boncuk: string }) {
   const p = byId(id), b = t.products.live[id], [name, sub] = p.title.split(' — ');
   // Boncuk belongs to this site and opens in its place, in the same language and theme.
@@ -223,7 +226,7 @@ function Products({ t, boncuk, here, toSection }: { t: Copy; boncuk: string; her
           const p = byId(id), name = p.title.split(' — ')[0];
           return <a key={id} style={{ '--i': i } as CSSProperties} href={id === 'boncuk' ? boncuk : p.linkUrl} target="_blank" rel="noreferrer" onClick={close}><img src={icon} alt="" /><strong>{name}</strong><span>{t.products.menu[id]}</span><i aria-hidden>↗</i></a>;
         })}
-        <a className="apps__all" style={{ '--i': 3 } as CSSProperties} href="#products" onClick={go}>{t.products.all} ↓</a>
+        <a className="apps__all" style={{ '--i': MENU.length } as CSSProperties} href="#products" onClick={go}>{t.products.all} ↓</a>
       </Popover>
     </div>
   );

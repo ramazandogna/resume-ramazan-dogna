@@ -6,6 +6,7 @@ import kakeiShot from '../assets/apps/cv-kakei-ss.webp';
 import localSalesShot from '../assets/apps/cv-local-sale-system.webp';
 import marketplaceShot from '../assets/apps/cv-online-sales.webp';
 import boncukShot from '../assets/boncuk/card.webp';
+import vokalitShot from '../assets/vokalit/card.webp';
 import reiKitShot from '../assets/apps/cv-rei-kit-ss.webp';
 import scrapeShot from '../assets/apps/cv-scrape-and-compare.webp';
 import luguShot from '../assets/apps/cv-lugu-learn.webp';
@@ -207,6 +208,21 @@ export const projectsData: Project[] = [
       { name: 'TypeScript', variant: 'blue' },
       { name: 'ScreenCaptureKit', variant: 'gray' },
       { name: 'macOS', variant: 'gray' }
+    ]
+  },
+  {
+    id: 'vokalit',
+    title: 'Vokalit — Voice to 3D Form, for Research and Art',
+    image: vokalitShot,
+    description:
+      'Measures the duration, frequency and level of a voice and gathers them in one three-dimensional form that can be edited, turned and printed. Built on the sound sculpture research of Prof. Dr. Yusuf Kemal Kemaloğlu. One Rust core serves the browser through WebAssembly and WebGL 2, the Mac app through Tauri 2, and a command line with an HTTP server. The recording never leaves the computer.',
+    linkText: 'See the page',
+    linkUrl: 'https://vokalit.ramazandogna.com/',
+    technologies: [
+      { name: 'Rust', variant: 'black' },
+      { name: 'WebAssembly', variant: 'blue' },
+      { name: 'WebGL 2', variant: 'gray' },
+      { name: 'Tauri 2', variant: 'yellow' }
     ]
   },
   {
