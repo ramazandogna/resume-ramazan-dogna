@@ -1,6 +1,6 @@
 /** The version that the page offers. This is the only place to change for a new one; the
  *  build takes the file from boncuk/public and stops when it is not there. */
-export const VERSION = '0.4.1';
+export const VERSION = '0.5.0';
 /** What people read: `v0.2`. The last number shows only when it is not zero. */
 export const NAME = `v${VERSION.replace(/\.0$/, '')}`;
 export const DATE = '2026-12-28';
