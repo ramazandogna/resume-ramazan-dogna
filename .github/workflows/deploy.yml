@@ -1,0 +1,73 @@
+name: Deploy
+
+# Never runs by itself. `pnpm run deploy:cv` and `pnpm run deploy:boncuk` start it.
+on:
+  workflow_dispatch:
+    inputs:
+      site:
+        description: Which site
+        type: choice
+        options: [cv, boncuk]
+        required: true
+      dry_run:
+        description: Only list what would change on the server
+        type: boolean
+        default: true
+
+run-name: Deploy ${{ inputs.site }}${{ inputs.dry_run && ' (dry run)' || '' }}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ inputs.site }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OUT: ${{ inputs.site == 'boncuk' && 'dist-boncuk' || 'dist' }}
+      ADDRESS: ${{ inputs.site == 'boncuk' && 'https://boncuk.ramazandogna.com/' || 'https://ramazandogna.com/' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with: { version: 10 }
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+
+      - name: Take the app from its release
+        if: inputs.site == 'boncuk'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/boncuk-files.sh
+
+      - run: pnpm ${{ inputs.site == 'boncuk' && 'build:boncuk' || 'build' }}
+      - run: test -s "$OUT/index.html" && test -s "$OUT/sitemap.xml"
+
+      # It deletes only what it uploaded itself before. Never set `dangerous-clean-slate`:
+      # that empties public_html together with the other sites, whatever `exclude` says.
+      - uses: SamKirkland/FTP-Deploy-Action@3a9c65ae0fc12ac924ccef8afc26941cc43aad0b # v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          # The host refuses encrypted FTP. Change this to ftps when it no longer does.
+          protocol: ftp
+          local-dir: ./${{ env.OUT }}/
+          server-dir: ${{ inputs.site == 'boncuk' && './boncuk/' || './' }}
+          dry-run: ${{ inputs.dry_run }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            boncuk/**
+            vokalit/**
+            .well-known/**
+            cgi-bin/**
+
+      - name: Look at the site
+        if: ${{ !inputs.dry_run }}
+        run: curl -fsS --retry 3 "$ADDRESS" | cmp - "$OUT/index.html"

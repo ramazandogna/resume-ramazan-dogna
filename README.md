@@ -34,14 +34,19 @@ pnpm dev
 
 ## Build & Publish
 
-Two sites come from this repository. Upload what is inside each folder to the root of its address.
+Nothing is published by a push. One command builds a site on GitHub, sends it to the server and waits for the result:
 
-| Address | Command | Folder |
+| Address | Command | Folder on the server |
 | --- | --- | --- |
-| ramazandogna.com | `pnpm build` | `dist` |
-| boncuk.ramazandogna.com | `pnpm build:boncuk` | `dist-boncuk` |
+| ramazandogna.com | `pnpm run deploy:cv` | `public_html` |
+| boncuk.ramazandogna.com | `pnpm run deploy:boncuk` | `public_html/boncuk` |
+| vokalit.ramazandogna.com | `pnpm run deploy:vokalit` | `public_html/vokalit` |
 
-The Boncuk site carries the app itself. For a new version, run `scripts/release.sh` in the boncuk project, copy `target/release-files/Boncuk_<version>_universal.dmg` to `boncuk/public`, and change `src/hanko/boncuk/release.ts`. Do the same with `Boncuk_<version>_x64-setup.exe` for Windows. The build stops when one of them is missing. `Boncuk_<version>_universal.app.tar.gz` and `latest.json` go there too: copies of Boncuk that cannot reach GitHub update from them. In this copy of `latest.json` the addresses are those of the site.
+Add `--dry-run` to only list what would change. GitHub builds its own `main`, so commit and push first; the command stops when something is missing there. It needs `gh`, signed in, and Vokalit has to be in the folder next to this one. The server and its password are secrets of the two repositories: `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`. The steps are in `.github/workflows/deploy.yml`.
+
+To look at a build here: `pnpm build` writes `dist`, and `pnpm build:boncuk` writes `dist-boncuk`.
+
+The Boncuk site carries the app itself, taken from the release on GitHub (`scripts/boncuk-files.sh`). For a new version, run `scripts/release.sh` in the boncuk project, put the `.dmg`, the `.app.tar.gz`, the `.exe` and `latest.json` into a release with the tag `v<version>`, and change `src/hanko/boncuk/release.ts`. Copies of Boncuk that cannot reach GitHub update from the site, so the script changes the addresses in its `latest.json` to those of the site.
 
 `boncuk/public/api/count.php` counts people and downloads for `/stats/` and `/tr/sayilar/`. It needs PHP 7.4 or newer and keeps its numbers in `boncuk-numbers`, next to `public_html`. Never delete that folder when you upload the site.
 

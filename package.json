@@ -7,6 +7,9 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "build:boncuk": "tsc -b && vite build -c vite.boncuk.config.ts",
+    "deploy:cv": "scripts/deploy.sh cv",
+    "deploy:boncuk": "scripts/deploy.sh boncuk",
+    "deploy:vokalit": "scripts/deploy.sh vokalit",
     "lint": "eslint .",
     "preview": "vite preview",
     "write": "prettier --write ."
