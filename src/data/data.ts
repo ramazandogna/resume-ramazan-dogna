@@ -1,6 +1,6 @@
 import { appShotPlaceholders } from '../assets/apps/placeholders';
 import aroundTheTableShot from '../assets/apps/cv-around-the-table-ss.webp';
-import hibiShot from '../assets/apps/cv-hibi.webp';
+import hibiShot from '../assets/hibi/card.webp';
 import kakehashiShot from '../assets/apps/cv-kakehashi.webp';
 import kakeiShot from '../assets/apps/cv-kakei-ss.webp';
 import localSalesShot from '../assets/apps/cv-local-sale-system.webp';
@@ -269,15 +269,14 @@ export const projectsData: Project[] = [
   },
   {
     id: 'hibi',
-    title: 'Hibi — Habit & Mood Tracker (PWA)',
+    title: 'Hibi — Habit & Mood Tracker for Every Screen',
     image: hibiShot,
-    imageBlur: appShotPlaceholders['cv-hibi'],
     description:
       'ひび ("days") — a habit and mood tracker built around three kinds of habit (build, quit, and a 1–5 scale), where every mark can carry a note and the year reads back as a 365-square heatmap. An installable, offline-capable PWA on Vue 3 and Supabase (Postgres + RLS), in four languages, with morning and evening Web Push reminders delivered by a scheduled Postgres job calling an Edge Function — so they arrive with every tab closed.',
-    linkText: 'View on GitHub',
-    linkUrl: 'https://github.com/ramazandogna/hibi',
-    demoText: 'Live app',
-    demoUrl: 'https://hibi-habit.vercel.app',
+    linkText: 'See the page',
+    linkUrl: 'https://hibi-habit.vercel.app/',
+    demoText: 'GitHub',
+    demoUrl: 'https://github.com/ramazandogna/hibi',
     technologies: [
       { name: 'Vue 3', variant: 'lite-green' },
       { name: 'TypeScript', variant: 'blue' },

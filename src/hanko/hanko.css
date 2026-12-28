@@ -326,6 +326,19 @@ h3 { margin: 0; }
 .card--vokalit:is(.is-passed, :hover, :focus-within) .slice { transform: none; transition: transform .7s calc(.35s + var(--i) * 80ms) cubic-bezier(.2, .8, .2, 1); }
 @media (prefers-reduced-motion: reduce) { .card--vokalit .slice { transition: none !important; } }
 
+/* Hibi: seven weeks of days fill one by one, then those that make 日 are left lit */
+.card--hibi { --lit: 60 150 140; --day-0: #67c090; --day-1: #e4685c; --day-2: #4d9fbd; }
+.card--hibi .tag--product { background: radial-gradient(130% 190% at 24% -40%, #7fa9b8, #26667f 42%, #123a55 86%); }
+.card--hibi .pitch { background: radial-gradient(60% 90% at 24% 50%, rgb(38 102 127 / .75), transparent 70%), rgb(5 17 26 / .84); }
+.pitch__days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; width: clamp(112px, 13vw, 190px); }
+.pitch__days i { position: relative; aspect-ratio: 1; scale: 0; transition: scale .3s; }
+.pitch__days i::before, .pitch__days .is-sign::after { content: ''; position: absolute; inset: 0; border-radius: 31%; background: var(--day); transition: opacity .3s; }
+.pitch__days .is-sign::after { background: #fff; opacity: 0; box-shadow: 0 0 14px rgb(160 225 215 / .6); }
+.card--hibi:is(.is-passed, :hover, :focus-within) .pitch__days i { scale: 1; transition: scale .42s calc(.35s + var(--i) * 28ms) cubic-bezier(.3, 1.25, .4, 1); }
+.card--hibi:is(.is-passed, :hover, :focus-within) .pitch__days i:not(.is-sign)::before { opacity: .34; transition: opacity .8s 2.1s; }
+.card--hibi:is(.is-passed, :hover, :focus-within) .pitch__days .is-sign::after { opacity: 1; transition: opacity .6s calc(2.1s + var(--i) * 10ms); }
+@media (prefers-reduced-motion: reduce) { .card--hibi .pitch__days i, .card--hibi .pitch__days i::before, .card--hibi .pitch__days i::after { transition: none !important; } }
+
 /* rei-kit: the frosted tiles of its hero, with the same steps. The frost is painted and not
    blurred: thirty live blurs under a thread that moves in every frame made the page stutter. */
 .card--rei-kit { --lit: 38 102 127; }
