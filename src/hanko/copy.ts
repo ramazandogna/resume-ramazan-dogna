@@ -89,14 +89,15 @@ const en = {
     open: 'Open',
     beta: 'Beta',
     source: 'Source',
-    menu: { boncuk: 'Screen and voice recorder', vokalit: 'A voice as a 3D form', hibi: 'Habit and mood tracker', 'rei-kit': 'Vue design system', 'nihongo-grammar': 'Learn Japanese' },
+    menu: { boncuk: 'Screen and voice recorder', vokalit: 'A voice as a 3D form', hibi: 'Habit and mood tracker', 'rei-kit': 'Vue design system', 'nihongo-grammar': 'Learn Japanese', kakei: 'Income and expense ledger' },
     all: 'All products',
     live: {
       'rei-kit': { tag: 'Design system', home: 'rei-kit.vercel.app', line: 'Change one attribute. Every surface follows.', facts: ['123 components', '4 materials', '10 palettes'], visit: 'Visit rei-kit' },
       boncuk: { tag: 'Product', home: 'boncuk.ramazandogna.com', line: 'One click, and it is recording.', facts: ['Screen', 'Voice', 'Render', 'v0.2'], visit: 'Visit Boncuk' },
       vokalit: { tag: 'Research & art', home: 'vokalit.ramazandogna.com', line: 'Sound passes. Its form stays.', facts: ['Duration', 'Frequency', 'Level', 'Rust'], visit: 'Visit Vokalit' },
       hibi: { tag: 'App', home: 'hibi-habit.vercel.app', line: 'Days\u00a0go\u00a0by. Hibi keeps\u00a0them.', facts: ['Build', 'Quit', 'Rate', 'Free'], visit: 'Visit Hibi' },
-      'nihongo-grammar': { tag: 'App', home: 'reinihongo.vercel.app', line: 'Ten minutes, one section. The rest follows.', facts: ['Grammar', 'Kanji', 'JLPT N5–N3'], visit: 'Open reinihongo' }
+      'nihongo-grammar': { tag: 'App', home: 'reinihongo.vercel.app', line: 'Ten minutes, one section. The rest follows.', facts: ['Grammar', 'Kanji', 'JLPT N5–N3'], visit: 'Open reinihongo' },
+      kakei: { tag: 'App', home: 'kakei-money.vercel.app', line: '¥10,000 →\u00a0¥8,000. 20%\u00a0less.', facts: ['In', 'Out', 'Monthly', 'Free'], visit: 'Visit Kakei' }
     },
     blurbs: {
       'rei-kit': '123 accessible Vue 3 components. One attribute switches the material, another the palette, and every palette passes WCAG AA. Published to npm.',
@@ -104,6 +105,7 @@ const en = {
       vokalit: 'Measures the duration, frequency and level of a voice and gathers them in one 3D form, to edit, turn and print. Built on the sound sculpture research of Prof. Dr. Yusuf Kemal Kemaloğlu. A Rust engine that runs in the browser; the site is in Turkish.',
       hibi: 'Each day is a square, and 365 of them are your year. Mark what you build, what you quit and how you feel, with a note beside it. Four languages, two reminders a day, on every screen, and all of it free.',
       'nihongo-grammar': 'The app I study Japanese with every day, JLPT N5 to N3. Furigana on every kanji, quizzes that bring a miss back until it sticks.',
+      kakei: 'Write down what came in and what went out; at the end of the month Kakei tells you what changed since the last. Rent and salary are typed once. Five currencies, four languages, on every screen, and all of it free.',
       kakehashi: 'A Japanese course for Turkish speakers, in the order a school in Japan teaches: 86 days, 2,205 exam questions, access enforced in Postgres.',
       ethicall: 'Technical lead. Anonymous misconduct reports through a web form, AI chat, e-mail, an AI voice line and WhatsApp, under KVKK and the EU directive.',
       lugu: 'English coaching for learners aged 10–16, used by a real coach and real students. Claude drafts the lessons, the coach approves them.',
@@ -113,7 +115,6 @@ const en = {
     } as Record<string, string>,
     moreTitle: 'More work',
     more: {
-      kakei: 'personal finance tracker',
       'interview-os': 'interview trainer, 292 questions',
       'pixel-powerpoint': 'a pixel-art talk, given in Japanese',
       'rakun-medya': 'agency website',
@@ -221,14 +222,15 @@ const tr: typeof en = {
     open: 'Aç',
     beta: 'Beta',
     source: 'Kaynak',
-    menu: { boncuk: 'Ekran ve ses kaydedici', vokalit: 'Sesten üç boyutlu biçim', hibi: 'Alışkanlık ve ruh hâli takibi', 'rei-kit': 'Vue tasarım sistemi', 'nihongo-grammar': 'Japonca öğrenme uygulaması' },
+    menu: { boncuk: 'Ekran ve ses kaydedici', vokalit: 'Sesten üç boyutlu biçim', hibi: 'Alışkanlık ve ruh hâli takibi', 'rei-kit': 'Vue tasarım sistemi', 'nihongo-grammar': 'Japonca öğrenme uygulaması', kakei: 'Gelir ve gider defteri' },
     all: 'Tüm ürünler',
     live: {
       'rei-kit': { tag: 'Tasarım sistemi', home: 'rei-kit.vercel.app', line: 'Tek özniteliği değiştir, bütün yüzeyler uysun.', facts: ['123 bileşen', '4 malzeme', '10 palet'], visit: 'rei-kit’e git' },
       boncuk: { tag: 'Ürün', home: 'boncuk.ramazandogna.com', line: 'Tek dokunuş, kayıtta.', facts: ['Ekran', 'Ses', 'Render', 'v0.2'], visit: 'Boncuk’a git' },
       vokalit: { tag: 'Araştırma ve sanat', home: 'vokalit.ramazandogna.com', line: 'Ses geçer. Biçimi kalır.', facts: ['Süre', 'Frekans', 'Şiddet', 'Rust'], visit: 'Vokalit’e git' },
       hibi: { tag: 'Uygulama', home: 'hibi-habit.vercel.app', line: 'Günler geçer. Hibi’de kalır.', facts: ['Kazan', 'Bırak', 'Puanla', 'Ücretsiz'], visit: 'Hibi’ye git' },
-      'nihongo-grammar': { tag: 'Uygulama', home: 'reinihongo.vercel.app', line: 'On dakika, bir bölüm. Gerisi gelir.', facts: ['Gramer', 'Kanji', 'JLPT N5–N3'], visit: 'reinihongo’yu aç' }
+      'nihongo-grammar': { tag: 'Uygulama', home: 'reinihongo.vercel.app', line: 'On dakika, bir bölüm. Gerisi gelir.', facts: ['Gramer', 'Kanji', 'JLPT N5–N3'], visit: 'reinihongo’yu aç' },
+      kakei: { tag: 'Uygulama', home: 'kakei-money.vercel.app', line: '¥10.000 →\u00a0¥8.000. %20\u00a0daha\u00a0az.', facts: ['Gelir', 'Gider', 'Her ay', 'Ücretsiz'], visit: 'Kakei’ye git' }
     },
     blurbs: {
       'rei-kit': '123 erişilebilir Vue 3 bileşeni. Bir öznitelik malzemeyi, diğeri paleti değiştiriyor; her palet WCAG AA’dan geçiyor. npm’de yayında.',
@@ -236,6 +238,7 @@ const tr: typeof en = {
       vokalit: 'Bir sesin süresini, frekansını ve şiddetini ölçer, üç boyutlu tek bir biçimde toplar; düzenlenir, çevrilir, basılır. Prof. Dr. Yusuf Kemal Kemaloğlu’nun ses heykeli araştırmasına dayanır. Rust motoru tarayıcıda çalışır.',
       hibi: 'Her gün bir kare, 365 kare senin yılın. Kazandığını, bıraktığını ve nasıl hissettiğini işaretle, yanına bir not bırak. Dört dil, günde iki bildirim, her ekranda; hepsi ücretsiz.',
       'nihongo-grammar': 'Her gün Japonca çalıştığım uygulama, JLPT N5’ten N3’e. Her kanjide furigana; yanlışı oturana kadar geri getiren testler.',
+      kakei: 'Ne girdi, ne çıktı, yaz; ay sonunda Kakei geçen aya göre neyin değiştiğini söyler. Kira ve maaş bir kez yazılır. Beş para birimi, dört dil, her ekranda; hepsi ücretsiz.',
       kakehashi: 'Türkçe konuşanlar için, Japonya’daki bir okulun öğrettiği sırayla ilerleyen Japonca kursu: 86 gün, 2.205 sınav sorusu, erişim kontrolü Postgres’te.',
       ethicall: 'Teknik lider. Web formu, AI sohbet, e-posta, AI sesli hat ve WhatsApp üzerinden anonim etik ihlal bildirimi; KVKK ve AB direktifine uygun.',
       lugu: '10–16 yaş için İngilizce koçluk platformu; gerçek bir koç ve gerçek öğrencilerle kullanımda. Dersleri Claude hazırlıyor, koç onaylıyor.',
@@ -245,7 +248,6 @@ const tr: typeof en = {
     },
     moreTitle: 'Diğer işler',
     more: {
-      kakei: 'kişisel bütçe takibi',
       'interview-os': 'mülakat çalıştırıcı, 292 soru',
       'pixel-powerpoint': 'Japonca verdiğim piksel sanatlı sunum',
       'rakun-medya': 'ajans web sitesi',

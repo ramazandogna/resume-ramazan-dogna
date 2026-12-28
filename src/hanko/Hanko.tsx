@@ -8,7 +8,9 @@ import nihongoIcon from '../assets/apps/reinihongo-icon.svg';
 import nihongoLogo from '../assets/apps/reinihongo.svg';
 import boncukLogo from '../assets/boncuk/logo.svg';
 import hibiLogo from '../assets/hibi/logo.svg';
+import kakeiLogo from '../assets/kakei/logo.svg';
 import vokalitLogo from '../assets/vokalit/logo.svg';
+import Coins from './Coins';
 import Days from './Days';
 import Dots from './Dots';
 import Rirekisho from './Rirekisho';
@@ -17,8 +19,8 @@ import { startThread } from './thread';
 
 const ALL = [...projectsData, ...aiProjectsData];
 const byId = (id: string) => ALL.find(p => p.id === id)!;
-const MAIN = ['rei-kit', 'boncuk', 'vokalit', 'hibi', 'nihongo-grammar', 'kakehashi', 'ethicall', 'lugu', 'rirekisho-maker', 'around-the-table', 'around-the-table-site'];
-const MORE = ['kakei', 'interview-os', 'pixel-powerpoint', 'rakun-medya', 'sonic-sculpt', 'local-sales-system', 'scrape-and-compare', 'marketplace'];
+const MAIN = ['rei-kit', 'boncuk', 'vokalit', 'hibi', 'nihongo-grammar', 'kakei', 'kakehashi', 'ethicall', 'lugu', 'rirekisho-maker', 'around-the-table', 'around-the-table-site'];
+const MORE = ['interview-os', 'pixel-powerpoint', 'rakun-medya', 'sonic-sculpt', 'local-sales-system', 'scrape-and-compare', 'marketplace'];
 const ON_REI = new Set(['nihongo-grammar', 'kakehashi', 'rirekisho-maker', 'around-the-table-site', 'hibi', 'kakei']);
 const AI = new Set(aiProjectsData.map(p => p.id));
 
@@ -50,6 +52,8 @@ const boncukUrl = (lang: PageLang, theme: string) => `${byId('boncuk').linkUrl!.
 
 /** Hibi is in Turkish at its root and in English at /en. */
 const hibiUrl = (lang: PageLang) => `${byId('hibi').linkUrl!.replace(/\/$/, '')}/${lang === 'tr' ? '' : 'en'}`;
+/** Kakei too. */
+const kakeiUrl = (lang: PageLang) => `${byId('kakei').linkUrl!.replace(/\/$/, '')}/${lang === 'tr' ? '' : 'en'}`;
 /** The products whose pages lead back to this site. They open in its place, in the same language. */
 type Own = Partial<Record<LiveId, string>>;
 
@@ -96,15 +100,16 @@ const LAYERS: Record<LiveId, ReactNode> = {
   boncuk: <span className="pitch__bead"><img src={boncukLogo} alt="" /></span>,
   vokalit: <Slices />,
   hibi: <Days />,
-  'nihongo-grammar': <><Dots /><span className="pitch__mark"><img src={nihongoLogo} alt="" /></span></>
+  'nihongo-grammar': <><Dots /><span className="pitch__mark"><img src={nihongoLogo} alt="" /></span></>,
+  kakei: <Coins />
 };
 /** The products with a site of their own, as the menu shows them. */
-const MENU: [LiveId, string][] = [['boncuk', boncukLogo], ['vokalit', vokalitLogo], ['hibi', hibiLogo], ['rei-kit', reiLogo], ['nihongo-grammar', nihongoIcon]];
+const MENU: [LiveId, string][] = [['boncuk', boncukLogo], ['vokalit', vokalitLogo], ['hibi', hibiLogo], ['rei-kit', reiLogo], ['nihongo-grammar', nihongoIcon], ['kakei', kakeiLogo]];
 const isLive = (id: string): id is LiveId => id in LAYERS;
 
 /** A product with a site of its own, so its card behaves like one: when the red thread ties
  *  its knot, something of the product comes over the picture. The bead drops on its cord,
- *  the frosted tiles of rei-kit clear, the slices of Vokalit stand up, the days of Hibi fill, the picture of reinihongo turns into its dots. */
+ *  the frosted tiles of rei-kit clear, the slices of Vokalit stand up, the days of Hibi fill, the coins of Kakei fall into their months, the picture of reinihongo turns into its dots. */
 function Live({ id, t, own }: { id: LiveId; t: Copy; own: Own }) {
   const p = byId(id), b = t.products.live[id], [name, sub] = p.title.split(' — ');
   const home = own[id], to = home ? { href: home } : { href: p.linkUrl, target: '_blank', rel: 'noreferrer' };
@@ -231,7 +236,8 @@ function Products({ t, own, here, toSection }: { t: Copy; own: Own; here: boolea
       <Popover open={open} onClose={close} className="apps__menu">
         {MENU.map(([id, icon], i) => {
           const p = byId(id), name = p.title.split(' — ')[0];
-          return <a key={id} style={{ '--i': i } as CSSProperties} href={own[id] ?? p.linkUrl} target="_blank" rel="noreferrer" onClick={close}><img src={icon} alt="" /><strong>{name}</strong><span>{t.products.menu[id]}</span><i aria-hidden>↗</i></a>;
+          const home = own[id], to = home ? { href: home } : { href: p.linkUrl, target: '_blank', rel: 'noreferrer' };
+          return <a key={id} style={{ '--i': i } as CSSProperties} {...to} onClick={close}><img src={icon} alt="" /><strong>{name}</strong><span>{t.products.menu[id]}</span><i aria-hidden>{home ? '→' : '↗'}</i></a>;
         })}
         <a className="apps__all" style={{ '--i': MENU.length } as CSSProperties} href="#products" onClick={go}>{t.products.all} ↓</a>
       </Popover>
@@ -242,7 +248,7 @@ function Products({ t, own, here, toSection }: { t: Copy; own: Own; here: boolea
 export default function Hanko({ start }: { start: PageLang }) {
   const [lang, text, setLang] = useLang(start);
   const here = useHere(), [chosen, toggleTheme] = useTheme(), theme = here ? chosen : 'light';
-  const ja = lang === 'ja', t = COPY[text], own: Own = { boncuk: boncukUrl(lang, theme), hibi: hibiUrl(lang) };
+  const ja = lang === 'ja', t = COPY[text], own: Own = { boncuk: boncukUrl(lang, theme), hibi: hibiUrl(lang), kakei: kakeiUrl(lang) };
   // From the Japanese CV, a section link returns to the site and scrolls there.
   const toSection = (k: string) => (e: ReactMouseEvent) => {
     if (!ja) return;

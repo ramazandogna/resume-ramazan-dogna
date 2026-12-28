@@ -339,6 +339,23 @@ h3 { margin: 0; }
 .card--hibi:is(.is-passed, :hover, :focus-within) .pitch__days .is-sign::after { opacity: 1; transition: opacity .6s calc(2.1s + var(--i) * 10ms); }
 @media (prefers-reduced-motion: reduce) { .card--hibi .pitch__days i, .card--hibi .pitch__days i::before, .card--hibi .pitch__days i::after { transition: none !important; } }
 
+/* Kakei: coins fall into twelve months, the last gives two back, and the sentence of the app is lit */
+.card--kakei { --lit: 58 168 120; }
+.card--kakei .tag--product { background: radial-gradient(130% 190% at 24% -40%, #6fae97, #1d6b5a 42%, #0a3a38 86%); }
+.card--kakei .pitch { background: radial-gradient(60% 90% at 24% 55%, rgb(29 107 90 / .75), transparent 70%), rgb(4 18 19 / .86); }
+.pitch__coins { width: clamp(112px, 12.5vw, 190px); height: auto; overflow: visible; }
+.card--kakei .pitch__say b { font-size: clamp(18px, 1.7vw, 25px); line-height: 1.14; font-variant-numeric: tabular-nums; }
+.coin { --face: #a8574c; --edge: #6d332b; opacity: 0; transform: translateY(-150px); transition: opacity .3s, transform .3s; }
+.coin path { fill: var(--edge); } .coin ellipse { fill: var(--face); stroke: rgb(255 255 255 / .28); stroke-width: .7; }
+.coin--before { --face: #f0705c; --edge: #a83c2c; }
+.coin--now, .coin--saved { --face: #58c795; --edge: #277a56; }
+.card--kakei:is(.is-passed, :hover, :focus-within) .coin { opacity: 1; transform: none; transition: opacity .15s calc(.3s + var(--i) * 22ms), transform .42s calc(.3s + var(--i) * 22ms) cubic-bezier(.5, 0, .9, .7); }
+.card--kakei:is(.is-passed, :hover, :focus-within) .coin--saved { opacity: 0; animation: saved 2.7s both; }
+@keyframes saved { 0%, 56% { opacity: 0; transform: translateY(-150px); } 58% { opacity: 1; } 71%, 80% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translate(9px, -34px); } }
+.card--kakei .pitch__say b { transition: opacity .5s, transform .6s cubic-bezier(.2, .7, .2, 1), text-shadow .8s; }
+.card--kakei:is(.is-passed, :hover, :focus-within) .pitch__say b { transition-delay: 2.3s; text-shadow: 0 0 22px rgb(88 199 149 / .75); }
+@media (prefers-reduced-motion: reduce) { .card--kakei .coin, .card--kakei .pitch__say b { transition: none !important; } .card--kakei .coin--saved { animation: none !important; } }
+
 /* rei-kit: the frosted tiles of its hero, with the same steps. The frost is painted and not
    blurred: thirty live blurs under a thread that moves in every frame made the page stutter. */
 .card--rei-kit { --lit: 38 102 127; }

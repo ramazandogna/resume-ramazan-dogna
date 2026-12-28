@@ -2,7 +2,7 @@ import { appShotPlaceholders } from '../assets/apps/placeholders';
 import aroundTheTableShot from '../assets/apps/cv-around-the-table-ss.webp';
 import hibiShot from '../assets/hibi/card.webp';
 import kakehashiShot from '../assets/apps/cv-kakehashi.webp';
-import kakeiShot from '../assets/apps/cv-kakei-ss.webp';
+import kakeiShot from '../assets/kakei/card.webp';
 import localSalesShot from '../assets/apps/cv-local-sale-system.webp';
 import marketplaceShot from '../assets/apps/cv-online-sales.webp';
 import boncukShot from '../assets/boncuk/card.webp';
@@ -291,15 +291,14 @@ export const projectsData: Project[] = [
   },
   {
     id: 'kakei',
-    title: 'Kakei — Personal Finance Tracker (PWA)',
+    title: 'Kakei — Income & Expense Ledger for Every Screen',
     image: kakeiShot,
-    imageBlur: appShotPlaceholders['cv-kakei-ss'],
     description:
       '家計 ("household accounts") — a money tracker built so the month\'s reckoning is the product: an entry takes under five seconds at the till, and the Month screen prints the sentence that matters ("Konbini · ¥10,000 → ¥8,000 · 20% less"). Month, Ledger, Insights and Profile screens over Vue 3 and Supabase with row-level security, plus fixed monthly entries, five currencies and a configurable month start day for anyone budgeting from payday.',
-    linkText: 'View on GitHub',
-    linkUrl: 'https://github.com/ramazandogna/kakei',
-    demoText: 'Live app',
-    demoUrl: 'https://kakei-money.vercel.app',
+    linkText: 'See the page',
+    linkUrl: 'https://kakei-money.vercel.app/',
+    demoText: 'GitHub',
+    demoUrl: 'https://github.com/ramazandogna/kakei',
     technologies: [
       { name: 'Vue 3', variant: 'lite-green' },
       { name: 'TypeScript', variant: 'blue' },
